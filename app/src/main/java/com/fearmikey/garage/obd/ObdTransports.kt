@@ -13,6 +13,7 @@ import android.bluetooth.BluetoothStatusCodes
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -189,8 +190,12 @@ internal class BleTransport private constructor() : ObdTransport {
         repeat(WRITE_RETRIES) {
             val latch = CountDownLatch(1)
             writeLatch = latch
-            val status = g.writeCharacteristic(c, chunk, writeType)
-            if (status == BluetoothGatt.GATT_SUCCESS) {
+            val accepted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                g.writeCharacteristic(c, chunk, writeType) == BluetoothStatusCodes.SUCCESS
+            } else {
+                g.writeCharacteristicLegacy(c, chunk, writeType)
+            }
+            if (accepted) {
                 if (!latch.await(WRITE_TIMEOUT_MS, TimeUnit.MILLISECONDS)) throw IOException("BLE write timed out")
                 return
             }
@@ -233,6 +238,18 @@ internal class BleTransport private constructor() : ObdTransport {
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
+            synchronized(received) { value.forEach(received::addLast) }
+        }
+
+        /**
+         * Android 12 and lower deliver notifications here, with the value on the characteristic.
+         * Android 13+ calls the overload above instead, so this never double-counts.
+         */
+        @Deprecated("Deprecated in Java")
+        @Suppress("DEPRECATION")
+        override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+            val value = characteristic.value ?: return
             synchronized(received) { value.forEach(received::addLast) }
         }
     }
@@ -300,7 +317,12 @@ internal class BleTransport private constructor() : ObdTransport {
                             BluetoothGattDescriptor.ENABLE_INDICATION_VALUE
                         }
                         cb.descriptorWritten = CompletableDeferred()
-                        if (gatt.writeDescriptor(cccd, value) == BluetoothStatusCodes.SUCCESS) {
+                        val accepted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            gatt.writeDescriptor(cccd, value) == BluetoothStatusCodes.SUCCESS
+                        } else {
+                            gatt.writeDescriptorLegacy(cccd, value)
+                        }
+                        if (accepted) {
                             withTimeoutOrNull(2_000) { cb.descriptorWritten!!.await() }
                         }
                     }
@@ -337,6 +359,27 @@ internal class BleTransport private constructor() : ObdTransport {
             return null
         }
     }
+}
+
+/** Android 12 and lower: the value and write type travel on the characteristic object itself. */
+@SuppressLint("MissingPermission")
+@Suppress("DEPRECATION")
+private fun BluetoothGatt.writeCharacteristicLegacy(
+    characteristic: BluetoothGattCharacteristic,
+    value: ByteArray,
+    writeType: Int,
+): Boolean {
+    characteristic.writeType = writeType
+    characteristic.value = value
+    return writeCharacteristic(characteristic)
+}
+
+/** Android 12 and lower: the value travels on the descriptor object itself. */
+@SuppressLint("MissingPermission")
+@Suppress("DEPRECATION")
+private fun BluetoothGatt.writeDescriptorLegacy(descriptor: BluetoothGattDescriptor, value: ByteArray): Boolean {
+    descriptor.value = value
+    return writeDescriptor(descriptor)
 }
 
 // endregion

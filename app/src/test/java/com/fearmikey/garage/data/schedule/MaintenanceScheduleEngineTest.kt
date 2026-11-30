@@ -539,4 +539,35 @@ class MaintenanceScheduleEngineTest {
         assertEquals(MaintenanceCategory.ENGINE, MaintenanceScheduleRules.categoryForTask("Spark plug replacement"))
         assertNull(MaintenanceScheduleRules.categoryForTask("Not a real task"))
     }
+
+    @Test
+    fun `time-only rules sort alongside mileage rules without crashing`() {
+        // Rules with only a month interval have no next-due mileage. They must still be
+        // comparable with mileage-based rules of the same status, and sort after them.
+        val timeOnlyRules = (1..12).map { i ->
+            MaintenanceRule(
+                taskName = "Seasonal check $i",
+                category = MaintenanceCategory.OTHER,
+                intervalMonths = 12 + i,
+                isCustom = true,
+            )
+        }
+
+        val suggestions = MaintenanceScheduleEngine.suggestionsFor(
+            vehicle = fwdCivic,
+            latestMileage = 1_000.0,
+            records = emptyList(),
+            customRules = timeOnlyRules,
+        )
+
+        val ok = suggestions.filter { it.status == ReminderStatus.OK }
+        assertEquals(12, ok.count { it.nextDueMileage == null })
+        assertTrue(ok.any { it.nextDueMileage != null })
+        val firstTimeOnly = ok.indexOfFirst { it.nextDueMileage == null }
+        assertTrue(ok.drop(firstTimeOnly).all { it.nextDueMileage == null })
+        assertEquals(
+            (1..12).map { "Seasonal check $it" },
+            ok.drop(firstTimeOnly).map { it.rule.taskName },
+        )
+    }
 }

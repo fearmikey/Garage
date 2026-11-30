@@ -32,10 +32,10 @@ android {
 
     defaultConfig {
         applicationId = "com.fearmikey.garage"
-        minSdk = 33
+        minSdk = 29
         targetSdk = 37
-        versionCode = 36
-        versionName = "1.4.3"
+        versionCode = 37
+        versionName = "1.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

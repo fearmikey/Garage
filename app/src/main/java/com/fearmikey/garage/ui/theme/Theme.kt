@@ -1,6 +1,7 @@
 package com.fearmikey.garage.ui.theme
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +29,12 @@ fun ColorScheme.toAmoled(): ColorScheme {
     )
 }
 
+/**
+ * Wallpaper-based ("Material You") colors exist on Android 12+. Older versions always use the
+ * app palettes, and the dynamic color switches are hidden.
+ */
+val supportsDynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
 @Composable
 fun GarageTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -40,7 +47,7 @@ fun GarageTheme(
     val palette = remember(paletteId) { AppThemePalette.fromId(paletteId) }
 
     val baseColorScheme = when {
-        dynamicColor -> {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
         darkTheme -> palette.darkColors

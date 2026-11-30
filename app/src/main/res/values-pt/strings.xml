@@ -297,6 +297,7 @@
     <string name="obd_picker_pair_new">Parear novo dispositivo</string>
     <string name="obd_picker_refresh_list">Atualizar lista</string>
     <string name="obd_picker_ble_hint">Adaptadores Bluetooth LE não precisam de pareamento. Conecte o adaptador, ligue a ignição e escaneie.</string>
+    <string name="obd_picker_ble_location_hint">No Android 11 e anteriores, a busca precisa da permissão de localização e da localização ativada. O Garage usa isso apenas para encontrar adaptadores.</string>
     <string name="obd_picker_ble_empty">Nenhum dispositivo Bluetooth LE encontrado ainda.</string>
     <string name="obd_picker_scanning">Buscando…</string>
     <string name="obd_picker_scan_for_adapters">Buscar adaptadores</string>

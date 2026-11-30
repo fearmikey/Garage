@@ -1,5 +1,6 @@
 package com.fearmikey.garage.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -35,6 +36,9 @@ data class SupplyRecord(
     val cost: Double = 0.0,
     val date: Long = System.currentTimeMillis(),
     val notes: String = "",
+    /** Product page or other link; synced with the supply's first link in LubeLogger. */
+    @ColumnInfo(defaultValue = "")
+    val productUrl: String = "",
     val lubeLoggerId: Int? = null,
     val lubeLoggerSyncHash: String? = null,
 )

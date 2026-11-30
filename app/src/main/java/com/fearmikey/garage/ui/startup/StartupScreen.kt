@@ -1,7 +1,6 @@
 package com.fearmikey.garage.ui.startup
 
 import android.Manifest
-import android.app.LocaleManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -102,7 +101,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.os.LocaleListCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -114,7 +112,10 @@ import com.fearmikey.garage.ui.components.CurrencySelectionDialog
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.theme.AppThemePalette
 import com.fearmikey.garage.ui.theme.GarageTheme
+import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
+import com.fearmikey.garage.ui.theme.supportsDynamicColor
 import com.fearmikey.garage.ui.util.AppCurrency
+import com.fearmikey.garage.ui.util.AppLanguage
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 
 /**
@@ -197,7 +198,7 @@ fun StartupScreen(
             onSetTabVisible = viewModel::setTabVisible,
             onSetDefaultHiddenTabs = viewModel::setDefaultHiddenTabs,
             onRequestNotificationPermission = {
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                notificationPermissionLauncher.launch(POST_NOTIFICATIONS_PERMISSION)
             },
             onRequestCameraPermission = {
                 cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
@@ -529,52 +530,13 @@ private fun WelcomeStep() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RegionStep(
-    uiState: StartupUiState,
-    actions: StartupActions,
-) {
-    StepHeader(
-        icon = Icons.Default.Language,
-        title = stringResource(R.string.onboarding_region_title),
-        subtitle = stringResource(R.string.onboarding_region_subtitle),
-    )
-
-    // Measurement system
-    Section(
-        title = stringResource(R.string.startup_measurement_system_title),
-        subtitle = stringResource(R.string.startup_measurement_system_subtitle),
-    ) {
-        UnitOptionCard(
-            title = stringResource(R.string.startup_imperial_title),
-            subtitle = stringResource(R.string.startup_imperial_subtitle),
-            isSelected = uiState.selectedUnits == "imperial",
-            onClick = { actions.onSelectUnits("imperial") },
-        )
-        UnitOptionCard(
-            title = stringResource(R.string.startup_metric_title),
-            subtitle = stringResource(R.string.startup_metric_subtitle),
-            isSelected = uiState.selectedUnits == "metric",
-            onClick = { actions.onSelectUnits("metric") },
-        )
-    }
-
-    HorizontalDivider()
-
-    // Language
+private fun LanguageSection() {
     Section(
         title = stringResource(R.string.language_selection),
         subtitle = stringResource(R.string.startup_language_subtitle),
     ) {
         val context = LocalContext.current
-        val localeManager = remember {
-            try {
-                context.getSystemService(LocaleManager::class.java)
-            } catch (_: Throwable) {
-                null
-            }
-        }
-        val currentLocales = localeManager?.applicationLocales
-        val currentLang = if (currentLocales == null || currentLocales.isEmpty) "" else currentLocales.get(0)?.language ?: ""
+        val currentLang = AppLanguage.current(context)
 
         val languageOptions = listOf(
             "" to stringResource(R.string.language_system_default),
@@ -617,12 +579,7 @@ private fun RegionStep(
                     DropdownMenuItem(
                         text = { Text(langName) },
                         onClick = {
-                            try {
-                                localeManager?.applicationLocales =
-                                    LocaleListCompat.forLanguageTags(langCode).unwrap() as android.os.LocaleList
-                            } catch (e: Exception) {
-                                // Ignore in preview / unsupported
-                            }
+                            AppLanguage.set(context, langCode)
                             languageExpanded = false
                         },
                     )
@@ -630,6 +587,42 @@ private fun RegionStep(
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RegionStep(
+    uiState: StartupUiState,
+    actions: StartupActions,
+) {
+    StepHeader(
+        icon = Icons.Default.Language,
+        title = stringResource(R.string.onboarding_region_title),
+        subtitle = stringResource(R.string.onboarding_region_subtitle),
+    )
+
+    // Measurement system
+    Section(
+        title = stringResource(R.string.startup_measurement_system_title),
+        subtitle = stringResource(R.string.startup_measurement_system_subtitle),
+    ) {
+        UnitOptionCard(
+            title = stringResource(R.string.startup_imperial_title),
+            subtitle = stringResource(R.string.startup_imperial_subtitle),
+            isSelected = uiState.selectedUnits == "imperial",
+            onClick = { actions.onSelectUnits("imperial") },
+        )
+        UnitOptionCard(
+            title = stringResource(R.string.startup_metric_title),
+            subtitle = stringResource(R.string.startup_metric_subtitle),
+            isSelected = uiState.selectedUnits == "metric",
+            onClick = { actions.onSelectUnits("metric") },
+        )
+    }
+
+    HorizontalDivider()
+
+    LanguageSection()
 
     HorizontalDivider()
 
@@ -720,14 +713,16 @@ private fun AppearanceStep(
             }
         }
 
-        SwitchCard(
-            title = stringResource(R.string.onboarding_dynamic_color_title),
-            subtitle = stringResource(R.string.onboarding_dynamic_color_subtitle),
-            checked = uiState.selectedDynamicColor,
-            onCheckedChange = actions.onToggleDynamicColor,
-        )
+        if (supportsDynamicColor) {
+            SwitchCard(
+                title = stringResource(R.string.onboarding_dynamic_color_title),
+                subtitle = stringResource(R.string.onboarding_dynamic_color_subtitle),
+                checked = uiState.selectedDynamicColor,
+                onCheckedChange = actions.onToggleDynamicColor,
+            )
+        }
 
-        if (!uiState.selectedDynamicColor) {
+        if (!supportsDynamicColor || !uiState.selectedDynamicColor) {
             Text(
                 text = stringResource(R.string.onboarding_palette_title),
                 style = MaterialTheme.typography.titleSmall,

@@ -47,7 +47,7 @@ const val GARAGE_DATABASE_NAME = "garage.db"
  * The current Room schema version, kept as a standalone constant so it can be
  * compared against a backup's on-disk schema version before restoring it.
  */
-const val GARAGE_DATABASE_VERSION = 37
+const val GARAGE_DATABASE_VERSION = 38
 
 @DeleteTable.Entries(value = [DeleteTable(tableName = "reminders")])
 class DeleteRemindersTableSpec : AutoMigrationSpec
@@ -127,6 +127,8 @@ class DeleteRemindersTableSpec : AutoMigrationSpec
         AutoMigration(from = 35, to = 36),
         // Additive: lubeLoggerId and lubeLoggerSyncHash added to vehicle_notes (LubeLogger Notes sync).
         AutoMigration(from = 36, to = 37),
+        // Additive: productUrl added to supply_records (synced with LubeLogger supply links).
+        AutoMigration(from = 37, to = 38),
     ],
 )
 @TypeConverters(Converters::class)

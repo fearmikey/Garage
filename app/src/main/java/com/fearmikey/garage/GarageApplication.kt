@@ -8,6 +8,7 @@ import com.fearmikey.garage.data.repository.AutoBackupManager
 import com.fearmikey.garage.di.ApplicationScope
 import com.fearmikey.garage.notification.CloudBackupScheduler
 import com.fearmikey.garage.notification.WorkScheduler
+import com.fearmikey.garage.ui.util.AppLanguage
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
@@ -44,6 +45,8 @@ class GarageApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        // Android 10-12: apply the in-app language before anything builds text.
+        AppLanguage.applyToApplication(this)
         WorkScheduler.scheduleReminderChecks(this)
         WorkScheduler.scheduleLubeLoggerSync(this)
         WorkScheduler.triggerImmediateLubeLoggerSync(this)
@@ -52,5 +55,11 @@ class GarageApplication : Application(), Configuration.Provider {
             val cloudSyncEnabled = cloudBackupPreferencesManager.cloudSyncEnabled.first()
             CloudBackupScheduler.scheduleOrCancel(this@GarageApplication, enabled = cloudSyncEnabled)
         }
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // A system configuration change resets the application resources to the system language.
+        AppLanguage.applyToApplication(this)
     }
 }

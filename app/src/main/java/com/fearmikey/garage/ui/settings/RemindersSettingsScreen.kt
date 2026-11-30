@@ -1,6 +1,6 @@
 package com.fearmikey.garage.ui.settings
 
-import android.Manifest
+import android.os.Build
 import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.ui.components.verticalScrollbar
+import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 
@@ -196,8 +197,11 @@ fun RemindersSettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            if (!uiState.notificationPermissionGranted) {
-                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            // Android 12 and lower have no permission dialog: notifications are
+                            // switched on and off in the system settings only.
+                            val canAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                            if (!uiState.notificationPermissionGranted && canAsk) {
+                                notificationPermissionLauncher.launch(POST_NOTIFICATIONS_PERMISSION)
                             } else {
                                 val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
                                     putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

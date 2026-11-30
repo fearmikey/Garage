@@ -298,6 +298,7 @@
     <string name="obd_picker_pair_new">نیا آلہ جوڑیں</string>
     <string name="obd_picker_refresh_list">فہرست تازہ کریں</string>
     <string name="obd_picker_ble_hint">بلوٹوتھ LE اڈاپٹرز (مثلاً Vgate iCar Pro BLE، OBDLink CX، Veepeak BLE+) کو جوڑنے کی ضرورت نہیں۔ اڈاپٹر لگائیں، اگنیشن آن کریں اور اسکین کریں۔</string>
+    <string name="obd_picker_ble_location_hint">Android 11 اور اس سے پرانے ورژن پر اسکین کے لیے مقام کی اجازت اور مقام کا آن ہونا ضروری ہے۔ Garage اسے صرف اڈاپٹر تلاش کرنے کے لیے استعمال کرتا ہے۔</string>
     <string name="obd_picker_ble_empty">ابھی تک کوئی بلوٹوتھ LE آلہ نہیں ملا۔</string>
     <string name="obd_picker_scanning">اسکین ہو رہا ہے…</string>
     <string name="obd_picker_scan_for_adapters">اڈاپٹرز تلاش کریں</string>

@@ -295,6 +295,7 @@
     <string name="obd_picker_pair_new">Yeni Cihaz Eşleştir</string>
     <string name="obd_picker_refresh_list">Listeyi Yenile</string>
     <string name="obd_picker_ble_hint">Bluetooth LE adaptörlerinin eşleştirilmesine gerek yoktur. Adaptörü takın, kontağı açın ve tarayın.</string>
+    <string name="obd_picker_ble_location_hint">Android 11 ve önceki sürümlerde tarama için konum izni ve konumun açık olması gerekir. Garage bunu yalnızca adaptörleri bulmak için kullanır.</string>
     <string name="obd_picker_ble_empty">Henüz Bluetooth LE cihazı bulunamadı.</string>
     <string name="obd_picker_scanning">Taranıyor…</string>
     <string name="obd_picker_scan_for_adapters">Adaptörleri Ara</string>

@@ -297,6 +297,7 @@
     <string name="obd_picker_pair_new">Pair New Device</string>
     <string name="obd_picker_refresh_list">Refresh List</string>
     <string name="obd_picker_ble_hint">Bluetooth LE adapters (e.g. Vgate iCar Pro BLE, OBDLink CX, Veepeak BLE+) don\'t need to be paired. Plug the adapter in, turn on the ignition, and scan.</string>
+    <string name="obd_picker_ble_location_hint">On Android 11 and older, scanning needs the Location permission and Location turned on. Garage only uses this to find adapters.</string>
     <string name="obd_picker_ble_empty">No Bluetooth LE devices found yet.</string>
     <string name="obd_picker_scanning">Scanning…</string>
     <string name="obd_picker_scan_for_adapters">Scan for Adapters</string>

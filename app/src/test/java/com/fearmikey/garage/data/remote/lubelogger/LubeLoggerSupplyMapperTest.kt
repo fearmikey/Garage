@@ -1,6 +1,7 @@
 package com.fearmikey.garage.data.remote.lubelogger
 
 import com.fearmikey.garage.data.local.entity.SupplyRecord
+import com.google.gson.JsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
@@ -82,5 +83,77 @@ class LubeLoggerSupplyMapperTest {
     fun `quantity change alters the fingerprint`() {
         // LubeLogger lowers the quantity when a supply is used in a record; Garage must pull that.
         assertNotEquals(supply.syncFingerprint(), supply.copy(quantity = 1.0).syncFingerprint())
+    }
+
+    // --- Links (LubeLogger keeps them in `files`, next to uploaded documents) ------------------
+
+    private fun file(name: String, location: String) =
+        JsonObject().apply { addProperty("name", name); addProperty("location", location) }
+
+    private val manual = file("Instructions.pdf", "/documents/abc.pdf")
+    private val shopLink = file("Shop page", "https://example.com/pf48")
+
+    @Test
+    fun `link added in LubeLogger is pulled and changes the fingerprint`() {
+        val server = supply.toLubeLoggerSupplyDto(9).copy(files = listOf(manual, shopLink))
+
+        val pulled = server.toSupplyRecord(localVehicleId = 3, existing = supply)!!
+
+        assertEquals("https://example.com/pf48", pulled.productUrl)
+        assertNotEquals(supply.syncFingerprint(), pulled.syncFingerprint())
+    }
+
+    @Test
+    fun `uploaded documents are not links`() {
+        val server = supply.toLubeLoggerSupplyDto(9).copy(files = listOf(manual))
+        assertEquals("", server.toSupplyRecord(3, supply)!!.productUrl)
+    }
+
+    @Test
+    fun `supply without a link keeps the pre-link fingerprint`() {
+        assertEquals("2025-03-03|Oil filter|PF48|AutoZone|2.00|17.98|Box of two", supply.syncFingerprint())
+    }
+
+    @Test
+    fun `new link is added next to the server's documents`() {
+        val server = LubeLoggerSupplyRecordDto(id = "42", files = listOf(manual))
+
+        val dto = supply.copy(productUrl = " https://example.com/pf48 ").toLubeLoggerSupplyDto(9, server)
+
+        assertEquals(2, dto.files!!.size)
+        assertEquals(manual, dto.files!![0])
+        assertEquals("https://example.com/pf48", dto.files!![1].get("location").asString)
+        assertEquals("https://example.com/pf48", dto.toSupplyRecord(3)!!.productUrl)
+    }
+
+    @Test
+    fun `changed link keeps its LubeLogger name and other files`() {
+        val second = file("Forum thread", "https://example.com/forum")
+        val server = LubeLoggerSupplyRecordDto(id = "42", files = listOf(manual, shopLink, second))
+
+        val dto = supply.copy(productUrl = "https://example.com/new").toLubeLoggerSupplyDto(9, server)
+
+        assertEquals(listOf(manual, file("Shop page", "https://example.com/new"), second), dto.files)
+        // The server's own objects are never modified.
+        assertEquals("https://example.com/pf48", shopLink.get("location").asString)
+    }
+
+    @Test
+    fun `unchanged link and cleared link`() {
+        val server = LubeLoggerSupplyRecordDto(id = "42", files = listOf(manual, shopLink))
+
+        assertEquals(listOf(manual, shopLink), supply.copy(productUrl = "https://example.com/pf48").toLubeLoggerSupplyDto(9, server).files)
+        assertEquals(listOf(manual), supply.toLubeLoggerSupplyDto(9, server).files)
+        assertNull(supply.toLubeLoggerSupplyDto(9).files)
+    }
+
+    @Test
+    fun `link removed in LubeLogger is removed from a synced supply only`() {
+        val server = supply.toLubeLoggerSupplyDto(9)
+        val withLink = supply.copy(productUrl = "https://example.com/pf48")
+
+        assertEquals("", server.toSupplyRecord(3, existing = withLink)!!.productUrl)
+        // Not synced yet: the server can't know the link, so linking the two keeps it.
+        assertEquals("https://example.com/pf48", server.toSupplyRecord(3, existing = withLink.copy(lubeLoggerId = null))!!.productUrl)
     }
 }

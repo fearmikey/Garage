@@ -199,6 +199,37 @@ class LubeLoggerSyncFieldsTest {
         assertEquals("61000", mod.toLubeLoggerUpgradeDto(42, latestMileage = 45000.0, remote = server).odometer)
     }
 
+    @Test
+    fun `upgrade product link is pushed as a LubeLogger link, replacing the old extra field`() {
+        val server = LubeLoggerUpgradeRecordDto(
+            id = 4, date = "2025-03-01", description = "Exhaust",
+            extraFields = listOf(userField, LubeLoggerExtraFieldDto("Garage Product URL", "https://example.com/old")),
+            files = listOf(attachment),
+        )
+        val mod = ModificationRecord(
+            vehicleId = 1, title = "Exhaust", category = ModificationCategory.EXHAUST, description = "",
+            date = day, productUrl = "https://example.com/borla", lubeLoggerId = 4,
+        )
+
+        val dto = mod.toLubeLoggerUpgradeDto(42, remote = server)
+
+        assertEquals(listOf("Shop", "Garage Category"), dto.extraFields!!.map { it.name })
+        assertEquals(attachment, dto.files!![0])
+        assertEquals("https://example.com/borla", dto.files!![1].get("location").asString)
+    }
+
+    @Test
+    fun `upgrade link from LubeLogger wins over the old extra field, which is still read`() {
+        val legacy = LubeLoggerUpgradeRecordDto(
+            id = 4, date = "2025-03-01", description = "Exhaust", files = listOf(attachment),
+            extraFields = listOf(LubeLoggerExtraFieldDto("Garage Product URL", "https://example.com/old")),
+        )
+        assertEquals("https://example.com/old", legacy.toModificationRecord(1)!!.productUrl)
+
+        val link = JsonObject().apply { addProperty("name", "Product"); addProperty("location", "https://example.com/new") }
+        assertEquals("https://example.com/new", legacy.copy(files = listOf(attachment, link)).toModificationRecord(1)!!.productUrl)
+    }
+
     // --- Notes ------------------------------------------------------------------------------
 
     @Test

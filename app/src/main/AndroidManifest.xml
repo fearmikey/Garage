@@ -16,10 +16,12 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <!-- Required to list paired OBD2 adapters and connect to them. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <!-- Only requested when the user scans for Bluetooth LE adapters; never used to derive location. -->
+    <!-- Only requested when the user scans for Bluetooth LE adapters; never used to derive location.
+         (Android 11 and lower have no such permission: BLE scans need ACCESS_FINE_LOCATION there.) -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
-        android:usesPermissionFlags="neverForLocation" />
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
     <!-- Used to bind Wi-Fi OBD2 adapter sockets to the adapter's (internet-less) Wi-Fi network. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
@@ -34,10 +36,15 @@
         </intent>
     </queries>
 
+    <!-- dataExtractionRules, enableOnBackInvokedCallback and localeConfig are read on Android 12/13+
+         only and ignored below. No fullBackupContent is needed for Android 10/11: allowBackup="false"
+         switches off both cloud backup and device transfer there. -->
     <application
         android:name=".GarageApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:targetApi="tiramisu"
+        tools:ignore="DataExtractionRules"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"

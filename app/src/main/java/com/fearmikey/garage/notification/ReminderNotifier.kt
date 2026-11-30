@@ -1,6 +1,5 @@
 package com.fearmikey.garage.notification
 
-import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -49,7 +48,7 @@ class ReminderNotifier @Inject constructor(
     ) {
         val hasPermission = ContextCompat.checkSelfPermission(
             context,
-            Manifest.permission.POST_NOTIFICATIONS,
+            POST_NOTIFICATIONS_PERMISSION,
         ) == PackageManager.PERMISSION_GRANTED
         if (!hasPermission) return
 
@@ -94,7 +93,7 @@ class ReminderNotifier @Inject constructor(
     fun notifyTest(): Boolean {
         val hasPermission = ContextCompat.checkSelfPermission(
             context,
-            Manifest.permission.POST_NOTIFICATIONS,
+            POST_NOTIFICATIONS_PERMISSION,
         ) == PackageManager.PERMISSION_GRANTED
         if (!hasPermission) return false
 

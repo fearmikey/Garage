@@ -295,6 +295,7 @@
     <string name="obd_picker_pair_new">Neues Gerät koppeln</string>
     <string name="obd_picker_refresh_list">Liste aktualisieren</string>
     <string name="obd_picker_ble_hint">Bluetooth LE Adapter müssen nicht gekoppelt werden. Einstecken, Zündung an und scannen.</string>
+    <string name="obd_picker_ble_location_hint">Unter Android 11 und älter benötigt der Scan die Standortberechtigung und einen eingeschalteten Standort. Garage nutzt dies nur, um Adapter zu finden.</string>
     <string name="obd_picker_ble_empty">Noch keine Bluetooth LE Geräte gefunden.</string>
     <string name="obd_picker_scanning">Scannen…</string>
     <string name="obd_picker_scan_for_adapters">Nach Adaptern suchen</string>

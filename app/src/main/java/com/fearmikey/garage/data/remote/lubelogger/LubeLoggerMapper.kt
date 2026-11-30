@@ -14,6 +14,7 @@ import com.fearmikey.garage.data.local.entity.VehicleNote
 import com.fearmikey.garage.data.schedule.MaintenanceScheduleRules
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
+import com.google.gson.JsonObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -97,6 +98,63 @@ private fun List<LubeLoggerExtraFieldDto>?.fieldValue(name: String): String? = o
 
 private fun List<LubeLoggerExtraFieldDto>?.hasField(name: String): Boolean =
     orEmpty().any { it.name?.trim().equals(name, ignoreCase = true) }
+
+// ---------------------------------------------------------------------------------------------
+// Links
+//
+// LubeLogger keeps a record's links ("Add Link" in its web UI) in the same `files` list as its
+// uploaded documents: a link's location is the URL as typed, a document's is a server path such
+// as "/documents/abc.pdf". Garage has one product link per upgrade or supply, which syncs with
+// the record's first link. Documents and any further links are left untouched.
+// ---------------------------------------------------------------------------------------------
+
+/** Name LubeLogger shows for a link that Garage added. */
+private const val PRODUCT_LINK_NAME = "Product link"
+private const val FILE_NAME_KEY = "name"
+private const val FILE_LOCATION_KEY = "location"
+
+/** The key this entry uses for its location, whatever casing the server serialized it with. */
+private val JsonObject.locationKey: String?
+    get() = keySet().firstOrNull { it.equals(FILE_LOCATION_KEY, ignoreCase = true) }
+
+/** The URL of a link entry, or null for an uploaded document. */
+private val JsonObject.linkUrl: String?
+    get() = locationKey?.let { get(it) }
+        ?.takeIf { it.isJsonPrimitive }?.asString?.trim()
+        ?.takeIf { it.isNotEmpty() && !it.startsWith("/") }
+
+/** URL of the first link among a record's files, or null when it has none. */
+internal fun List<JsonObject>?.firstLinkUrl(): String? = orEmpty().firstNotNullOfOrNull { it.linkUrl }
+
+/**
+ * The server's [files] with their first link set to [url]: updated in place (keeping its name),
+ * added when there is none, or removed when [url] is blank.
+ */
+internal fun withProductLink(files: List<JsonObject>?, url: String): List<JsonObject>? {
+    val link = url.trim()
+    val current = files.orEmpty()
+    val index = current.indexOfFirst { it.linkUrl != null }
+    return when {
+        index < 0 && link.isEmpty() -> files
+        index < 0 -> current + JsonObject().apply {
+            addProperty(FILE_NAME_KEY, PRODUCT_LINK_NAME)
+            addProperty(FILE_LOCATION_KEY, link)
+        }
+        link.isEmpty() -> current.filterIndexed { i, _ -> i != index }
+        current[index].linkUrl == link -> files
+        else -> current.mapIndexed { i, file ->
+            if (i != index) file else file.deepCopy().apply { addProperty(locationKey ?: FILE_LOCATION_KEY, link) }
+        }
+    }
+}
+
+/**
+ * The link to keep when the server record has none: a record that was never synced keeps its
+ * own, since the server can't know about it yet. For a linked record the server is right, so a
+ * link removed in LubeLogger is removed here too.
+ */
+private fun unsyncedLink(lubeLoggerId: Int?, productUrl: String?): String =
+    productUrl?.takeIf { lubeLoggerId == null }.orEmpty()
 
 // ---------------------------------------------------------------------------------------------
 // Fuel
@@ -428,11 +486,10 @@ fun ModificationRecord.toLubeLoggerUpgradeDto(
     val isMetric = lubeLoggerUnitSystem.equals("metric", ignoreCase = true)
     val serverOdometer = (remote?.mileage ?: parseLubeLoggerInt(remote?.odometer))?.takeIf { it > 0 }
     val convertedOdometer = serverOdometer ?: toLubeLoggerOdometer(latestMileage ?: 0.0, isMetric)
-    // The category field is always sent: it also marks the record as using title/notes.
-    val garageFields = listOfNotNull(
-        garageField(FIELD_CATEGORY, category.name),
-        productUrl.trim().takeIf { it.isNotEmpty() }?.let { garageField(FIELD_PRODUCT_URL, it) },
-    )
+    // The category field is always sent: it also marks the record as using title/notes. The
+    // product link is sent as a LubeLogger link (see withProductLink); the "Garage Product URL"
+    // field older versions used stays in UPGRADE_FIELDS so this push removes it.
+    val garageFields = listOf(garageField(FIELD_CATEGORY, category.name))
 
     return LubeLoggerUpgradeRecordDto(
         vehicleId = lubeLoggerVehicleId,
@@ -445,7 +502,7 @@ fun ModificationRecord.toLubeLoggerUpgradeDto(
         notes = this.description.trim(),
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageFields, UPGRADE_FIELDS),
-        files = remote?.files,
+        files = withProductLink(remote?.files, productUrl),
     )
 }
 
@@ -483,7 +540,9 @@ fun LubeLoggerUpgradeRecordDto.toModificationRecord(localVehicleId: Long, existi
         imageUri4 = existing?.imageUri4,
         imageUri5 = existing?.imageUri5,
         imageUri6 = existing?.imageUri6,
-        productUrl = extraFields.fieldValue(FIELD_PRODUCT_URL) ?: existing?.productUrl ?: "",
+        // A link added in LubeLogger wins over the extra field older Garage versions pushed.
+        productUrl = files.firstLinkUrl() ?: extraFields.fieldValue(FIELD_PRODUCT_URL)
+            ?: unsyncedLink(existing?.lubeLoggerId, existing?.productUrl),
     )
 }
 
@@ -527,7 +586,7 @@ fun SupplyRecord.toLubeLoggerSupplyDto(lubeLoggerVehicleId: Int, remote: LubeLog
         notes = notes.trim(),
         tags = remote?.tags,
         extraFields = remote?.extraFields,
-        files = remote?.files,
+        files = withProductLink(remote?.files, productUrl),
     )
 
 /** Converts a LubeLogger supply into a Garage supply, or null if it has no usable ID. */
@@ -543,6 +602,7 @@ fun LubeLoggerSupplyRecordDto.toSupplyRecord(localVehicleId: Long, existing: Sup
         cost = parseLubeLoggerDouble(cost) ?: 0.0,
         date = parseDateToEpochMillis(date.orEmpty()),
         notes = notes?.trim().orEmpty(),
+        productUrl = files.firstLinkUrl() ?: unsyncedLink(existing?.lubeLoggerId, existing?.productUrl),
         lubeLoggerId = recordId,
         lubeLoggerSyncHash = existing?.lubeLoggerSyncHash,
     )
@@ -714,9 +774,12 @@ fun ModificationRecord.syncFingerprint(): String {
     return "$base|${category.name}|${productUrl.trim()}"
 }
 
-fun SupplyRecord.syncFingerprint(): String =
-    "${formatDate(date)}|${description.trim()}|${partNumber.trim()}|${supplier.trim()}|" +
+fun SupplyRecord.syncFingerprint(): String {
+    val base = "${formatDate(date)}|${description.trim()}|${partNumber.trim()}|${supplier.trim()}|" +
         "${"%.2f".format(Locale.US, quantity)}|${"%.2f".format(Locale.US, cost)}|${notes.trim()}"
+    val link = productUrl.trim()
+    return if (link.isEmpty()) base else "$base|$link"
+}
 
 fun VehicleNote.syncFingerprint(): String = "${title.trim()}|${content.trim()}"
 

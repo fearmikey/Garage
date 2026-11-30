@@ -295,6 +295,7 @@
     <string name="obd_picker_pair_new">Nieuw apparaat koppelen</string>
     <string name="obd_picker_refresh_list">Lijst vernieuwen</string>
     <string name="obd_picker_ble_hint">Bluetooth LE-adapters hoeven niet te worden gekoppeld. Sluit aan, zet contact aan en scan.</string>
+    <string name="obd_picker_ble_location_hint">Op Android 11 en ouder werkt scannen alleen met de locatietoestemming en met locatie ingeschakeld. Garage gebruikt dit alleen om adapters te vinden.</string>
     <string name="obd_picker_ble_empty">Nog geen Bluetooth LE-apparaten gevonden.</string>
     <string name="obd_picker_scanning">Scannen…</string>
     <string name="obd_picker_scan_for_adapters">Zoeken naar adapters</string>

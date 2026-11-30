@@ -297,6 +297,7 @@
     <string name="obd_picker_pair_new">Associa nuovo dispositivo</string>
     <string name="obd_picker_refresh_list">Aggiorna elenco</string>
     <string name="obd_picker_ble_hint">Gli adattatori Bluetooth LE non richiedono associazione. Collega l\'adattatore, accendi il quadro e scansiona.</string>
+    <string name="obd_picker_ble_location_hint">Su Android 11 e versioni precedenti, la scansione richiede l\'autorizzazione alla posizione e la posizione attiva. Garage la usa solo per trovare gli adattatori.</string>
     <string name="obd_picker_ble_empty">Nessun dispositivo Bluetooth LE ancora trovato.</string>
     <string name="obd_picker_scanning">Scansione in corso…</string>
     <string name="obd_picker_scan_for_adapters">Cerca adattatori</string>

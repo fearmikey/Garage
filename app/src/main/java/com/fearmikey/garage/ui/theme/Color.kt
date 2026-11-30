@@ -2,8 +2,8 @@ package com.fearmikey.garage.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Fallback palette used on devices without dynamic color (Android < 12) --
-// since minSdk is 34, this mostly matters for the Compose Preview renderer.
+// Fallback palette used on devices without dynamic color (Android 10 and 11, minSdk is 29)
+// and by the Compose Preview renderer.
 val GaragePrimary = Color(0xFF3D5AFE)
 val GarageOnPrimary = Color(0xFFFFFFFF)
 val GaragePrimaryContainer = Color(0xFFDDE1FF)

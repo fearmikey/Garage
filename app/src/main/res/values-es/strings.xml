@@ -297,6 +297,7 @@
     <string name="obd_picker_pair_new">Emparejar nuevo dispositivo</string>
     <string name="obd_picker_refresh_list">Actualizar lista</string>
     <string name="obd_picker_ble_hint">Los adaptadores Bluetooth LE no necesitan emparejamiento. Conéctalo, enciende el contacto y escanea.</string>
+    <string name="obd_picker_ble_location_hint">En Android 11 y versiones anteriores, el escaneo necesita el permiso de ubicación y la ubicación activada. Garage solo lo usa para encontrar adaptadores.</string>
     <string name="obd_picker_ble_empty">Aún no se encontraron dispositivos Bluetooth LE.</string>
     <string name="obd_picker_scanning">Buscando…</string>
     <string name="obd_picker_scan_for_adapters">Buscar adaptadores</string>

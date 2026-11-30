@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.data.repository.PreferencesRepository
+import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import com.fearmikey.garage.ui.obd.hasObdBluetoothPermissions
 import com.fearmikey.garage.ui.vehicle.VehicleTab
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -104,7 +105,7 @@ class StartupViewModel @Inject constructor(
         val hasNotificationPermission = try {
             ContextCompat.checkSelfPermission(
                 context,
-                Manifest.permission.POST_NOTIFICATIONS,
+                POST_NOTIFICATIONS_PERMISSION,
             ) == PackageManager.PERMISSION_GRANTED
         } catch (_: Throwable) {
             false

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.Manifest
+import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.util.Log
@@ -293,7 +294,7 @@ private fun ActiveTripCard(
                     val permissionsToRequest = arrayOf(
                         Manifest.permission.ACCESS_FINE_LOCATION,
                         Manifest.permission.ACCESS_COARSE_LOCATION,
-                        Manifest.permission.POST_NOTIFICATIONS,
+                        POST_NOTIFICATIONS_PERMISSION,
                     )
 
                     if (hasFine) {

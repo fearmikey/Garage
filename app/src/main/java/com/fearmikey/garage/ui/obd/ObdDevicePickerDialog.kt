@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -69,12 +70,27 @@ import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.obd.ObdDevice
 import com.fearmikey.garage.ui.theme.GarageTheme
 
-/** Runtime permission needed to list and connect to paired Bluetooth devices. */
-val obdBluetoothPermissions: Array<String> = arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+/**
+ * Runtime permission needed to list and connect to paired Bluetooth devices. Empty on Android 11
+ * and lower, where the install-time BLUETOOTH permission covers it and there's nothing to request.
+ */
+val obdBluetoothPermissions: Array<String> =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        emptyArray()
+    }
 
-/** Only needed (and only requested) when the user scans for Bluetooth LE adapters. */
+/**
+ * Only needed (and only requested) when the user scans for Bluetooth LE adapters. Android 11 and
+ * lower have no BLUETOOTH_SCAN permission and only return scan results to apps with fine location.
+ */
 val obdBleScanPermissions: Array<String> =
-    arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
+    } else {
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+    }
 
 fun hasPermissions(context: Context, permissions: Array<String>): Boolean =
     permissions.all { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
@@ -287,6 +303,11 @@ private fun BleTab(
 ) {
     Column {
         HintText(stringResource(R.string.obd_picker_ble_hint))
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            // Android 10/11 only return BLE scan results with fine location granted and location on.
+            Spacer(Modifier.height(4.dp))
+            HintText(stringResource(R.string.obd_picker_ble_location_hint))
+        }
         Spacer(Modifier.height(8.dp))
         if (devices.isNotEmpty()) {
             DeviceList(devices = devices, selected = selected, onSelect = onSelect)

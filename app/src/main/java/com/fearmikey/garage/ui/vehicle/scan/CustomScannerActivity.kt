@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.vehicle.scan
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
@@ -11,6 +12,7 @@ import androidx.activity.ComponentActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.fearmikey.garage.R
+import com.fearmikey.garage.ui.util.AppLanguage
 import com.google.zxing.ResultPoint
 import com.journeyapps.barcodescanner.BarcodeCallback
 import com.journeyapps.barcodescanner.BarcodeResult
@@ -25,6 +27,10 @@ class CustomScannerActivity : ComponentActivity() {
     private lateinit var btnBack: ImageButton
     private lateinit var btnShutter: ImageButton
     private var isTorchOn = false
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

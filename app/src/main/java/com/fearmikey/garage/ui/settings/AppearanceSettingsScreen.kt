@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.theme.AppThemePalette
+import com.fearmikey.garage.ui.theme.supportsDynamicColor
 import com.fearmikey.garage.ui.util.label
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,7 +110,7 @@ fun AppearanceSettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            item {
+            if (supportsDynamicColor) item {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.appearance_dynamic)) },
                     supportingContent = { Text(stringResource(R.string.appearance_dynamic_summary)) },
@@ -123,7 +124,7 @@ fun AppearanceSettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
-            if (!uiState.dynamicColor) {
+            if (!supportsDynamicColor || !uiState.dynamicColor) {
                 item {
                     val currentPalette = AppThemePalette.fromId(uiState.appPalette)
                     ListItem(

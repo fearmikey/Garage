@@ -10,7 +10,7 @@ import android.service.quicksettings.TileService
  * Opens [intent] from a Quick Settings tile and collapses the shade.
  *
  * Android 14+ only accepts a [PendingIntent] (the Intent overload throws there); Android 13
- * only has the Intent overload.
+ * and lower only have the Intent overload.
  */
 internal fun TileService.launchAndCollapse(intent: Intent) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

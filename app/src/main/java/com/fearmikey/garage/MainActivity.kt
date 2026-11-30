@@ -1,5 +1,6 @@
 package com.fearmikey.garage
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,12 +14,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.ui.components.BuyMeACoffeeDialog
 import com.fearmikey.garage.ui.navigation.GarageNavHost
 import com.fearmikey.garage.ui.theme.GarageTheme
+import com.fearmikey.garage.ui.util.AppLanguage
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val mainViewModel: MainViewModel by viewModels()
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

@@ -1,6 +1,5 @@
 package com.fearmikey.garage.ui.settings
 
-import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -20,6 +19,7 @@ import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.data.repository.WebDavBackupRepository
 import com.fearmikey.garage.notification.CloudBackupScheduler
+import com.fearmikey.garage.notification.POST_NOTIFICATIONS_PERMISSION
 import com.fearmikey.garage.notification.ReminderNotifier
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.obd.ObdConnectionManager
@@ -278,7 +278,7 @@ class SettingsViewModel @Inject constructor(
         val granted = try {
             ContextCompat.checkSelfPermission(
                 context,
-                Manifest.permission.POST_NOTIFICATIONS,
+                POST_NOTIFICATIONS_PERMISSION,
             ) == PackageManager.PERMISSION_GRANTED
         } catch (_: Exception) {
             false

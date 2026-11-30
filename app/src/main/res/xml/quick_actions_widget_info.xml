@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- targetCellWidth/Height are read on Android 12+; older launchers size from minWidth/minHeight. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:targetApi="s"
     android:minWidth="180dp"
     android:minHeight="60dp"
     android:targetCellWidth="3"

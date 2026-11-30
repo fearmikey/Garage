@@ -47,7 +47,9 @@ object MaintenanceScheduleEngine {
                         ReminderStatus.OK -> 2
                         ReminderStatus.COMPLETED -> 3
                     }},
-                    { it.nextDueMileage ?: Int.MAX_VALUE },
+                    // Same type as nextDueMileage: compareBy casts both sides to one Comparable,
+                    // so a mixed Int/Double pair throws ClassCastException.
+                    { it.nextDueMileage ?: Double.MAX_VALUE },
                     { it.nextDueDate ?: Long.MAX_VALUE },
                 ),
             )

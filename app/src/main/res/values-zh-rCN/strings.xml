@@ -296,6 +296,7 @@
     <string name="obd_picker_pair_new">配对新设备</string>
     <string name="obd_picker_refresh_list">刷新列表</string>
     <string name="obd_picker_ble_hint">低功耗蓝牙适配器（如 Vgate iCar Pro BLE、OBDLink CX、Veepeak BLE+）无需配对。插入适配器，打开点火开关，然后扫描即可。</string>
+    <string name="obd_picker_ble_location_hint">在 Android 11 及更低版本上，扫描需要位置权限并开启位置信息。Garage 仅将其用于查找适配器。</string>
     <string name="obd_picker_ble_empty">尚未找到低功耗蓝牙设备。</string>
     <string name="obd_picker_scanning">正在扫描…</string>
     <string name="obd_picker_scan_for_adapters">扫描适配器</string>

@@ -41,7 +41,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.core.os.LocaleListCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
@@ -50,6 +49,7 @@ import com.fearmikey.garage.ui.components.verticalScrollbar
 import com.fearmikey.garage.ui.obd.ObdDevicePickerDialog
 import com.fearmikey.garage.ui.obd.hasObdBluetoothPermissions
 import com.fearmikey.garage.ui.util.AppCurrency
+import com.fearmikey.garage.ui.util.AppLanguage
 import com.fearmikey.garage.ui.util.UnitSystem
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -100,14 +100,7 @@ fun UserPreferencesSettingsScreen(
                 .verticalScrollbar(listState),
         ) {
             item {
-                val currentLocales = remember(showLanguageDialog) {
-                    try {
-                        context.getSystemService(android.app.LocaleManager::class.java)?.applicationLocales
-                    } catch (_: Throwable) {
-                        null
-                    }
-                }
-                val currentLang = if (currentLocales == null || currentLocales.isEmpty) "" else currentLocales.get(0)?.language ?: ""
+                val currentLang = remember(showLanguageDialog) { AppLanguage.current(context) }
                 val languageName = when (currentLang) {
                     "en" -> stringResource(R.string.language_english)
                     "fr" -> stringResource(R.string.language_french)
@@ -209,24 +202,12 @@ fun UserPreferencesSettingsScreen(
     }
 
     if (showLanguageDialog) {
-        val currentLocales = remember {
-            try {
-                context.getSystemService(android.app.LocaleManager::class.java)?.applicationLocales
-            } catch (_: Throwable) {
-                null
-            }
-        }
-        val currentLang = if (currentLocales == null || currentLocales.isEmpty) "" else currentLocales.get(0)?.language ?: ""
+        val currentLang = remember { AppLanguage.current(context) }
 
         LanguageSelectionDialog(
             selectedLangCode = currentLang,
             onLanguageSelected = { langCode ->
-                try {
-                    val localeManager = context.getSystemService(android.app.LocaleManager::class.java)
-                    localeManager?.applicationLocales = LocaleListCompat.forLanguageTags(langCode).unwrap() as android.os.LocaleList
-                } catch (_: Throwable) {
-                    // Ignore if unsupported
-                }
+                AppLanguage.set(context, langCode)
                 showLanguageDialog = false
             },
             onDismissRequest = { showLanguageDialog = false },

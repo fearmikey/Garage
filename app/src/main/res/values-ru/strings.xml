@@ -299,6 +299,7 @@
     <string name="obd_picker_pair_new">Сопрячь новое устройство</string>
     <string name="obd_picker_refresh_list">Обновить список</string>
     <string name="obd_picker_ble_hint">Адаптеры Bluetooth LE не требуют сопряжения. Вставьте адаптер, включите зажигание и сканируйте.</string>
+    <string name="obd_picker_ble_location_hint">На Android 11 и более ранних версиях для сканирования нужны разрешение на доступ к геолокации и включённая геолокация. Garage использует это только для поиска адаптеров.</string>
     <string name="obd_picker_ble_empty">Устройства Bluetooth LE пока не найдены.</string>
     <string name="obd_picker_scanning">Поиск…</string>
     <string name="obd_picker_scan_for_adapters">Искать адаптеры</string>

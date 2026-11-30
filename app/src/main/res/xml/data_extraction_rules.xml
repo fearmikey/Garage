@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Backup / transfer rules (Android 12+; minSdk is 34, so this is the only file that applies).
+    Backup / transfer rules for Android 12+. On Android 10/11 (minSdk is 29) this file is ignored
+    and android:allowBackup="false" disables both cloud backup and device transfer.
 
     cloud-backup: nothing is uploaded. Garage keeps user data on the device or syncs it only
     through protocols the user configures (WebDAV, LubeLogger, local backup folder); Google

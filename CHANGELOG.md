@@ -1,3 +1,16 @@
+## [1.5.0] - 2026-11-29
+
+### Added
+* **Android 10, 11 and 12 Support:** Garage now installs on Android 10 and newer (previously Android 13 and newer). Where wallpaper-based colors aren't available (Android 10 and 11), the app uses its own color palettes. Paired OBD-II adapters connect without a Bluetooth permission prompt on Android 10 and 11; scanning for Bluetooth LE adapters there needs the Location permission with Location turned on, which Android requires for Bluetooth scans.
+* **In-App Language on Older Android:** The language picker in Settings and during onboarding also works on Android 10 to 12, which have no per-app language setting of their own.
+* **Supply Links:** Supplies can have a product link. It's shown on the supply card and syncs with the supply's link in LubeLogger (DB v37 → v38).
+
+### Changed
+* **Mod Links in LubeLogger:** A mod's product link now syncs as a regular LubeLogger link instead of a "Garage Product URL" extra field. Existing fields are converted on the next sync, and a link added in LubeLogger shows up in Garage.
+
+### Fixed
+* **Maintenance Suggestions Crash:** Schedules that mix mileage-based tasks with time-only tasks (e.g. yearly checks) no longer crash when they're sorted.
+
 ## [1.4.3] - 2026-11-19
 
 ### Added

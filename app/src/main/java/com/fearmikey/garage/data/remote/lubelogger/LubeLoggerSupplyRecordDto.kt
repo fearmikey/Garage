@@ -9,7 +9,8 @@ import com.google.gson.annotations.SerializedName
  * [cost] is the total paid for [partQuantity] units. Text fields are nullable because Gson
  * ignores Kotlin null-safety when the server omits them.
  *
- * Updates overwrite every field, so [tags], [extraFields] and [files] are sent back unchanged.
+ * Updates overwrite every field, so [tags], [extraFields] and [files] are sent back unchanged,
+ * apart from the supply's link, which lives in [files] (see `withProductLink`).
  */
 data class LubeLoggerSupplyRecordDto(
     @SerializedName("id") val id: String? = null,

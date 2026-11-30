@@ -90,7 +90,8 @@ UNSIGNED=app/build/outputs/apk/release/app-release-unsigned.apk
 [[ -f $UNSIGNED ]] || die "build produced no $UNSIGNED"
 
 # --- Sign: only add the APK Signing Block ----------------------------------
-# Must match what's already published: v2 only (minSdk 33), entries untouched.
+# Must match what's already published: v2 only (enough for minSdk 29; only
+# Android 6 and lower need v1), entries untouched.
 mkdir -p "$DIST_DIR"
 OUT=$DIST_DIR/app-release.apk
 rm -f "$OUT"

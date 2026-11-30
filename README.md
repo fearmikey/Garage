@@ -1,8 +1,8 @@
 # Garage
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.4.3-blue.svg)](CHANGELOG.md)
-[![Android Min SDK](https://img.shields.io/badge/Min%20SDK-33-brightgreen.svg)](https://developer.android.com/about/versions/13)
+[![Version](https://img.shields.io/badge/Version-1.5.0-blue.svg)](CHANGELOG.md)
+[![Android Min SDK](https://img.shields.io/badge/Min%20SDK-29-brightgreen.svg)](https://developer.android.com/about/versions/10)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-purple.svg?logo=kotlin)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285F4.svg?logo=android)](https://developer.android.com/jetpack/compose)
 
@@ -161,7 +161,7 @@ Garage/
 
 * **Android Studio:** Ladybug (2024.2.1) or newer recommended
 * **JDK:** Java 17 or higher
-* **Android SDK:** Min SDK 33 (Android 13) / Target SDK 37
+* **Android SDK:** Min SDK 29 (Android 10) / Target SDK 37
 
 ### Installation
 
@@ -175,7 +175,7 @@ Garage/
 3. **Sync Gradle**
    Allow Gradle to download dependencies and sync project files.
 4. **Run the Application**
-   Select a connected device or emulator running Android 13+ (API 33+) and click **Run** (`Shift + F10`).
+   Select a connected device or emulator running Android 10+ (API 29+) and click **Run** (`Shift + F10`).
 
 ---
 
