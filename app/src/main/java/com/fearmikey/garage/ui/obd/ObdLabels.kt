@@ -80,4 +80,5 @@ val ObdAdapterError.messageRes: Int
         ObdAdapterError.LOW_VOLTAGE -> R.string.obd_error_low_voltage
         ObdAdapterError.BUS_INIT -> R.string.obd_error_bus_init
         ObdAdapterError.INTERNAL -> R.string.obd_error_internal
+        ObdAdapterError.NOT_ELM327 -> R.string.obd_error_not_elm327
     }

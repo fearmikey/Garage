@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">Адаптер перезапустился из-за низкого напряжения. Проверьте аккумулятор автомобиля.</string>
     <string name="obd_error_bus_init">Адаптер сообщил об ошибке инициализации шины. Зажигание включено?</string>
     <string name="obd_error_internal">Адаптер сообщил о внутренней ошибке %1$s.</string>
+    <string name="obd_error_not_elm327">Адаптер не отвечает на команды ELM327. Если это адаптер Deep OBD, установите прошивку ELM327 через приложение Deep OBD и повторите попытку.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Двигатель (ECM)</string>

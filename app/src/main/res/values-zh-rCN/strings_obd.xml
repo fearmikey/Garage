@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">适配器因电压过低而重置。请检查车辆蓄电池。</string>
     <string name="obd_error_bus_init">适配器报告总线初始化错误。点火开关是否已打开？</string>
     <string name="obd_error_internal">适配器报告内部错误 %1$s。</string>
+    <string name="obd_error_not_elm327">适配器不响应 ELM327 命令。如果这是 Deep OBD 适配器，请在 Deep OBD 应用中刷入 ELM327 固件，然后重试。</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">发动机 (ECM)</string>

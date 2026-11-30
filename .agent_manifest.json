@@ -197,7 +197,7 @@
       ]
     },
     "obd2_diagnostics": {
-      "description": "Bluetooth/Wi-Fi OBD-II scanner integration for reading real-time PID data, clearing DTC diagnostic trouble codes.",
+      "description": "Bluetooth/Wi-Fi OBD-II scanner integration for reading real-time PID data, clearing DTC diagnostic trouble codes. ELM327 only: ObdParser.init() sends ATZ twice and, if neither gets a '>' prompt, throws ObdAdapterException(NOT_ELM327), shown as R.string.obd_error_not_elm327 (tells Deep OBD adapter owners to flash the ELM327 firmware from the Deep OBD app). There is no Deep OBD / ediabaslib protocol support.",
       "core_logic": [
         "app/src/main/java/com/fearmikey/garage/obd/ObdConnectionManager.kt",
         "app/src/main/java/com/fearmikey/garage/obd/ObdParser.kt",

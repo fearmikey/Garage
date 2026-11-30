@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">El adaptador se reinició por bajo voltaje. Comprueba la batería del vehículo.</string>
     <string name="obd_error_bus_init">El adaptador informó de un error de inicialización del bus. ¿Está puesto el contacto?</string>
     <string name="obd_error_internal">El adaptador informó del error interno %1$s.</string>
+    <string name="obd_error_not_elm327">El adaptador no responde a los comandos ELM327. Si es un adaptador Deep OBD, instala el firmware ELM327 desde la app Deep OBD y vuelve a intentarlo.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Motor (ECM)</string>

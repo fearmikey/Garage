@@ -1,0 +1,3 @@
+Fixed:
+• OBD-II: adapters that don't speak ELM327 (e.g. Deep OBD firmware, wrong Wi-Fi port) now get a clear error instead of a timeout. Deep OBD owners are told to flash the ELM327 firmware.
+• The vehicle cover photo no longer fills the whole screen on landscape phones and car head units, so the add/edit form can be scrolled.

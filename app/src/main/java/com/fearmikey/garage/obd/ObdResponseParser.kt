@@ -4,8 +4,12 @@ package com.fearmikey.garage.obd
  * Thrown when the adapter reports a condition that means it cannot talk to the vehicle
  * (e.g. `UNABLE TO CONNECT`, `CAN ERROR`, `BUS INIT: ...ERROR`).
  */
-/** Why the adapter refused to talk to the vehicle; lets the UI show a translated message. */
-enum class ObdAdapterError { UNABLE_TO_CONNECT, CAN_BUS, VEHICLE_BUS, BUS_FEEDBACK, LOW_VOLTAGE, BUS_INIT, INTERNAL }
+/**
+ * Why the adapter refused to talk to the vehicle; lets the UI show a translated message.
+ * [NOT_ELM327]: the link opened but nothing answered the ELM327 reset, e.g. an adapter running
+ * Deep OBD (ediabaslib) firmware, which speaks its own binary protocol.
+ */
+enum class ObdAdapterError { UNABLE_TO_CONNECT, CAN_BUS, VEHICLE_BUS, BUS_FEEDBACK, LOW_VOLTAGE, BUS_INIT, INTERNAL, NOT_ELM327 }
 
 /**
  * @param message English description (logs, tests).

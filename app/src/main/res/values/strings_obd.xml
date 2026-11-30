@@ -33,6 +33,7 @@
     <string name="obd_error_low_voltage">The adapter reset due to low voltage. Check the vehicle battery.</string>
     <string name="obd_error_bus_init">The adapter reported a bus initialization error. Is the ignition on?</string>
     <string name="obd_error_internal">The adapter reported internal error %1$s.</string>
+    <string name="obd_error_not_elm327">The adapter doesn\'t respond to ELM327 commands. If it\'s a Deep OBD adapter, flash the ELM327 firmware from the Deep OBD app, then try again.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Engine (ECM)</string>

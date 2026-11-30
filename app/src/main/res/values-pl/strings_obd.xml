@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">Adapter zresetował się z powodu niskiego napięcia. Sprawdź akumulator pojazdu.</string>
     <string name="obd_error_bus_init">Adapter zgłosił błąd inicjalizacji magistrali. Czy zapłon jest włączony?</string>
     <string name="obd_error_internal">Adapter zgłosił błąd wewnętrzny %1$s.</string>
+    <string name="obd_error_not_elm327">Adapter nie odpowiada na polecenia ELM327. Jeśli to adapter Deep OBD, wgraj firmware ELM327 w aplikacji Deep OBD i spróbuj ponownie.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Silnik (ECM)</string>

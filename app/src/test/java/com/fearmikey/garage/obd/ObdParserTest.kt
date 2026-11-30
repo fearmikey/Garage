@@ -519,4 +519,31 @@ class ObdParserSessionTest {
         val parser = ObdParser(elm.input, elm.output, StandardTestDispatcher(testScheduler))
         parser.init()
     }
+
+    @Test
+    fun `adapter that never answers the reset is reported as not elm327`() = runTest {
+        // E.g. Deep OBD firmware: the Bluetooth link works, but ASCII AT commands go unanswered.
+        val elm = FakeElm327(silentCommands = setOf("ATZ"))
+        val parser = ObdParser(elm.input, elm.output, StandardTestDispatcher(testScheduler))
+
+        val error = runCatching { parser.init() }.exceptionOrNull()
+
+        assertTrue(error is ObdAdapterException)
+        assertEquals(ObdAdapterError.NOT_ELM327, (error as ObdAdapterException).reason)
+        assertEquals(listOf("ATZ", "ATZ"), elm.commands)
+    }
+
+    @Test
+    fun `reset that is only dropped once still initializes`() = runTest {
+        val elm = FakeElm327.canCar()
+        elm.silentCommands += "ATZ"
+        val parser = ObdParser(elm.input, elm.output, StandardTestDispatcher(testScheduler))
+        // The adapter wakes up after the first reset attempt.
+        elm.onCommand = { if (it == "ATZ") elm.silentCommands -= "ATZ" }
+
+        parser.init()
+
+        assertEquals(2, elm.commands.count { it == "ATZ" })
+        assertTrue(parser.isSupported(0x05))
+    }
 }

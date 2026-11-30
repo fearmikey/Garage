@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">L\'adaptateur a redémarré à cause d\'une tension trop basse. Vérifiez la batterie du véhicule.</string>
     <string name="obd_error_bus_init">L\'adaptateur signale une erreur d\'initialisation du bus. Le contact est-il mis ?</string>
     <string name="obd_error_internal">L\'adaptateur signale l\'erreur interne %1$s.</string>
+    <string name="obd_error_not_elm327">L\'adaptateur ne répond pas aux commandes ELM327. S\'il s\'agit d\'un adaptateur Deep OBD, installez le firmware ELM327 depuis l\'application Deep OBD, puis réessayez.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Moteur (ECM)</string>

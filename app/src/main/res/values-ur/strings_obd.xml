@@ -33,6 +33,7 @@
     <string name="obd_error_low_voltage">کم وولٹیج کی وجہ سے اڈاپٹر ری سیٹ ہو گیا۔ گاڑی کی بیٹری چیک کریں۔</string>
     <string name="obd_error_bus_init">اڈاپٹر نے bus شروع کرنے میں خرابی بتائی۔ کیا اگنیشن آن ہے؟</string>
     <string name="obd_error_internal">اڈاپٹر نے اندرونی خرابی %1$s بتائی۔</string>
+    <string name="obd_error_not_elm327">اڈاپٹر ELM327 کمانڈز کا جواب نہیں دے رہا۔ اگر یہ Deep OBD اڈاپٹر ہے تو Deep OBD ایپ سے ELM327 فرم ویئر انسٹال کریں، پھر دوبارہ کوشش کریں۔</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">انجن (ECM)</string>

@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">O adaptador reiniciou por tensão baixa. Verifique a bateria do veículo.</string>
     <string name="obd_error_bus_init">O adaptador relatou um erro de inicialização do barramento. A ignição está ligada?</string>
     <string name="obd_error_internal">O adaptador relatou o erro interno %1$s.</string>
+    <string name="obd_error_not_elm327">O adaptador não responde a comandos ELM327. Se for um adaptador Deep OBD, instale o firmware ELM327 pelo app Deep OBD e tente novamente.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Motor (ECM)</string>

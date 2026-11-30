@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">Der Adapter wurde wegen Unterspannung zurückgesetzt. Prüfen Sie die Fahrzeugbatterie.</string>
     <string name="obd_error_bus_init">Der Adapter meldet einen Fehler bei der Businitialisierung. Ist die Zündung an?</string>
     <string name="obd_error_internal">Der Adapter meldet den internen Fehler %1$s.</string>
+    <string name="obd_error_not_elm327">Der Adapter reagiert nicht auf ELM327-Befehle. Falls es ein Deep-OBD-Adapter ist, spielen Sie in der Deep-OBD-App die ELM327-Firmware auf und versuchen Sie es erneut.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Motor (ECM)</string>

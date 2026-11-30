@@ -34,8 +34,8 @@ android {
         applicationId = "com.fearmikey.garage"
         minSdk = 29
         targetSdk = 37
-        versionCode = 37
-        versionName = "1.5.0"
+        versionCode = 38
+        versionName = "1.5.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

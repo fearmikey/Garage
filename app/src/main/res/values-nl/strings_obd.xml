@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">De adapter is herstart door te lage spanning. Controleer de accu van het voertuig.</string>
     <string name="obd_error_bus_init">De adapter meldt een fout bij het initialiseren van de bus. Staat het contact aan?</string>
     <string name="obd_error_internal">De adapter meldt interne fout %1$s.</string>
+    <string name="obd_error_not_elm327">De adapter reageert niet op ELM327-commando\'s. Is het een Deep OBD-adapter? Zet dan de ELM327-firmware erop via de Deep OBD-app en probeer het opnieuw.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Motor (ECM)</string>

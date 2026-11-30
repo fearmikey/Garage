@@ -45,11 +45,12 @@ class ObdParser(
      * Resets and configures the adapter, lets it auto-detect the vehicle protocol, and reads
      * the supported-PID bitmaps.
      *
-     * @throws ObdAdapterException if the vehicle can't be reached.
-     * @throws ObdTimeoutException if the adapter doesn't respond.
+     * @throws ObdAdapterException if the vehicle can't be reached, or with
+     *   [ObdAdapterError.NOT_ELM327] if the adapter never answers the reset.
+     * @throws ObdTimeoutException if the adapter stops responding later on.
      */
     suspend fun init() {
-        sendRaw("ATZ", RESET_TIMEOUT_MS)
+        reset()
         delay(RESET_SETTLE_MS)
         for (command in listOf("ATE0", "ATL0", "ATS0", "ATH0", "ATAT1", "ATSP0")) {
             sendRaw(command, DEFAULT_TIMEOUT_MS)
@@ -71,6 +72,25 @@ class ObdParser(
             ObdResponseParser.parseProtocolNumber(ObdResponseParser.cleanLines(sendRaw("ATDPN")))
         }.getOrNull()
         protocolName = ObdResponseParser.protocolName(protocolNumber)
+    }
+
+    /**
+     * Sends `ATZ`, once more if the first one goes unanswered (some adapters drop the first
+     * command after the link opens). A real ELM327 answers a reset even with the ignition off,
+     * since it's powered by the OBD port, so silence means the adapter doesn't speak ELM327 at
+     * all: typically Deep OBD firmware, a wrong Wi-Fi port, or a paired device that isn't an
+     * OBD adapter.
+     */
+    private suspend fun reset() {
+        repeat(RESET_ATTEMPTS) {
+            try {
+                sendRaw("ATZ", RESET_TIMEOUT_MS)
+                return
+            } catch (_: ObdTimeoutException) {
+                // Try again, then give up below.
+            }
+        }
+        throw ObdAdapterException("The adapter did not answer the ELM327 reset (ATZ).", ObdAdapterError.NOT_ELM327)
     }
 
     /** Whether it's worth asking for [pid]. Unknown support (empty bitmap) means "try it". */
@@ -215,6 +235,7 @@ class ObdParser(
         const val RESET_TIMEOUT_MS = 4_000L
         const val PROTOCOL_SEARCH_TIMEOUT_MS = 15_000L
         private const val RESET_SETTLE_MS = 300L
+        private const val RESET_ATTEMPTS = 2
         private const val POLL_INTERVAL_MS = 10L
     }
 }

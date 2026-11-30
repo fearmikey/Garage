@@ -1,3 +1,9 @@
+## [1.5.1] - 2026-11-30
+
+### Fixed
+* **Non-ELM327 OBD Adapters:** If an adapter doesn't answer the ELM327 reset (sent twice), the scanner now says the adapter doesn't speak ELM327, instead of a generic timeout. Deep OBD adapter owners are told to flash the ELM327 firmware from the Deep OBD app. This also catches a wrong Wi-Fi port or a paired device that isn't an OBD adapter.
+* **Cover Photo on Wide Screens:** On landscape phones and car head units, the vehicle cover photo in the add/edit screen no longer fills the whole screen. It's capped at 40% of the window height, so the form can be scrolled.
+
 ## [1.5.0] - 2026-11-29
 
 ### Added

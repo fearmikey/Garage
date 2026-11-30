@@ -32,6 +32,7 @@
     <string name="obd_error_low_voltage">Adaptör düşük voltaj nedeniyle sıfırlandı. Araç aküsünü kontrol edin.</string>
     <string name="obd_error_bus_init">Adaptör bir veri yolu başlatma hatası bildirdi. Kontak açık mı?</string>
     <string name="obd_error_internal">Adaptör %1$s dahili hatasını bildirdi.</string>
+    <string name="obd_error_not_elm327">Adaptör ELM327 komutlarına yanıt vermiyor. Bir Deep OBD adaptörüyse Deep OBD uygulamasından ELM327 yazılımını yükleyin ve tekrar deneyin.</string>
 
     <!-- OBD2 scanner: control modules that reported a code -->
     <string name="obd_module_engine">Motor (ECM)</string>

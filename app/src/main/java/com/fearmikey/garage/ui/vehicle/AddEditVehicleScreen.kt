@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -81,6 +80,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -206,6 +210,18 @@ fun AddEditVehicleScreen(
     )
 }
 
+/** The cover photo never takes more than this share of the window height. */
+private const val MAX_COVER_WINDOW_FRACTION = 0.4f
+
+/** Full width at 21:9, cropped to [maxHeight] when that would be taller. */
+private fun Modifier.coverPhotoSize(maxHeight: Dp): Modifier = fillMaxWidth().layout { measurable, constraints ->
+    val width = constraints.maxWidth
+    val height = minOf((width * 9f / 21f).toInt(), maxHeight.roundToPx())
+        .coerceIn(constraints.minHeight, constraints.maxHeight)
+    val placeable = measurable.measure(Constraints.fixed(width, height))
+    layout(width, height) { placeable.place(0, 0) }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AddEditVehicleContent(
@@ -277,6 +293,11 @@ private fun AddEditVehicleContent(
         },
     ) { innerPadding ->
         val scrollState = rememberScrollState()
+        // On short, wide windows (landscape phones, car head units) a full-width 21:9 cover would
+        // fill the whole viewport, and dragging on a photo repositions it instead of scrolling.
+        val maxCoverHeight = with(LocalDensity.current) {
+            (LocalWindowInfo.current.containerSize.height * MAX_COVER_WINDOW_FRACTION).toDp()
+        }
         Column(
             modifier = Modifier
                 .padding(innerPadding)
@@ -294,8 +315,7 @@ private fun AddEditVehicleContent(
 
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(21f / 9f)
+                            .coverPhotoSize(maxCoverHeight)
                             .clip(RoundedCornerShape(12.dp))
                             .background(MaterialTheme.colorScheme.surfaceVariant)
                             .pointerInput(currentPage) {
@@ -428,8 +448,7 @@ private fun AddEditVehicleContent(
             } else {
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(21f / 9f)
+                        .coverPhotoSize(maxCoverHeight)
                         .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .clickable {

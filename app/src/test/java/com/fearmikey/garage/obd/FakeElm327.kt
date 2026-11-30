@@ -19,6 +19,9 @@ class FakeElm327(
     val silentCommands: MutableSet<String> = silentCommands.toMutableSet()
     val commands = mutableListOf<String>()
 
+    /** Called after a command is recorded but before it's answered (or ignored). */
+    var onCommand: (String) -> Unit = {}
+
     /** When true, every read fails as if the link dropped. */
     @Volatile
     var broken = false
@@ -59,7 +62,9 @@ class FakeElm327(
             "ATH1" -> headersOn = true
             "ATH0", "ATZ" -> headersOn = false
         }
-        if (command in silentCommands) return
+        val silent = command in silentCommands
+        onCommand(command)
+        if (silent) return
         val reply = (if (headersOn) headerResponses[command] else null)
             ?: responses[command]
             ?: when {
