@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">Pontos vazados: leituras incomuns, toque para revisar</string>
     <string name="trend_legend_inspect">Toque ou arraste para inspecionar</string>
     <string name="trend_not_enough_data">Ainda não há dados suficientes neste período. Tente um período maior.</string>
+    <string name="fuel_price_per_kwh">Preço por kWh (%1$s)</string>
 </resources>

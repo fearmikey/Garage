@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">İçi boş noktalar: olağan dışı değerler, incelemek için dokunun</string>
     <string name="trend_legend_inspect">İncelemek için dokunun veya sürükleyin</string>
     <string name="trend_not_enough_data">Bu aralıkta henüz yeterli veri yok. Daha geniş bir aralık deneyin.</string>
+    <string name="fuel_price_per_kwh">kWh başına fiyat (%1$s)</string>
 </resources>

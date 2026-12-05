@@ -1,5 +1,6 @@
 package com.fearmikey.garage.data.fuel
 
+import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.ui.util.UnitConverter
 
@@ -106,4 +107,15 @@ object ChargingCalculator {
             history = history,
         )
     }
+
+    /**
+     * Price per kWh of the most recent home charge that has both energy and cost, used as the
+     * default price for a new charge (home electricity rates rarely change between sessions).
+     * Returns null when no such charge exists.
+     */
+    fun lastHomePricePerKwh(records: List<ChargingRecord>): Double? =
+        records
+            .filter { (it.vendorType == ChargerVendorType.HOME) && (it.kwhAdded > 0.0) && (it.totalCost > 0.0) }
+            .maxByOrNull { it.date }
+            ?.let { it.totalCost / it.kwhAdded }
 }

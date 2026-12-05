@@ -52,4 +52,5 @@
     <string name="trend_legend_outliers">Hollow dots: unusual readings, tap to review</string>
     <string name="trend_legend_inspect">Tap or drag to inspect</string>
     <string name="trend_not_enough_data">Not enough data in this range yet. Try a wider range.</string>
+    <string name="fuel_price_per_kwh">Price per kWh (%1$s)</string>
 </resources>

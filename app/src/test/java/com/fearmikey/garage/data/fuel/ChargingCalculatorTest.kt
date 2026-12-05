@@ -1,8 +1,10 @@
 package com.fearmikey.garage.data.fuel
 
+import com.fearmikey.garage.data.local.entity.ChargerVendorType
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ChargingCalculatorTest {
@@ -108,5 +110,28 @@ class ChargingCalculatorTest {
         assertEquals(95.0, health.capacityRetentionPercent!!, 0.1) // 285 / 300 = 95.0%
         assertEquals(5.0, health.degradationPercent!!, 0.1) // 100 - 95 = 5.0%
         assertEquals(3, health.history.size)
+    }
+
+    @Test
+    fun `lastHomePricePerKwh uses the newest home charge with cost`() {
+        val records = listOf(
+            ChargingRecord(id = 1, vehicleId = 1, date = 1000L, mileage = 100.0, kwhAdded = 40.0, totalCost = 4.0),
+            ChargingRecord(id = 2, vehicleId = 1, date = 2000L, mileage = 200.0, kwhAdded = 50.0, totalCost = 7.5),
+            // Newer, but public: ignored.
+            ChargingRecord(id = 3, vehicleId = 1, date = 3000L, mileage = 300.0, kwhAdded = 30.0, totalCost = 15.0, vendorType = ChargerVendorType.PUBLIC),
+            // Newer home charge without a cost: ignored.
+            ChargingRecord(id = 4, vehicleId = 1, date = 4000L, mileage = 400.0, kwhAdded = 20.0, totalCost = 0.0),
+        )
+
+        assertEquals(0.15, ChargingCalculator.lastHomePricePerKwh(records)!!, 1e-9)
+    }
+
+    @Test
+    fun `lastHomePricePerKwh is null without a usable home charge`() {
+        assertNull(ChargingCalculator.lastHomePricePerKwh(emptyList()))
+        val publicOnly = listOf(
+            ChargingRecord(id = 1, vehicleId = 1, date = 1000L, mileage = 100.0, kwhAdded = 40.0, totalCost = 12.0, vendorType = ChargerVendorType.PUBLIC),
+        )
+        assertNull(ChargingCalculator.lastHomePricePerKwh(publicOnly))
     }
 }
