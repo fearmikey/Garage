@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">Пустые точки: необычные значения, нажмите для проверки</string>
     <string name="trend_legend_inspect">Нажмите или проведите для просмотра</string>
     <string name="trend_not_enough_data">Недостаточно данных за этот период. Выберите период шире.</string>
+    <string name="fuel_price_per_kwh">Цена за кВт·ч (%1$s)</string>
 </resources>

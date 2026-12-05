@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">Points creux : valeurs inhabituelles, touchez pour vérifier</string>
     <string name="trend_legend_inspect">Touchez ou faites glisser pour inspecter</string>
     <string name="trend_not_enough_data">Pas encore assez de données sur cette période. Essayez une période plus longue.</string>
+    <string name="fuel_price_per_kwh">Prix par kWh (%1$s)</string>
 </resources>

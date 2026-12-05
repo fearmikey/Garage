@@ -52,4 +52,5 @@
     <string name="trend_legend_outliers">空心点：异常读数，点按以查看</string>
     <string name="trend_legend_inspect">点按或拖动以查看</string>
     <string name="trend_not_enough_data">此范围内数据不足。请尝试更大的范围。</string>
+    <string name="fuel_price_per_kwh">每 kWh 价格（%1$s）</string>
 </resources>

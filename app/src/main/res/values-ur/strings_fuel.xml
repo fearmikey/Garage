@@ -52,4 +52,5 @@
     <string name="trend_legend_outliers">خالی نقطے: غیر معمولی ریڈنگز، جائزے کے لیے ٹیپ کریں</string>
     <string name="trend_legend_inspect">دیکھنے کے لیے ٹیپ کریں یا گھسیٹیں</string>
     <string name="trend_not_enough_data">اس رینج میں ابھی کافی ڈیٹا نہیں۔ وسیع رینج آزمائیں۔</string>
+    <string name="fuel_price_per_kwh">فی kWh قیمت (%1$s)</string>
 </resources>

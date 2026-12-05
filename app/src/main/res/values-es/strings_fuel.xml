@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">Puntos huecos: lecturas inusuales, toca para revisar</string>
     <string name="trend_legend_inspect">Toca o arrastra para inspeccionar</string>
     <string name="trend_not_enough_data">Aún no hay suficientes datos en este periodo. Prueba uno más amplio.</string>
+    <string name="fuel_price_per_kwh">Precio por kWh (%1$s)</string>
 </resources>

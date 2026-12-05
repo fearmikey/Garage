@@ -1,6 +1,7 @@
 package com.fearmikey.garage.ui.fuel
 
 import kotlin.math.roundToInt
+import java.util.Locale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -88,6 +89,7 @@ import com.fearmikey.garage.data.fuel.BatteryHealthPoint
 import com.fearmikey.garage.data.fuel.BatteryHealthSummary
 import com.fearmikey.garage.data.local.entity.ChargerSpeed
 import com.fearmikey.garage.data.local.entity.ChargerVendorType
+import com.fearmikey.garage.data.fuel.ChargingCalculator
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.FuelRecord
@@ -200,6 +202,8 @@ fun FuelScreen(
 
     if (showAddChargingSheet) {
         AddEditChargingRecordSheet(
+            // Home electricity rates rarely change, so start from the last home charge's price.
+            defaultPricePerKwh = ChargingCalculator.lastHomePricePerKwh(uiState.chargingRecords),
             unitSystem = uiState.unitSystem,
             currencySymbol = uiState.currencySymbol,
             onDismiss = { showAddChargingSheet = false },
@@ -325,6 +329,7 @@ private fun FuelContent(
                                 record = record,
                                 unitSystem = uiState.unitSystem,
                                 currencySymbol = uiState.currencySymbol,
+                                onEdit = { onEditChargingRecord(record) },
                                 onDelete = { onDeleteChargingRecord(record) },
                             )
                         }
@@ -373,6 +378,7 @@ private fun FuelContent(
                                 currencySymbol = uiState.currencySymbol,
                                 bestMpg = uiState.bestMpg,
                                 worstMpg = uiState.worstMpg,
+                                onEdit = { onEditFuelRecord(record) },
                                 onDelete = { onDeleteRecord(record) },
                             )
                         }
@@ -563,6 +569,7 @@ private fun ChargingRecordRow(
     currencySymbol: String,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    onEdit: () -> Unit = {},
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -589,7 +596,7 @@ private fun ChargingRecordRow(
         )
     }
 
-    Card(modifier = modifier.fillMaxWidth()) {
+    Card(modifier = modifier.fillMaxWidth(), onClick = onEdit) {
         Row(
             modifier = Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -656,6 +663,8 @@ internal fun AddEditChargingRecordSheet(
     initial: ChargingRecord? = null,
     unitSystem: UnitSystem = UnitSystem.IMPERIAL,
     currencySymbol: String = "$",
+    /** Price per kWh pre-filled for a new charge (ignored when editing [initial]). */
+    defaultPricePerKwh: Double? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var mileage by remember {
@@ -670,6 +679,17 @@ internal fun AddEditChargingRecordSheet(
     var percentStart by remember { mutableStateOf(initial?.batteryPercentStart?.toString() ?: "20") }
     var percentEnd by remember { mutableStateOf(initial?.batteryPercentEnd?.toString() ?: "80") }
     var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
+    // Optional helper: typing a price per kWh fills in the total cost (price x kWh), and typing
+    // a total updates the price. Only totalCost is stored.
+    var pricePerKwh by remember {
+        mutableStateOf(
+            when {
+                initial == null -> defaultPricePerKwh?.let(::formatPricePerKwh).orEmpty()
+                (initial.kwhAdded > 0.0) && (initial.totalCost > 0.0) -> formatPricePerKwh(initial.totalCost / initial.kwhAdded)
+                else -> ""
+            }
+        )
+    }
     var estRange100 by remember {
         mutableStateOf(
             initial?.estimatedRangeAt100?.let { UnitConverter.displayDistanceValue(it, unitSystem).toString() }.orEmpty()
@@ -758,7 +778,14 @@ internal fun AddEditChargingRecordSheet(
 
             OutlinedTextField(
                 value = kwhAdded,
-                onValueChange = { kwhAdded = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
+                onValueChange = {
+                    kwhAdded = it.filter { c -> c.isDigit() || c == '.' || c == ',' }
+                    val kwh = kwhAdded.parseToDoubleOrNull()
+                    val price = pricePerKwh.parseToDoubleOrNull()
+                    if ((kwh != null) && (kwh > 0.0) && (price != null)) {
+                        totalCost = formatTotalCost(price * kwh)
+                    }
+                },
                 label = { Text(stringResource(R.string.fuel_kwh_added)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
@@ -822,19 +849,38 @@ internal fun AddEditChargingRecordSheet(
             }
 
             OutlinedTextField(
+                value = pricePerKwh,
+                onValueChange = {
+                    pricePerKwh = it.filter { c -> c.isDigit() || c == '.' || c == ',' }
+                    val price = pricePerKwh.parseToDoubleOrNull()
+                    if ((kwhValue != null) && (kwhValue > 0.0) && (price != null)) {
+                        totalCost = formatTotalCost(price * kwhValue)
+                    }
+                },
+                label = { Text(stringResource(R.string.fuel_price_per_kwh, currencySymbol)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Decimal,
+                    imeAction = ImeAction.Next,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            OutlinedTextField(
                 value = totalCost,
-                onValueChange = { totalCost = it.filter { c -> c.isDigit() || c == '.' || c == ',' } },
+                onValueChange = {
+                    totalCost = it.filter { c -> c.isDigit() || c == '.' || c == ',' }
+                    val cost = totalCost.parseToDoubleOrNull()
+                    if ((kwhValue != null) && (kwhValue > 0.0) && (cost != null)) {
+                        pricePerKwh = formatPricePerKwh(cost / kwhValue)
+                    }
+                },
                 label = { Text(stringResource(R.string.fuel_total_cost)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Next,
                 ),
-                supportingText = {
-                    if ((kwhValue != null) && (kwhValue > 0.0) && (totalCostValue != null)) {
-                        Text("%s%.3f / kWh".format(currencySymbol, totalCostValue / kwhValue))
-                    }
-                },
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -926,6 +972,13 @@ internal fun AddEditChargingRecordSheet(
         }
     }
 }
+
+/** Formats a price per kWh for the input field: up to 3 decimals, no trailing zeros. */
+internal fun formatPricePerKwh(value: Double): String =
+    String.format(Locale.ROOT, "%.3f", value).trimEnd('0').trimEnd('.')
+
+/** Formats a computed total cost for the input field with 2 decimals. */
+internal fun formatTotalCost(value: Double): String = String.format(Locale.ROOT, "%.2f", value)
 
 @Composable
 private fun bestMpgColors(): Pair<Color, Color> {
@@ -1063,6 +1116,7 @@ private fun FuelRecordRow(
     unitSystem: UnitSystem,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    onEdit: () -> Unit = {},
     currencySymbol: String = "$",
     bestMpg: Double? = null,
     worstMpg: Double? = null,

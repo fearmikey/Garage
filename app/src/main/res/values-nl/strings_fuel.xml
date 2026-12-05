@@ -50,4 +50,5 @@
     <string name="trend_legend_outliers">Holle punten: ongebruikelijke waarden, tik om te controleren</string>
     <string name="trend_legend_inspect">Tik of sleep om te bekijken</string>
     <string name="trend_not_enough_data">Nog niet genoeg gegevens in deze periode. Probeer een langere periode.</string>
+    <string name="fuel_price_per_kwh">Prijs per kWh (%1$s)</string>
 </resources>
