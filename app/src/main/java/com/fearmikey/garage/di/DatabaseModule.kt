@@ -2,6 +2,7 @@ package com.fearmikey.garage.di
 
 import android.content.Context
 import androidx.room.Room
+import com.fearmikey.garage.data.local.ALL_MANUAL_MIGRATIONS
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_NAME
 import com.fearmikey.garage.data.local.GarageDatabase
 import com.fearmikey.garage.data.local.dao.ChargingDao
@@ -33,6 +34,7 @@ object DatabaseModule {
     @Singleton
     fun provideGarageDatabase(@ApplicationContext context: Context): GarageDatabase =
         Room.databaseBuilder(context, GarageDatabase::class.java, GARAGE_DATABASE_NAME)
+            .addMigrations(*ALL_MANUAL_MIGRATIONS)
             .build()
 
     @Provides

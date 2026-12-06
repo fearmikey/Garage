@@ -422,7 +422,9 @@ private fun parseMaintenanceRecord(
         cost = parseLubeLoggerDouble(cost) ?: 0.0,
         category = category,
         taskName = task,
-        receiptUri = existing?.receiptUri,
+        // Files are mirrored separately (see LubeLoggerAttachmentSync); keep Garage's list.
+        attachments = existing?.attachments.orEmpty(),
+        lubeLoggerFileLocations = existing?.lubeLoggerFileLocations.orEmpty(),
         isDeferred = isDeferred,
         deferredMiles = deferDistance ?: existing?.deferredMiles,
         deferredMonths = deferMonths ?: existing?.deferredMonths,
@@ -726,6 +728,7 @@ fun LubeLoggerOdometerRecordDto.toOdometerCheckIn(localVehicleId: Long, lubeLogg
         cost = 0.0,
         category = MaintenanceCategory.INSPECTION,
         taskName = ODOMETER_CHECK_IN_TASK,
+        attachments = existing?.attachments.orEmpty(),
         lubeLoggerId = recordId,
         lubeLoggerRecordType = LubeLoggerRecordType.ODOMETER
     )

@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Apenas inspecionado (adiar troca)</string>
     <string name="maint_remind_in_distance">Lembrar em (%1$s) *</string>
     <string name="maint_remind_in_months">Lembrar em (meses) *</string>
-    <string name="maint_attached_pdf">Recibo em PDF anexado</string>
-    <string name="maint_pdf_document">Documento PDF</string>
-    <string name="maint_change_attachment">Trocar anexo</string>
     <string name="maint_remove_attachment">Remover anexo</string>
+    <string name="maint_add_attachment">Adicionar anexo</string>
     <string name="maint_attach_receipt">Anexar recibo / nota fiscal (imagem ou PDF)</string>
     <string name="maint_open_receipt">Abrir recibo</string>
     <string name="maint_open_file_failed">Não foi possível abrir o arquivo</string>

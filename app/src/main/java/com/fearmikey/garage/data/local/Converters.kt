@@ -4,6 +4,7 @@ import androidx.room.TypeConverter
 import com.fearmikey.garage.data.local.entity.CustomSpec
 import com.fearmikey.garage.data.local.entity.Drivetrain
 import com.fearmikey.garage.data.local.entity.LubeLoggerRecordType
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.RecallState
@@ -77,6 +78,33 @@ class Converters {
             ?.filterNotNull()
             // Gson bypasses Kotlin defaults, so guard against missing fields in stored JSON.
             ?.map { CustomSpec(label = it.label.orEmpty(), value = it.value.orEmpty()) }
+            .orEmpty()
+
+    @TypeConverter
+    fun fromMaintenanceAttachments(attachments: List<MaintenanceAttachment>): String =
+        gson.toJson(attachments.toTypedArray())
+
+    @TypeConverter
+    fun toMaintenanceAttachments(value: String?): List<MaintenanceAttachment> =
+        runCatching { gson.fromJson(value, Array<MaintenanceAttachment>::class.java) }
+            .getOrNull()
+            ?.filterNotNull()
+            // Gson bypasses Kotlin null-safety: drop entries without a file instead of crashing.
+            ?.mapNotNull { raw ->
+                val storedName: String? = raw.filename
+                val filename = storedName?.trim().orEmpty()
+                if (filename.isEmpty()) null else raw.copy(filename = filename)
+            }
+            .orEmpty()
+
+    @TypeConverter
+    fun fromStringList(values: List<String>): String = gson.toJson(values.toTypedArray())
+
+    @TypeConverter
+    fun toStringList(value: String?): List<String> =
+        runCatching { gson.fromJson(value, Array<String>::class.java) }
+            .getOrNull()
+            ?.filterNotNull()
             .orEmpty()
 
     private companion object {

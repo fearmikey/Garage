@@ -31,6 +31,11 @@ interface LubeLoggerApiService {
     @GET
     suspend fun downloadFile(@retrofit2.http.Url fileUrl: String): Response<okhttp3.ResponseBody>
 
+    /** Like [downloadFile], but the body is streamed instead of buffered (record attachments). */
+    @retrofit2.http.Streaming
+    @GET
+    suspend fun downloadFileStreaming(@retrofit2.http.Url fileUrl: String): Response<okhttp3.ResponseBody>
+
     /**
      * Web-UI endpoint (not part of the public API) that stores an upload under /temp and
      * returns its path as a JSON string. Requires Basic auth; API keys are rejected.
@@ -214,4 +219,13 @@ interface LubeLoggerApiService {
         @Query("entityId") entityId: Int,
         @Query("entityType") entityType: Int,
     ): Response<LubeLoggerOperationResponse>
+
+    /**
+     * Stores uploaded files under the server's /documents and returns them as `UploadedFiles`
+     * entries (`name`, `location`). The parts must be named "documents". This only stores the
+     * files: they appear on a record once its `files` list (sent with an update) includes them.
+     */
+    @Multipart
+    @POST("api/documents/upload")
+    suspend fun uploadDocuments(@Part documents: List<MultipartBody.Part>): Response<List<JsonObject>>
 }

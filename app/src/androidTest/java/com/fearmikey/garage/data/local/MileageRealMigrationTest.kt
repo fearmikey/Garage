@@ -40,7 +40,7 @@ class MileageRealMigrationTest {
 
     @Test
     fun migrationKeepsAllRowsAndConvertsMileageToReal() {
-        val room = Room.databaseBuilder(context, GarageDatabase::class.java, dbName).build()
+        val room = Room.databaseBuilder(context, GarageDatabase::class.java, dbName).addMigrations(*ALL_MANUAL_MIGRATIONS).build()
         try {
             val db = room.openHelper.writableDatabase
             assertEquals(GARAGE_DATABASE_VERSION, db.version)

@@ -5,11 +5,13 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.exifinterface.media.ExifInterface
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.InputStream
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -106,6 +108,30 @@ open class ImageStorageManager @Inject constructor(
     fun isPdfFile(filename: String): Boolean = filename.endsWith(".pdf", ignoreCase = true)
 
     /**
+     * Streams a file downloaded from a server (e.g. a LubeLogger attachment) into [imagesDir]
+     * verbatim, under a new random name that keeps the extension of [originalName]. Returns the
+     * generated filename. A partial file is removed if the copy fails.
+     */
+    suspend fun saveDownloadedFile(input: InputStream, originalName: String): String = withContext(Dispatchers.IO) {
+        val filename = "${UUID.randomUUID()}${safeExtension(originalName)}"
+        val destination = File(imagesDir, filename)
+        try {
+            destination.outputStream().use { output -> input.copyTo(output) }
+        } catch (e: Exception) {
+            destination.delete()
+            throw e
+        }
+        filename
+    }
+
+    /** The name the picker shows for [uri] (e.g. "invoice.pdf"), or null if the provider has none. */
+    open fun displayNameOf(uri: Uri): String? = runCatching {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+
+    /**
      * Decodes [source] at a reduced sample size (capped to [MAX_DIMENSION_PX]
      * on the longest side), applies any EXIF rotation/flip so the re-encoded
      * copy renders upright without relying on EXIF metadata, and writes the
@@ -199,6 +225,12 @@ open class ImageStorageManager @Inject constructor(
 
     private companion object {
         const val IMAGES_DIR_NAME = "images"
+
+        /** ".pdf"-style extension of [name] (lower-case letters/digits, max 10 chars), or "". */
+        fun safeExtension(name: String): String {
+            val ext = name.substringAfterLast('/').substringAfterLast('.', "").lowercase()
+            return if (ext.isNotEmpty() && ext.length <= 10 && ext.all { it in 'a'..'z' || it in '0'..'9' }) ".$ext" else ""
+        }
 
         /** Longest-side cap (px) for stored vehicle photos; comfortably above any on-screen size. */
         const val MAX_DIMENSION_PX = 2048

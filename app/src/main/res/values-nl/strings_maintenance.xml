@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Alleen gecontroleerd (vervanging uitstellen)</string>
     <string name="maint_remind_in_distance">Herinneren over (%1$s) *</string>
     <string name="maint_remind_in_months">Herinneren over (maanden) *</string>
-    <string name="maint_attached_pdf">Bijgevoegde PDF-bon</string>
-    <string name="maint_pdf_document">PDF-document</string>
-    <string name="maint_change_attachment">Bijlage wijzigen</string>
     <string name="maint_remove_attachment">Bijlage verwijderen</string>
+    <string name="maint_add_attachment">Bijlage toevoegen</string>
     <string name="maint_attach_receipt">Bon / factuur bijvoegen (afbeelding of PDF)</string>
     <string name="maint_open_receipt">Bon openen</string>
     <string name="maint_open_file_failed">Kan bestand niet openen</string>

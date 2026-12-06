@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Nur geprüft (Austausch verschieben)</string>
     <string name="maint_remind_in_distance">Erinnern in (%1$s) *</string>
     <string name="maint_remind_in_months">Erinnern in (Monaten) *</string>
-    <string name="maint_attached_pdf">Angehängter PDF-Beleg</string>
-    <string name="maint_pdf_document">PDF-Dokument</string>
-    <string name="maint_change_attachment">Anhang ändern</string>
     <string name="maint_remove_attachment">Anhang entfernen</string>
+    <string name="maint_add_attachment">Anhang hinzufügen</string>
     <string name="maint_attach_receipt">Beleg / Rechnung anhängen (Bild oder PDF)</string>
     <string name="maint_open_receipt">Beleg öffnen</string>
     <string name="maint_open_file_failed">Datei konnte nicht geöffnet werden</string>

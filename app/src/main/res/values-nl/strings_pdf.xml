@@ -69,4 +69,8 @@
     <string name="pdf_col_details">DETAILS</string>
     <string name="pdf_col_service">ONDERHOUD EN OMSCHRIJVING</string>
     <string name="pdf_no_maintenance">Geen onderhoud vastgelegd voor dit voertuig.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d bijlage</item>
+        <item quantity="other">%d bijlagen</item>
+    </plurals>
 </resources>

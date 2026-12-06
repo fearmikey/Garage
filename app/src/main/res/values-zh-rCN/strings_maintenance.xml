@@ -24,10 +24,8 @@
     <string name="maint_inspected_only">仅检查（暂缓更换）</string>
     <string name="maint_remind_in_distance">提醒间隔（%1$s）*</string>
     <string name="maint_remind_in_months">提醒间隔（月）*</string>
-    <string name="maint_attached_pdf">已附加 PDF 收据</string>
-    <string name="maint_pdf_document">PDF 文档</string>
-    <string name="maint_change_attachment">更换附件</string>
     <string name="maint_remove_attachment">移除附件</string>
+    <string name="maint_add_attachment">添加附件</string>
     <string name="maint_attach_receipt">附加收据 / 发票（图片或 PDF）</string>
     <string name="maint_open_receipt">打开收据</string>
     <string name="maint_open_file_failed">无法打开文件</string>

@@ -73,4 +73,9 @@
     <string name="pdf_col_details">DÉTAILS</string>
     <string name="pdf_col_service">INTERVENTION ET DESCRIPTION</string>
     <string name="pdf_no_maintenance">Aucun entretien enregistré pour ce véhicule.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d pièce jointe</item>
+        <item quantity="many">%d pièces jointes</item>
+        <item quantity="other">%d pièces jointes</item>
+    </plurals>
 </resources>

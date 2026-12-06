@@ -119,8 +119,8 @@ fun MaintenanceSuggestionsScreen(
             latestMileage = latestMileage,
             receiptFileProvider = viewModel::receiptFileFor,
             onDismiss = { logSheetSuggestion = null },
-            onSave = { record, pickedUri, deleteExisting ->
-                viewModel.logMaintenance(record, pickedUri, deleteExisting)
+            onSave = { record, pickedFiles, removedAttachments ->
+                viewModel.logMaintenance(record, pickedFiles, removedAttachments)
                 logSheetSuggestion = null
             },
             initial = MaintenanceRecord(

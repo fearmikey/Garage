@@ -24,10 +24,8 @@
     <string name="maint_inspected_only">Pouze zkontrolováno (výměna odložena)</string>
     <string name="maint_remind_in_distance">Připomenout za (%1$s) *</string>
     <string name="maint_remind_in_months">Připomenout za (měsíce) *</string>
-    <string name="maint_attached_pdf">Přiložená účtenka v PDF</string>
-    <string name="maint_pdf_document">Dokument PDF</string>
-    <string name="maint_change_attachment">Změnit přílohu</string>
     <string name="maint_remove_attachment">Odebrat přílohu</string>
+    <string name="maint_add_attachment">Přidat přílohu</string>
     <string name="maint_attach_receipt">Přiložit účtenku / fakturu (obrázek nebo PDF)</string>
     <string name="maint_open_receipt">Otevřít účtenku</string>
     <string name="maint_open_file_failed">Soubor nelze otevřít</string>

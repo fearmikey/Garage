@@ -6,6 +6,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.data.repository.MaintenanceRepository
@@ -84,14 +85,14 @@ class MaintenanceTimelineViewModel @Inject constructor(
 
     fun saveRecord(
         record: MaintenanceRecord,
-        newPickedReceiptUri: Uri? = null,
-        deleteExistingReceipt: Boolean = false,
+        newPickedFiles: List<Uri> = emptyList(),
+        removedAttachments: List<MaintenanceAttachment> = emptyList(),
     ) {
         viewModelScope.launch {
             maintenanceRepository.saveRecord(
                 record = record.copy(vehicleId = vehicleId),
-                newPickedReceiptUri = newPickedReceiptUri,
-                deleteExistingReceipt = deleteExistingReceipt,
+                newPickedFiles = newPickedFiles,
+                removedAttachments = removedAttachments,
             )
             WorkScheduler.triggerImmediateReminderCheck(context)
             WorkScheduler.triggerImmediateLubeLoggerSync(context)

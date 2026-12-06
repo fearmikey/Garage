@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.data.local.entity.CustomMaintenanceRule
 import com.fearmikey.garage.data.local.entity.IgnoredMaintenanceRule
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
@@ -109,14 +110,14 @@ class MaintenanceSuggestionsViewModel @Inject constructor(
      */
     fun logMaintenance(
         record: MaintenanceRecord,
-        pickedReceiptUri: Uri? = null,
-        deleteExistingReceipt: Boolean = false,
+        newPickedFiles: List<Uri> = emptyList(),
+        removedAttachments: List<MaintenanceAttachment> = emptyList(),
     ) {
         viewModelScope.launch {
             maintenanceRepository.saveRecord(
                 record = record.copy(vehicleId = vehicleId),
-                newPickedReceiptUri = pickedReceiptUri,
-                deleteExistingReceipt = deleteExistingReceipt,
+                newPickedFiles = newPickedFiles,
+                removedAttachments = removedAttachments,
             )
             context?.let {
                 WorkScheduler.triggerImmediateReminderCheck(it)

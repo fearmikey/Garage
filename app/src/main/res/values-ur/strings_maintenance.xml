@@ -24,10 +24,8 @@
     <string name="maint_inspected_only">صرف معائنہ (تبدیلی مؤخر)</string>
     <string name="maint_remind_in_distance">یاد دہانی بعد از (%1$s) *</string>
     <string name="maint_remind_in_months">یاد دہانی بعد از (ماہ) *</string>
-    <string name="maint_attached_pdf">منسلک PDF رسید</string>
-    <string name="maint_pdf_document">PDF دستاویز</string>
-    <string name="maint_change_attachment">منسلکہ تبدیل کریں</string>
     <string name="maint_remove_attachment">منسلکہ ہٹائیں</string>
+    <string name="maint_add_attachment">منسلکہ شامل کریں</string>
     <string name="maint_attach_receipt">رسید / انوائس منسلک کریں (تصویر یا PDF)</string>
     <string name="maint_open_receipt">رسید کھولیں</string>
     <string name="maint_open_file_failed">فائل نہیں کھل سکی</string>

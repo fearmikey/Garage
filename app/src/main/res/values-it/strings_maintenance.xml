@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Solo controllato (sostituzione rinviata)</string>
     <string name="maint_remind_in_distance">Ricorda tra (%1$s) *</string>
     <string name="maint_remind_in_months">Ricorda tra (mesi) *</string>
-    <string name="maint_attached_pdf">Ricevuta PDF allegata</string>
-    <string name="maint_pdf_document">Documento PDF</string>
-    <string name="maint_change_attachment">Cambia allegato</string>
     <string name="maint_remove_attachment">Rimuovi allegato</string>
+    <string name="maint_add_attachment">Aggiungi allegato</string>
     <string name="maint_attach_receipt">Allega ricevuta / fattura (immagine o PDF)</string>
     <string name="maint_open_receipt">Apri ricevuta</string>
     <string name="maint_open_file_failed">Impossibile aprire il file</string>

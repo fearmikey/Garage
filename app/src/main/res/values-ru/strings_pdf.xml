@@ -77,4 +77,10 @@
     <string name="pdf_col_details">ПОДРОБНОСТИ</string>
     <string name="pdf_col_service">РАБОТЫ И ОПИСАНИЕ</string>
     <string name="pdf_no_maintenance">Для этого автомобиля нет записей об обслуживании.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d вложение</item>
+        <item quantity="few">%d вложения</item>
+        <item quantity="many">%d вложений</item>
+        <item quantity="other">%d вложения</item>
+    </plurals>
 </resources>

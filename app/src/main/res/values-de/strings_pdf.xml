@@ -69,4 +69,8 @@
     <string name="pdf_col_details">DETAILS</string>
     <string name="pdf_col_service">SERVICE &amp; BESCHREIBUNG</string>
     <string name="pdf_no_maintenance">Für dieses Fahrzeug sind keine Wartungseinträge erfasst.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d Anhang</item>
+        <item quantity="other">%d Anhänge</item>
+    </plurals>
 </resources>

@@ -649,11 +649,16 @@ suspend fun generatePdf(
     }
     /** Built-in task names (and descriptions auto-filled with one) are stored in English. */
     fun displayTask(text: String): String = if (taskNameRes(text) != null) context.localizedTaskName(text) else text
-    fun recordText(record: MaintenanceRecord): String = when {
-        (!record.taskName.isNullOrBlank()) && record.description.isNotBlank() && (record.taskName != record.description) ->
-            "${displayTask(record.taskName)}: ${record.description}"
-        record.description.isNotBlank() -> displayTask(record.description)
-        else -> displayTask(record.taskName.orEmpty())
+    fun recordText(record: MaintenanceRecord): String {
+        val text = when {
+            (!record.taskName.isNullOrBlank()) && record.description.isNotBlank() && (record.taskName != record.description) ->
+                "${displayTask(record.taskName)}: ${record.description}"
+            record.description.isNotBlank() -> displayTask(record.description)
+            else -> displayTask(record.taskName.orEmpty())
+        }
+        // Receipts and other files stay in the app; the report notes how many back each entry.
+        val attachmentCount = record.attachments.size
+        return if (attachmentCount == 0) text else "$text · ${plural(R.plurals.pdf_attachments, attachmentCount, attachmentCount)}"
     }
     val noSummary = str(R.string.pdf_no_summary)
     fun odometerHeader(): String = if (unitSystem == UnitSystem.METRIC) {

@@ -66,7 +66,7 @@ data class TimelineFilter(
         return records.filter { record ->
             (categories.isEmpty() || record.category in categories) &&
                 (bounds == null || record.date in bounds) &&
-                (!receiptsOnly || !record.receiptUri.isNullOrBlank()) &&
+                (!receiptsOnly || record.attachments.isNotEmpty()) &&
                 (!hideAutoEntries || !record.isAutoEntry) &&
                 (needle.isEmpty() || record.matchesQuery(needle))
         }

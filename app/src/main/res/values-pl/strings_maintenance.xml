@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Tylko sprawdzono (wymiana później)</string>
     <string name="maint_remind_in_distance">Przypomnij za (%1$s) *</string>
     <string name="maint_remind_in_months">Przypomnij za (miesiące) *</string>
-    <string name="maint_attached_pdf">Załączony paragon PDF</string>
-    <string name="maint_pdf_document">Dokument PDF</string>
-    <string name="maint_change_attachment">Zmień załącznik</string>
     <string name="maint_remove_attachment">Usuń załącznik</string>
+    <string name="maint_add_attachment">Dodaj załącznik</string>
     <string name="maint_attach_receipt">Załącz paragon / fakturę (zdjęcie lub PDF)</string>
     <string name="maint_open_receipt">Otwórz paragon</string>
     <string name="maint_open_file_failed">Nie można otworzyć pliku</string>

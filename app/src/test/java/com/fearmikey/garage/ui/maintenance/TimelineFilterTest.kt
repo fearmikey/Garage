@@ -1,5 +1,6 @@
 package com.fearmikey.garage.ui.maintenance
 
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.remote.lubelogger.ODOMETER_CHECK_IN_TASK
@@ -36,7 +37,7 @@ class TimelineFilterTest {
         cost = cost,
         category = category,
         taskName = taskName,
-        receiptUri = receiptUri,
+        attachments = MaintenanceAttachment.fromLegacyReceipt(receiptUri),
     )
 
     @Test
