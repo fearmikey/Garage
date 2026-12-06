@@ -1213,6 +1213,17 @@ private fun FuelRecordRow(
     }
 }
 
+/**
+ * Whether the fill-up sheet can be saved. Odometer and a positive volume are required; the
+ * total cost is optional (blank or 0 saves as 0), so free or unknown-cost fill-ups and imported
+ * records with no cost can be logged and edited.
+ */
+internal fun canSaveFuelRecord(mileage: String, volume: String, totalCost: String): Boolean {
+    val volumeValue = volume.parseToDoubleOrNull()
+    val costValid = totalCost.isBlank() || ((totalCost.parseToDoubleOrNull() ?: -1.0) >= 0.0)
+    return (mileage.parseToIntOrNull() != null) && (volumeValue != null) && (volumeValue > 0.0) && costValid
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun AddEditFuelRecordSheet(
@@ -1246,9 +1257,7 @@ internal fun AddEditFuelRecordSheet(
 
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
-    val canSave = (mileage.parseToIntOrNull() != null) &&
-        (gallonsValue != null) && (gallonsValue > 0.0) &&
-        (totalCostValue != null) && (totalCostValue > 0.0)
+    val canSave = canSaveFuelRecord(mileage, gallons, totalCost)
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
