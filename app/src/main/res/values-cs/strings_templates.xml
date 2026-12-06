@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Preset schedule templates (MaintenanceScheduleTemplates). The catalog itself stays English
+         because task names/notes are copied into custom rules; see ui/util/ScheduleTemplateText.kt. -->
+    <string name="tpl_motorcycle_street_title">Silniční motocykl</string>
+    <string name="tpl_motorcycle_street_desc">Běžné intervaly pro silniční, sportovní a cestovní motocykly včetně péče o řetěz a servisu odpružení.</string>
+    <string name="tpl_heavy_duty_title">Těžký provoz a tahání přívěsu</string>
+    <string name="tpl_heavy_duty_desc">Zkrácené intervaly výměny kapalin a kontroly pro náročný provoz u pick-upů, tahačů přívěsů nebo terénních vozidel.</string>
+    <string name="tpl_daily_commuter_title">Každodenní dojíždění</string>
+    <string name="tpl_daily_commuter_desc">Standardní vyvážené intervaly údržby pro každodenně používaná auta, dojíždění po dálnici a rodinná vozidla.</string>
+    <string name="tpl_hybrid_ev_title">Hybridní a elektrické vozidlo (EV)</string>
+    <string name="tpl_hybrid_ev_desc">Optimalizováno pro hybridní a bateriová elektrická vozidla s důrazem na kabinové filtry, vodítka brzd a chladicí systémy.</string>
+    <string name="tpl_classic_title">Vysoký nájezd a veterán</string>
+    <string name="tpl_classic_desc">Častější kontroly a krátké intervaly pro starší vozidla, motory s vysokým nájezdem nebo historické veterány.</string>
+
+    <!-- Template task names -->
+    <string name="tpl_task_motorcycle_oil">Motocyklový olej a filtr</string>
+    <string name="tpl_task_chain_clean">Čištění a mazání řetězu, kontrola průvěsu</string>
+    <string name="tpl_task_tire_pressure_tread">Kontrola tlaku a dezénu pneumatik</string>
+    <string name="tpl_task_brake_fluid_front_rear">Výměna brzdové kapaliny (vpředu i vzadu)</string>
+    <string name="tpl_task_fork_seal">Servis oleje a těsnění vidlice</string>
+    <string name="tpl_task_battery_tender">Udržovací nabíjení baterie a kontrola svorek</string>
+    <string name="tpl_task_severe_oil">Motorový olej a filtr pro náročný provoz</string>
+    <string name="tpl_task_transfer_case_severe">Olej v rozdělovací převodovce (náročný provoz)</string>
+    <string name="tpl_task_diff_fluid">Olej v předním a zadním diferenciálu</string>
+    <string name="tpl_task_chassis_grease">Mazání podvozku a kulových čepů</string>
+    <string name="tpl_task_hd_brake_suspension">Kontrola brzd a odpružení pro těžký provoz</string>
+    <string name="tpl_task_synthetic_oil">Plně syntetický olej a filtr</string>
+    <string name="tpl_task_rotation_pressure">Přezutí pneumatik křížem a kontrola tlaku</string>
+    <string name="tpl_task_air_filters">Kabinový a vzduchový filtr motoru</string>
+    <string name="tpl_task_multipoint">Komplexní kontrola</string>
+    <string name="tpl_task_hv_duct">Kabinový filtr a kontrola sání chlazení VN baterie</string>
+    <string name="tpl_task_brake_slides">Mazání vodítek brzd a kontrola kapaliny</string>
+    <string name="tpl_task_rotation_alignment">Přezutí pneumatik křížem a kontrola geometrie</string>
+    <string name="tpl_task_inverter_coolant">Výměna chladicí kapaliny měniče a baterie</string>
+    <string name="tpl_task_high_zinc_oil">Výměna oleje s vysokým obsahem zinku / pro vysoký nájezd</string>
+    <string name="tpl_task_cooling_hoses">Kontrola chladicí soustavy a hadic</string>
+    <string name="tpl_task_ignition">Zapalování, svíčky a rozdělovač</string>
+    <string name="tpl_task_v_belts">Kontrola klínových řemenů a napínáku</string>
+    <string name="tpl_task_steering_grease">Mazání podvozku a řízení</string>
+
+    <!-- Template notes -->
+    <string name="tpl_note_jaso_oil">U motocyklů s mokrou spojkou používejte olej se specifikací JASO MA/MA2.</string>
+    <string name="tpl_note_chain_rain">Častěji po jízdě v dešti nebo v prachu a blátě.</string>
+    <string name="tpl_note_moto_tire_check">Zkontrolujte tlak za studena a pneumatiky na nerovnoměrné opotřebení, praskliny a zapíchnuté předměty.</string>
+    <string name="tpl_note_brake_fluid_moto">Brzdová kapalina je hygroskopická; vyměňte ji v obou hlavních válcích.</string>
+    <string name="tpl_note_fork_oil">Vyměňte olej ve vidlici; zkontrolujte těsnění, zda neprosakují.</string>
+    <string name="tpl_note_battery_tender">Během zimního uskladnění udržujte baterii na udržovací nabíječce; vyčistěte a dotáhněte svorky.</string>
+    <string name="tpl_note_severe_oil">Interval pro náročný provoz při častém tahání přívěsu nebo velkém zatížení.</string>
+    <string name="tpl_note_transfer_case">Doporučeno při častém používání pohonu 4×4 nebo brodění.</string>
+    <string name="tpl_note_severe_diff">Interval pro náročný provoz při tahání přívěsu a velkém zatížení.</string>
+    <string name="tpl_note_chassis_grease">Promažte maznice, křížové klouby kardanu a klouby zavěšení.</string>
+    <string name="tpl_note_hd_brakes">Zkontrolujte tloušťku brzdových destiček, kotouče, ovladač brzd přívěsu a listová pera.</string>
+    <string name="tpl_note_synthetic_oil">Standardní interval výměny plně syntetického oleje.</string>
+    <string name="tpl_note_rotation_even">Zajišťuje rovnoměrné opotřebení dezénu a optimální spotřebu paliva.</string>
+    <string name="tpl_note_air_filters">Oba vzduchové filtry měňte jednou ročně kvůli účinnosti klimatizace a motoru.</string>
+    <string name="tpl_note_wipers">Vyměňte stírací lišty pro dobrý výhled.</string>
+    <string name="tpl_note_drive_belts">Vyměňte hnací řemeny, aby nedošlo k poruše příslušenství.</string>
+    <string name="tpl_note_multipoint">Zkontrolujte hadice, světla a hladiny kapalin.</string>
+    <string name="tpl_note_hv_duct">Vyčistěte/vyměňte kabinový filtr a zkontrolujte sání ventilátoru chlazení vysokonapěťové baterie.</string>
+    <string name="tpl_note_brake_slides">Rekuperační brzdění snižuje opotřebení destiček, ale vodicí čepy je třeba pravidelně mazat, aby se nezadřely.</string>
+    <string name="tpl_note_ev_tires">Okamžitý točivý moment elektromotoru způsobuje rychlejší opotřebení pneumatik.</string>
+    <string name="tpl_note_inverter_coolant">Zkontrolujte a propláchněte chladicí systém vysokonapěťových součástí.</string>
+    <string name="tpl_note_high_zinc">Chrání vačkové hřídele s plochými zdvihátky nebo těsnění motorů s vysokým nájezdem.</string>
+    <string name="tpl_note_cooling_hoses">Zkontrolujte hadice chladiče, termostat, výměník topení a stav chladicí kapaliny.</string>
+    <string name="tpl_note_ignition">Zkontrolujte zapalovací svíčky, kabely zapalování, víčko rozdělovače a palec/kontakty.</string>
+    <string name="tpl_note_v_belts">Zkontrolujte napnutí hnacího řemene a zda není popraskaný nebo zesklovatělý.</string>
+    <string name="tpl_note_steering_grease">Promažte čepy řízení, kulové čepy, páku řízení a silentbloky zavěšení.</string>
+
+    <!-- Notes on built-in schedule rules (MaintenanceScheduleRules) -->
+    <string name="rule_note_4wd_interval">Obecný interval pro 4×4/AWD; přesnou hodnotu najdete v příručce k vozidlu.</string>
+    <string name="rule_note_chain_lube">Jen pro motocykly s řetězem; zkontrolujte i průvěs. U pohonu řemenem nebo kardanem ignorujte.</string>
+    <string name="rule_note_chain_sprocket">Jen pro motocykly s řetězem. Řetěz a obě rozety měňte současně.</string>
+    <string name="rule_note_cables">Promažte a seřiďte vůli u lankem ovládané spojky a plynu.</string>
+    <string name="rule_note_moto_tires">Zadní pneumatiky se obvykle opotřebují 1,5–2× rychleji než přední; zkontrolujte dezén a datum výroby.</string>
+</resources>

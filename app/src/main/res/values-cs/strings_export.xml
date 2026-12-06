@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Seller report (PDF export) screen. The PDF body text lives in strings_pdf.xml. -->
+    <string name="export_title">Generátor zprávy pro prodej</string>
+    <string name="export_book_title">Servisní knížka a historie vozidla</string>
+    <string name="export_book_desc">Vytvořte podrobnou a přehledně formátovanou zprávu, která zdůrazní investice do péče o vozidlo, záznamy o údržbě, vyměněné díly a stav bezpečnosti, a pomůže tak maximalizovat jeho prodejní cenu.</string>
+    <string name="export_summary_preview">NÁHLED SOUHRNU ZPRÁVY</string>
+    <string name="export_vin">VIN: %1$s</string>
+    <string name="export_total_investment">Celková investice do péče:</string>
+    <string name="export_service_records">Servisní záznamy:</string>
+    <string name="export_upgrades_colon">Vylepšení a úpravy:</string>
+    <string name="export_recall_status">Stav svolávacích akcí:</string>
+    <string name="export_checking">Kontrola…</string>
+    <string name="export_clear_serviced">V pořádku (0 otevřených / %1$d vyřízených)</string>
+    <string name="export_clear">V pořádku (0 otevřených)</string>
+    <string name="export_open_total">%1$d otevřených / %2$d celkem</string>
+    <string name="export_included_sections">ZAHRNUTÉ SEKCE</string>
+    <string name="export_upgrades">Vylepšení a úpravy</string>
+    <string name="export_upgrades_desc">Zahrnout seznam vlastních dílů, vylepšení a příslušenství</string>
+    <string name="export_parts">Specifikace dílů a kapalin</string>
+    <string name="export_parts_desc">Zahrnout přehled viskozity oleje, zapalovacích svíček, rozměru pneumatik a stěračů</string>
+    <string name="export_recalls">Stav svolávacích akcí</string>
+    <string name="export_recalls_desc">Zahrnout oficiální stav ověření svolávacích akcí NHTSA</string>
+    <string name="export_select_open">Vyberte otevřené / aktivní akce (celkem %1$d):</string>
+    <string name="export_all_serviced">Vše vyřízeno</string>
+    <string name="export_all_open">Vše otevřené</string>
+    <string name="export_open_unaddressed">OTEVŘENÉ / NEVYŘÍZENÉ</string>
+    <string name="export_serviced_clear">VYŘÍZENÉ / V POŘÁDKU</string>
+    <string name="export_component">Komponenta: %1$s</string>
+    <string name="export_fuel">Záznamy o tankování a nabíjení</string>
+    <string name="export_fuel_desc">Zahrnout záznamy o tankování a nabíjecích relacích</string>
+    <string name="export_generate">Vytvořit servisní knížku vozidla (PDF)</string>
+</resources>

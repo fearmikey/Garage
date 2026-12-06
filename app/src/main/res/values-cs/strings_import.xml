@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Import z jiných aplikací</string>
+    <string name="import_entry_summary">Záznamy o tankování a nákladech na servis ze Spritmonitoru, Fuelly, Fuelio nebo libovolného souboru CSV</string>
+    <string name="import_intro">Vyberte export CSV z jiné aplikace. Garage rozpozná exporty tankování a nákladů ze Spritmonitoru, exporty z Fuelly a zálohy CSV z Fuelio a u jakéhokoli jiného záznamu tankování ve formátu CSV vám umožní přiřadit sloupce. Záznamy se přidají k vybranému vozidlu; nic se nesmaže a položky, které už v Garage jsou, se přeskočí.</string>
+    <string name="import_choose_file">Vybrat soubor</string>
+    <string name="import_file">Soubor: %1$s</string>
+    <string name="import_detected">Formát: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor – tankování</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor – náklady</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Záloha Fuelio</string>
+    <string name="import_source_generic">Jiný CSV (přiřazení sloupců)</string>
+    <string name="import_header_columns">Sloupce</string>
+    <string name="import_field_date">Datum</string>
+    <string name="import_field_odometer">Stav tachometru</string>
+    <string name="import_field_quantity">Množství paliva</string>
+    <string name="import_field_total_cost">Celková cena</string>
+    <string name="import_field_unit_price">Cena za jednotku</string>
+    <string name="import_field_full_tank">Plná nádrž</string>
+    <string name="import_field_partial_fill">Částečné tankování</string>
+    <string name="import_field_fuel_grade">Druh paliva</string>
+    <string name="import_column_unused">Nepoužito</string>
+    <string name="import_required_hint">Datum, stav tachometru a množství paliva jsou povinné.</string>
+    <string name="import_date_format">Formát data</string>
+    <string name="import_decimal_comma">Desetinná čárka (1,5 znamená jedna a půl)</string>
+    <string name="import_header_units">Jednotky v souboru</string>
+    <string name="import_units_hint_from_file">Načteno ze souboru. Změňte je, jen pokud náhled nevypadá správně.</string>
+    <string name="import_units_hint_choose">Tento soubor neuvádí, jaké jednotky používá. Vyberte ty, které jste používali v jiné aplikaci.</string>
+    <string name="import_header_vehicle">Přidat k vozidlu</string>
+    <string name="import_new_vehicle">Nové vozidlo</string>
+    <string name="import_new_vehicle_name">Název vozidla</string>
+    <string name="import_include_other_costs">Importovat i ostatní náklady</string>
+    <string name="import_include_other_costs_summary">Pojištění, daně, mýtné, parkování a neznámé typy nákladů se vynechají, pokud tuto možnost nezapnete. Pak se uloží jako údržba typu „Jiné“.</string>
+    <string name="import_header_preview">Náhled</string>
+    <string name="import_preview_fuel">Tankování k přidání: %1$d</string>
+    <string name="import_preview_maintenance">Servisní záznamy k přidání: %1$d</string>
+    <string name="import_preview_duplicates">Už v Garage (přeskočeno): %1$d</string>
+    <string name="import_preview_other_costs">Vynechané ostatní náklady: %1$d</string>
+    <string name="import_preview_skipped">Přeskočené nečitelné řádky nebo řádky bez paliva: %1$d</string>
+    <string name="import_preview_range">Data: %1$s – %2$s</string>
+    <string name="import_preview_first">Nejstarší tankování: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Nic nového k importu.</string>
+    <string name="import_button">Importovat</string>
+    <string name="import_done">Import dokončen. Přidaná tankování: %1$d. Přidané servisní záznamy: %2$d.</string>
+    <string name="import_error_empty">Soubor neobsahuje žádné řádky s daty.</string>
+    <string name="import_error_read">Soubor se nepodařilo přečíst. Ujistěte se, že jde o export CSV.</string>
+    <string name="import_error_save">Import se nezdařil. Nic nebylo uloženo.</string>
+</resources>

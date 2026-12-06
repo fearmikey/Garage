@@ -151,6 +151,7 @@ fun LanguageSelectionDialog(
         "tr" to stringResource(R.string.language_turkish),
         "zh-CN" to stringResource(R.string.language_chinese_simplified),
         "ur" to stringResource(R.string.language_urdu),
+        "cs" to stringResource(R.string.language_czech),
     )
 
     AlertDialog(

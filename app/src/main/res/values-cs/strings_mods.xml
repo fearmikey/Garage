@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mods_cd_add">Přidat úpravu</string>
+    <plurals name="mods_count">
+        <item quantity="one">%d úprava</item>
+        <item quantity="few">%d úpravy</item>
+        <item quantity="many">%d úpravy</item>
+        <item quantity="other">%d úprav</item>
+    </plurals>
+    <string name="mods_total_spent">Celkem utraceno: %1$s</string>
+    <string name="mods_cd_list_view">Přepnout na zobrazení seznamu</string>
+    <string name="mods_cd_grid_view">Přepnout na zobrazení mřížky</string>
+    <string name="mods_product_link">Odkaz na produkt</string>
+    <string name="mods_add_title">Přidat úpravu</string>
+    <string name="mods_edit_title">Upravit úpravu</string>
+    <string name="mods_photo_cd">Fotka úpravy %1$d</string>
+    <string name="mods_photo_position">Fotka %1$d z %2$d</string>
+    <string name="mods_photo_single">Fotka</string>
+    <string name="mods_add_photos">Přidat fotky (až 6)</string>
+    <string name="mods_title_placeholder">např. zvýšení podvozku o 5 cm, sání studeného vzduchu</string>
+    <string name="mods_desc_placeholder">Podrobnosti, čísla dílů, poznámky k montáži…</string>
+    <string name="mods_url_placeholder">např. https://example.com/parts/lift-kit</string>
+    <string name="mods_title_short">Název</string>
+    <string name="mods_installed">Namontováno: %1$s</string>
+</resources>

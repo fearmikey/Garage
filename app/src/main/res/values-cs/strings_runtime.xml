@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Document renewal notifications -->
+    <string name="reminder_doc_registration">Obnovení registrace vozidla</string>
+    <string name="reminder_doc_inspection">Obnovení technické kontroly vozidla</string>
+    <string name="reminder_doc_emissions">Obnovení měření emisí</string>
+    <string name="reminder_doc_sticker">Obnovení kontrolní nálepky</string>
+    <string name="reminder_doc_insurance">Obnovení pojistné smlouvy</string>
+    <string name="reminder_doc_toll">Obnovení dálniční známky / parkovací karty</string>
+    <string name="reminder_doc_drivers_license">Obnovení řidičského průkazu</string>
+    <!-- %1$s: the user's name for a custom document, e.g. "Extended Warranty" -->
+    <string name="reminder_doc_custom">Obnovení: %1$s</string>
+    <string name="reminder_doc_custom_fallback">Dokument</string>
+    <string name="reminder_personal_document">Osobní doklad řidiče</string>
+
+    <!-- GPS trip tracking notification -->
+    <string name="trip_channel_name">Sledování jízd</string>
+    <string name="trip_channel_description">Zobrazuje aktuální vzdálenost probíhajících jízd</string>
+    <string name="trip_notification_distance">Vzdálenost: %1$s</string>
+
+    <!-- Seller report screen -->
+    <plurals name="export_records_logged">
+        <item quantity="one">%d zaznamenán</item>
+        <item quantity="few">%d zaznamenány</item>
+        <item quantity="many">%d zaznamenáno</item>
+        <item quantity="other">%d zaznamenáno</item>
+    </plurals>
+    <!-- %2$s: total cost, e.g. "$1,250.00" -->
+    <plurals name="export_mods_items">
+        <item quantity="one">%1$d položka (%2$s)</item>
+        <item quantity="few">%1$d položky (%2$s)</item>
+        <item quantity="many">%1$d položky (%2$s)</item>
+        <item quantity="other">%1$d položek (%2$s)</item>
+    </plurals>
+
+    <!-- LubeLogger duplicates -->
+    <plurals name="dup_deleted_message">
+        <item quantity="one">Smazán %d duplicitní záznam.</item>
+        <item quantity="few">Smazány %d duplicitní záznamy.</item>
+        <item quantity="many">Smazáno %d duplicitního záznamu.</item>
+        <item quantity="other">Smazáno %d duplicitních záznamů.</item>
+    </plurals>
+
+    <!-- Add / edit vehicle: VIN -->
+    <string name="vin_error_scan_not_vin">Naskenovaný kód („%1$s“) neobsahuje VIN. Zkuste čárový kód VIN nebo zadejte VIN ručně.</string>
+    <string name="vin_error_length">VIN musí mít %1$d znaků (aktuálně %2$d).</string>
+    <string name="vehicle_error_save">Při ukládání vozidla došlo k chybě.</string>
+    <string name="vin_error_no_results">Pro tento VIN nebyly vráceny žádné výsledky dekódování.</string>
+    <string name="vin_error_invalid_characters">Tento VIN obsahuje neplatné znaky.</string>
+    <string name="vin_error_incomplete">Tento VIN se zdá být neúplný. Zkontrolujte, že má 17 znaků a neobsahuje překlepy.</string>
+    <string name="vin_error_manufacturer_unknown">Tento výrobce není v databázi NHTSA. Databáze NHTSA pokrývá hlavně vozidla prodávaná v USA, takže vozidla z jiných trhů může být nutné zadat ručně.</string>
+    <string name="vin_error_not_found">Pro tento VIN nebyly nalezeny žádné údaje o vozidle. Databáze NHTSA pokrývá hlavně vozidla prodávaná v USA, takže vozidla z jiných trhů může být nutné zadat ručně.</string>
+    <string name="vin_error_network">VIN se nepodařilo dekódovat. Zkontrolujte připojení k internetu.</string>
+    <string name="vin_warning_model_missing">Model pro tento VIN nebyl nalezen; zadejte ho prosím ručně.</string>
+    <string name="vin_warning_year_unreliable">Modelový rok se z tohoto VIN nepodařilo určit; zadejte ho prosím ručně.</string>
+    <string name="vin_warning_partial">VIN byl dekódován jen částečně; ověřte prosím údaje.</string>
+
+    <!-- Recalls -->
+    <string name="recall_error_http">Služba svolávacích akcí NHTSA (api.nhtsa.gov) vrátila chybu (HTTP %1$d). Zkuste to prosím později.</string>
+    <string name="recall_error_network">Nepodařilo se spojit se službou svolávacích akcí NHTSA (api.nhtsa.gov). Zkontrolujte připojení k internetu.</string>
+    <string name="recall_error_unexpected">Neočekávaná chyba při kontrole svolávacích akcí.</string>
+
+    <!-- Backup & restore -->
+    <string name="backup_error_open_destination">Cíl nelze otevřít pro zápis.</string>
+    <string name="backup_error_export_unknown">Neznámá chyba při exportu zálohy.</string>
+    <string name="backup_error_no_folder">Není nastavena žádná místní složka pro zálohy.</string>
+    <string name="backup_error_folder_access">K vybrané složce pro zálohy nelze přistoupit.</string>
+    <string name="backup_error_folder_not_writable">Složka pro zálohy neexistuje nebo do ní nelze zapisovat.</string>
+    <string name="backup_error_create_file">Ve vybrané složce nelze vytvořit %1$s.</string>
+    <string name="backup_error_open_output">Nelze otevřít výstupní proud pro soubor zálohy.</string>
+    <string name="backup_error_permission">Přístup ke složce byl odepřen. Vyberte prosím složku pro zálohy znovu.</string>
+    <string name="backup_error_local_unknown">Neznámá chyba při zápisu zálohy do místní složky.</string>
+    <string name="backup_error_open_file">Vybraný soubor zálohy nelze otevřít.</string>
+    <string name="backup_error_invalid_entry">Soubor zálohy obsahuje neplatnou položku: %1$s</string>
+    <string name="backup_error_missing_db">Tento soubor nevypadá jako záloha Garage (chybí databáze).</string>
+    <string name="backup_error_unreadable_db">Tento soubor nevypadá jako platná záloha Garage (nečitelná databáze).</string>
+    <string name="backup_error_newer_version">Tato záloha byla vytvořena novější verzí Garage a zde ji nelze obnovit. Aktualizujte aplikaci a zkuste zálohu obnovit znovu.</string>
+    <string name="backup_error_import_unknown">Neznámá chyba při importu zálohy.</string>
+
+    <!-- WebDAV / LubeLogger -->
+    <string name="webdav_error_not_configured">Synchronizace s cloudem není nastavena.</string>
+    <!-- %1$s: HTTP status, e.g. "404 Not Found" -->
+    <string name="webdav_error_upload_http">Nahrání se nezdařilo: HTTP %1$s</string>
+    <string name="webdav_error_sync_unknown">Neznámá chyba při synchronizaci s WebDAV.</string>
+    <string name="webdav_error_url_username_required">Adresa serveru a uživatelské jméno jsou povinné.</string>
+    <string name="webdav_error_auth">Ověření se nezdařilo. Zkontrolujte uživatelské jméno a heslo.</string>
+    <string name="webdav_error_test_unknown">Neznámá chyba při testování připojení.</string>
+    <string name="lubelogger_error_invalid_url">Adresa URL serveru LubeLogger je neplatná.</string>
+</resources>

@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Garage</string>
+
+    <!-- Language -->
+    <string name="language_system_default">Podle systému</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
+    <string name="language_german">Deutsch</string>
+    <string name="language_polish">Polski</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_dutch">Nederlands</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="language_chinese_simplified">简体中文</string>
+    <string name="language_urdu">اردو</string>
+    <string name="language_czech">Čeština</string>
+    <string name="language_selection">Jazyk</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_user_preferences">Uživatelské předvolby</string>
+    <string name="settings_units">Jednotky měření</string>
+    <string name="settings_currency">Měna</string>
+    <string name="settings_theme">Motiv</string>
+    <string name="settings_default_vehicle">Výchozí vozidlo</string>
+    <string name="settings_appearance_theme">Vzhled a motiv</string>
+    <string name="settings_reminders_notifications">Připomínky a oznámení</string>
+    <string name="settings_data_sync">Data, zálohování a synchronizace</string>
+
+    <!-- Tabs -->
+    <string name="tab_my_vehicles">Moje vozidla</string>
+    <string name="tab_drivers_license">Řidičský průkaz</string>
+    <string name="tab_support_store">Podpořit vývoj</string>
+    <string name="tab_timeline">Historie</string>
+    <string name="tab_schedule">Plán údržby</string>
+    <string name="tab_fuel">Palivo</string>
+    <string name="tab_expenses">Výdaje</string>
+    <string name="tab_specs">Parametry</string>
+    <string name="tab_parts">Díly a náplně</string>
+    <string name="tab_mods">Úpravy</string>
+    <string name="tab_documents">Dokumenty</string>
+    <string name="tab_recalls">Svolávací akce</string>
+    <string name="tab_knowledge">Znalosti</string>
+    <string name="tab_trips">Jízdy</string>
+    <string name="customize_tabs">Upravit karty</string>
+    <string name="customize_tabs_description">Vyberte, které karty se u tohoto vozidla zobrazí.</string>
+    <string name="customize_tabs_always_shown">Vždy zobrazeno</string>
+    <string name="customize_tabs_save">Uložit</string>
+    <string name="customize_tabs_cancel">Zrušit</string>
+    <string name="tab_alert_overdue">%1$s, položky po termínu</string>
+    <string name="tab_alert_upcoming">%1$s, položky s blížícím se termínem</string>
+
+    <!-- Maintenance Tasks -->
+    <string name="task_engine_oil_change">Výměna motorového oleje</string>
+    <string name="task_power_steering_fluid">Kapalina posilovače řízení</string>
+    <string name="task_tire_replacement">Výměna pneumatik</string>
+    <string name="task_rotation_and_balance">Přehození a vyvážení kol</string>
+    <string name="task_brake_fluid_flush">Výměna brzdové kapaliny</string>
+    <string name="task_cabin_air_filter">Výměna kabinového filtru</string>
+    <string name="task_engine_air_filter">Výměna vzduchového filtru motoru</string>
+    <string name="task_transmission_fluid">Servis oleje automatické převodovky</string>
+    <string name="task_coolant_flush">Výměna chladicí kapaliny</string>
+    <string name="task_spark_plug_replacement">Výměna zapalovacích svíček</string>
+    <string name="task_battery_test">Zátěžový test / výměna akumulátoru</string>
+    <string name="task_rust_prevention">Ochrana proti korozi</string>
+    <string name="task_paint_protection">Ochrana laku</string>
+    <string name="task_serpentine_belt">Výměna drážkového řemene</string>
+    <string name="task_wiper_blades">Výměna stěračů</string>
+    <string name="task_brake_pads">Výměna brzdových destiček</string>
+    <string name="task_transfer_case_fluid">Výměna oleje v rozdělovací převodovce</string>
+    <string name="task_front_diff_fluid">Výměna oleje v předním diferenciálu</string>
+    <string name="task_rear_diff_fluid">Výměna oleje v zadním diferenciálu</string>
+    <string name="task_chain_lube">Čištění a mazání řetězu</string>
+    <string name="task_chain_sprocket">Výměna řetězu a rozet</string>
+    <string name="task_valve_clearance">Kontrola vůle ventilů</string>
+    <string name="task_fork_oil">Výměna oleje ve vidlici</string>
+    <string name="task_clutch_throttle_cable">Seřízení lanka spojky a plynu</string>
+
+    <!-- Startup / Onboarding -->
+    <string name="startup_welcome_title">Vítejte v aplikaci Garage</string>
+    <string name="startup_measurement_system_title">Systém jednotek</string>
+    <string name="startup_measurement_system_subtitle">Zvolte, jak se v aplikaci zobrazují vzdálenosti, objem paliva a spotřeba.</string>
+    <string name="startup_metric_title">Metrický systém</string>
+    <string name="startup_metric_subtitle">Kilometry (km) · Litry (l) · l/100 km</string>
+    <string name="startup_imperial_title">Imperiální / americký</string>
+    <string name="startup_imperial_subtitle">Míle (mi) · Americké galony (gal) · MPG</string>
+    <string name="startup_language_subtitle">Vyberte preferovaný jazyk aplikace.</string>
+    <string name="startup_currency_title">Preferovaná měna</string>
+    <string name="startup_currency_subtitle">Vyberte měnu pro záznamy tankování, údržby a sledování nákladů.</string>
+    <string name="startup_change">Změnit</string>
+    <string name="startup_permissions_title">Oprávnění aplikace</string>
+    <string name="startup_permissions_subtitle">Udělte oprávnění a odemkněte funkce jako připomínky servisu, skenování VIN, sledování jízd přes GPS a diagnostiku OBD-II.</string>
+    <string name="startup_reminders_title">Připomínky servisu</string>
+    <string name="startup_reminders_subtitle">Dostávejte upozornění, když se blíží termín údržby nebo servisu vozidla.</string>
+    <string name="startup_vin_title">Skener VIN</string>
+    <string name="startup_vin_subtitle">Naskenujte čárový kód VIN fotoaparátem a rychle importujte údaje o vozidle.</string>
+    <string name="startup_location_title">Sledování jízd přes GPS</string>
+    <string name="startup_location_subtitle">Automaticky sledujte najeté kilometry a trasy pomocí služeb určování polohy.</string>
+    <string name="startup_bluetooth_title">OBD-II přes Bluetooth</string>
+    <string name="startup_bluetooth_subtitle">Připojte se k bezdrátovým adaptérům OBD-II pro diagnostiku v reálném čase a mazání chybových kódů.</string>
+    <string name="startup_permission_granted">Oprávnění uděleno</string>
+    <string name="startup_grant_permission">Udělit oprávnění</string>
+    <string name="startup_support_title">Podpořte vývoj</string>
+    <string name="startup_support_subtitle">Garage je zcela bezplatný software s otevřeným zdrojovým kódem. Pokud vám pomáhá, zvažte podporu vývoje!</string>
+    <string name="startup_buy_coffee_title">Buy Me a Coffee</string>
+    <string name="startup_buy_coffee_button">Podpořit přes Buy Me a Coffee</string>
+    <string name="startup_affiliate_title">Povolit affiliate odkazy</string>
+    <string name="startup_affiliate_subtitle">Povolte aplikaci zobrazovat volitelné affiliate odkazy na Amazon na nářadí a díly doporučené vývojářem. Nákup přes tyto odkazy podporuje projekt bez dalších nákladů pro vás.</string>
+
+    <!-- Guided onboarding -->
+    <string name="onboarding_step_progress">Krok %1$d z %2$d</string>
+    <string name="onboarding_skip">Přeskočit</string>
+    <string name="onboarding_back">Zpět</string>
+    <string name="onboarding_next">Další</string>
+    <string name="onboarding_lets_go">Jdeme na to</string>
+    <string name="onboarding_step_welcome">Vítejte</string>
+    <string name="onboarding_step_region">Region a jednotky</string>
+    <string name="onboarding_step_appearance">Vzhled</string>
+    <string name="onboarding_step_screens">Vaše obrazovky</string>
+    <string name="onboarding_step_permissions">Oprávnění</string>
+    <string name="onboarding_step_finish">Hotovo</string>
+    <string name="onboarding_welcome_subtitle">Váš soukromý deník pro každé vozidlo, které vlastníte, funguje i offline. Pojďme vaši garáž nastavit. Zabere to jen minutu.</string>
+    <string name="onboarding_feature_maintenance_title">Sledujte údržbu</string>
+    <string name="onboarding_feature_maintenance_body">Zaznamenávejte servis a získejte doporučený plán údržby pro své vozidlo.</string>
+    <string name="onboarding_feature_fuel_title">Zapisujte palivo a náklady</string>
+    <string name="onboarding_feature_fuel_body">Sledujte vývoj spotřeby a skutečné náklady na vlastnictví.</string>
+    <string name="onboarding_feature_reminders_title">Nezmeškejte žádný termín</string>
+    <string name="onboarding_feature_reminders_body">Připomínky servisu, registrace a obnovení pojištění.</string>
+    <string name="onboarding_feature_privacy_title">Soukromí v základu</string>
+    <string name="onboarding_feature_privacy_body">Zdarma a open source. Vaše data zůstávají ve vašem zařízení, pokud se je nerozhodnete zálohovat.</string>
+    <string name="onboarding_region_title">Region a jednotky</string>
+    <string name="onboarding_region_subtitle">Nastavte, jak se v aplikaci zobrazují čísla, ceny a jazyk.</string>
+    <string name="onboarding_appearance_title">Přizpůsobte si ji</string>
+    <string name="onboarding_appearance_subtitle">Přizpůsobte si garáž barvami inspirovanými auty a tmavým režimem. Změny se ihned projeví v náhledu.</string>
+    <string name="onboarding_theme_mode">Motiv</string>
+    <string name="onboarding_theme_system">Podle systému</string>
+    <string name="onboarding_theme_light">Světlý</string>
+    <string name="onboarding_theme_dark">Tmavý</string>
+    <string name="onboarding_dynamic_color_title">Dynamické barvy</string>
+    <string name="onboarding_dynamic_color_subtitle">Přizpůsobit barvy tapetě systému (Android 12+)</string>
+    <string name="onboarding_palette_title">Paleta barev zvýraznění</string>
+    <string name="onboarding_amoled_title">Čistě černá (AMOLED)</string>
+    <string name="onboarding_amoled_subtitle">Skutečně černé pozadí v tmavém režimu</string>
+    <string name="onboarding_screens_title">Nastavte si obrazovky</string>
+    <string name="onboarding_screens_subtitle">Vyberte, co chcete vidět. Ponechte to jednoduché, nebo zobrazte vše. Kdykoli to můžete změnit.</string>
+    <string name="onboarding_dashboard_section">Přehled</string>
+    <string name="onboarding_fuel_trend_title">Graf vývoje spotřeby</string>
+    <string name="onboarding_fuel_trend_subtitle">Zobrazit na kartě každého vozidla minigraf spotřeby</string>
+    <string name="onboarding_fleet_overview_title">Přehled vozového parku</string>
+    <string name="onboarding_fleet_overview_subtitle">Zobrazit souhrnnou kartu s průměry všech vašich vozidel</string>
+    <string name="onboarding_vehicle_tabs_section">Karty vozidla</string>
+    <string name="onboarding_vehicle_tabs_subtitle">Karty zobrazené při otevření nově přidaného vozidla. U kteréhokoli vozidla je můžete později upravit v jeho nabídce → Upravit karty.</string>
+    <string name="onboarding_tabs_show_all">Zobrazit vše</string>
+    <string name="onboarding_tabs_essentials">Jen to podstatné</string>
+    <string name="onboarding_tabs_visible_count">Viditelné karty: %1$d z %2$d</string>
+    <string name="onboarding_permissions_optional">Všechna oprávnění jsou volitelná. Můžete je udělit později v nastavení systému.</string>
+    <string name="onboarding_finish_title">Vše je připraveno!</string>
+    <string name="onboarding_finish_subtitle">Přidejte své první vozidlo a začněte sledovat údržbu, palivo a dokumenty.</string>
+    <string name="onboarding_finish_subtitle_has_vehicles">Vaše předvolby jsou uloženy. Přejděte do garáže nebo přidejte další vozidlo.</string>
+    <string name="onboarding_add_first_vehicle">Přidat první vozidlo</string>
+    <string name="onboarding_add_another_vehicle">Přidat další vozidlo</string>
+    <string name="onboarding_go_to_dashboard">Přejít do garáže</string>
+    <string name="onboarding_explore_first">Nejdřív se porozhlédnu</string>
+    <string name="onboarding_summary_title">Vaše nastavení</string>
+    <string name="onboarding_summary_units">Jednotky</string>
+    <string name="onboarding_summary_currency">Měna</string>
+    <string name="onboarding_summary_theme">Motiv</string>
+    <string name="onboarding_summary_tabs">Karty vozidla</string>
+    <string name="onboarding_summary_edit">Upravit</string>
+    <string name="onboarding_tips_title">Rychlé tipy</string>
+    <string name="onboarding_tip_vin">Při přidávání vozidla zadejte 17místný VIN a rok, značka, model i parametry se vyplní automaticky.</string>
+    <string name="onboarding_tip_widgets">Přidejte si widgety na plochu nebo dlaždice Rychlého nastavení a zapisujte palivo a stav tachometru jedním klepnutím.</string>
+    <string name="onboarding_tip_backup">Automatické zálohy (místní nebo WebDAV) nastavíte v Nastavení → Zálohování.</string>
+    <string name="onboarding_tip_rerun">Toto nastavení můžete kdykoli spustit znovu z Nastavení.</string>
+
+    <!-- Notifications -->
+    <string name="reminder_notification_channel_name">Připomínky údržby</string>
+    <string name="reminder_notification_channel_description">Upozornění na blížící se a zmeškanou údržbu vozidla</string>
+    <string name="reminder_overdue_title">Po termínu: %1$s</string>
+    <string name="reminder_upcoming_title">Blíží se: %1$s</string>
+    <string name="pdf_export_notification_channel_name">Exporty PDF</string>
+    <string name="pdf_export_notification_channel_description">Oznámení o vygenerování PDF zpráv o údržbě</string>
+    <string name="pdf_export_notification_title">Zpráva o údržbě exportována</string>
+    <string name="pdf_export_notification_text">Klepnutím otevřete %1$s</string>
+    <string name="test_notification_title">Testovací oznámení</string>
+    <string name="test_notification_text">Pokud vidíte tuto zprávu, push oznámení fungují správně.</string>
+
+    <!-- App widget -->
+    <string name="garage_widget_description">Zobrazuje blížící se a zmeškané připomínky údržby a umožňuje rychle zapsat servis nebo tankování</string>
+
+    <!-- App Shortcuts & Quick Settings Tiles -->
+    <string name="shortcut_log_fuel_short">Zapsat palivo</string>
+    <string name="shortcut_log_fuel_long">Zapsat tankování</string>
+    <string name="shortcut_update_odometer_short">Tachometr</string>
+    <string name="shortcut_update_odometer_long">Aktualizovat stav tachometru</string>
+    <string name="tile_log_fuel_label">Zapsat palivo</string>
+    <string name="tile_update_odometer_label">Aktualizovat tachometr</string>
+    <string name="dialog_update_odometer_title">Aktualizovat stav tachometru</string>
+
+    <!-- Scanner -->
+    <string name="cd_go_back">Zpět</string>
+    <string name="cd_toggle_flashlight">Přepnout svítilnu</string>
+    <string name="scan_vin_instruction">Umístěte čárový kód VIN do rámečku</string>
+    <string name="cd_scan_vin">Naskenovat VIN</string>
+    <string name="scan_vin_failed">Nebyl rozpoznán žádný čárový kód. Umístěte čárový kód VIN do rámečku a zkuste to znovu.</string>
+
+    <!-- OBD2 scanner -->
+    <string name="obd_scanner_title">Skener OBD2</string>
+    <string name="obd_cd_back">Zpět</string>
+    <string name="obd_rescan">Skenovat znovu</string>
+    <string name="obd_reconnect">Znovu připojit</string>
+    <string name="obd_change">Změnit</string>
+    <string name="obd_cancel">Zrušit</string>
+    <string name="obd_clearing_codes">Mazání chybových kódů…</string>
+    <string name="obd_clear_codes">Smazat kódy</string>
+    <string name="obd_clear_codes_confirm_title">Smazat chybové kódy?</string>
+    <string name="obd_clear_codes_confirm_message">Pro nejlepší výsledek vypněte motor, ale nechte zapnuté zapalování.\n\nTím zhasne kontrolka motoru a vynulují se všechny monitory připravenosti emisního systému. Pokud příčina problému není odstraněna, kódy se vrátí a vozidlo může neuspět v emisní kontrole, dokud neujede dost na to, aby se monitory dokončily.</string>
+    <string name="obd_permission_title">Je potřeba oprávnění Bluetooth</string>
+    <string name="obd_permission_message">Garage potřebuje oprávnění Bluetooth ke komunikaci s vaším adaptérem OBD2. Nic neopouští vaše zařízení.</string>
+    <string name="obd_permission_action">Udělit oprávnění</string>
+    <string name="obd_no_adapter_title">Není vybrán žádný adaptér OBD2</string>
+    <string name="obd_no_adapter_message">Zapojte adaptér Bluetooth OBD2 do diagnostické zásuvky vozidla a spárujte jej s telefonem. Garage si ho zapamatuje a při každém otevření skeneru se k němu automaticky připojí.\n\nČtěte a mažte chybové kódy, kontrolujte připravenost emisního systému, zapisujte stav tachometru a sledujte živá data motoru.</string>
+    <string name="obd_no_adapter_action">Spárovat adaptér OBD2</string>
+    <string name="obd_status_connected">Připojeno</string>
+    <string name="obd_status_connecting">Připojování…</string>
+    <string name="obd_status_disconnected">Odpojeno</string>
+    <string name="obd_status_not_connected">Nepřipojeno</string>
+    <string name="obd_adapter_header">Adaptér OBD2 · %1$s</string>
+    <string name="obd_unknown_device">Neznámé zařízení</string>
+    <string name="obd_vin_mismatch_title">Tento adaptér je připojen k jinému vozidlu</string>
+    <string name="obd_vin_save_title">Uložit tento VIN k vozidlu?</string>
+    <string name="obd_vin_mismatch_message">Auto hlásí VIN %1$s, ale VIN tohoto vozidla je %2$s. Toto skenování nebylo uloženo do historie.</string>
+    <string name="obd_vin_save_message">Auto hlásí VIN %1$s. Toto vozidlo zatím nemá uložený VIN.</string>
+    <string name="obd_save_scan_anyway">Přesto uložit skenování</string>
+    <string name="obd_save_vin">Uložit VIN</string>
+    <string name="obd_freeze_frame_title">Freeze frame</string>
+    <string name="obd_freeze_frame_description">Provozní stav motoru zaznamenaný při uložení kódu %1$s.</string>
+    <string name="obd_freeze_frame_code_fallback">kódu</string>
+    <string name="obd_freeze_frame_empty">Vozidlo nenahlásilo žádné hodnoty freeze frame.</string>
+    <string name="obd_vehicle_health_title">Stav vozidla</string>
+    <string name="obd_mil_on">Kontrolka motoru SVÍTÍ</string>
+    <string name="obd_mil_off">Kontrolka motoru nesvítí</string>
+    <plurals name="obd_emissions_codes_reported">
+        <item quantity="one">Nahlášen %1$d kód související s emisemi</item>
+        <item quantity="few">Nahlášeny %1$d kódy související s emisemi</item>
+        <item quantity="many">Nahlášeno %1$d kódu souvisejícího s emisemi</item>
+        <item quantity="other">Nahlášeno %1$d kódů souvisejících s emisemi</item>
+    </plurals>
+    <string name="obd_readiness_summary">Připravenost emisního systému: dokončeno %1$d/%2$d monitorů</string>
+    <string name="obd_readiness_mil_on">Vozidla se svítící kontrolkou motoru v emisní kontrole neuspějí.</string>
+    <string name="obd_readiness_ok">Pravděpodobně připraveno na měření emisí.</string>
+    <string name="obd_readiness_not_ready">Zatím nepřipraveno. Jezděte několik dní normálně, aby se monitory mohly dokončit.</string>
+    <string name="obd_cd_hide_monitors">Skrýt monitory</string>
+    <string name="obd_cd_show_monitors">Zobrazit monitory</string>
+    <string name="obd_cd_monitor_complete">Dokončeno</string>
+    <string name="obd_cd_monitor_incomplete">Nedokončeno</string>
+    <string name="obd_monitor_ready">Připraveno</string>
+    <string name="obd_monitor_not_ready">Nepřipraveno</string>
+    <string name="obd_no_codes_title">Nenalezeny žádné chybové kódy</string>
+    <string name="obd_no_codes_message">Žádné uložené, čekající ani trvalé diagnostické chybové kódy.</string>
+    <string name="obd_dtc_title">Diagnostické chybové kódy</string>
+    <plurals name="obd_code_count">
+        <item quantity="one">%1$d kód</item>
+        <item quantity="few">%1$d kódy</item>
+        <item quantity="many">%1$d kódu</item>
+        <item quantity="other">%1$d kódů</item>
+    </plurals>
+    <string name="obd_dtc_stored_title">Uložené</string>
+    <string name="obd_dtc_stored_explanation">Potvrzené závady. Obvykle rozsvítí kontrolku motoru.</string>
+    <string name="obd_dtc_pending_title">Čekající</string>
+    <string name="obd_dtc_pending_explanation">Zjištěno jednou, ale zatím nepotvrzeno. Včasné varování.</string>
+    <string name="obd_dtc_permanent_title">Trvalé</string>
+    <string name="obd_dtc_permanent_explanation">Nelze je smazat skenerem. Zmizí samy, jakmile vozidlo ověří opravu.</string>
+    <string name="obd_dtc_reported_by">Nahlásil: %1$s</string>
+    <string name="obd_distance_title">Vzdálenost</string>
+    <string name="obd_odometer">Tachometr</string>
+    <string name="obd_since_codes_cleared">Od smazání kódů</string>
+    <string name="obd_timeline_saved">Skenování uloženo do historie vozidla.</string>
+    <string name="obd_timeline_unchanged">Od posledního skenování se nic nezměnilo, proto nebylo znovu zapsáno.</string>
+    <string name="obd_timeline_vin_mismatch">Neuloženo do historie, protože VIN neodpovídá tomuto vozidlu.</string>
+    <string name="obd_live_data_title">Živá data</string>
+    <string name="obd_live">Živě</string>
+    <string name="obd_waiting_for_data">Čekání na data…</string>
+    <string name="obd_stop_live_data">Zastavit živá data</string>
+    <string name="obd_start_live_data">Spustit živá data</string>
+    <string name="obd_snapshot_title">Snímek senzorů</string>
+    <string name="obd_battery_at_port">Akumulátor (na zásuvce)</string>
+    <string name="obd_vin">VIN</string>
+
+    <!-- OBD2 scanner: adapter picker -->
+    <string name="obd_picker_title">Vyberte adaptér OBD2</string>
+    <string name="obd_picker_tab_bluetooth">Bluetooth</string>
+    <string name="obd_picker_tab_ble">BLE</string>
+    <string name="obd_picker_tab_wifi">Wi-Fi</string>
+    <string name="obd_picker_forget_adapter">Zapomenout adaptér</string>
+    <string name="obd_picker_classic_permission_hint">Garage potřebuje oprávnění Bluetooth, aby mohla zobrazit vaše spárované adaptéry.</string>
+    <string name="obd_picker_allow_bluetooth">Povolit přístup k Bluetooth</string>
+    <string name="obd_picker_classic_empty">Nenalezena žádná spárovaná zařízení Bluetooth. Zapojte adaptér OBD2, zapněte zapalování a spárujte ho v nastavení Bluetooth telefonu (PIN je obvykle 1234 nebo 0000).</string>
+    <string name="obd_picker_classic_hint">Vyberte adaptér zapojený ve vozidle. Pravděpodobné adaptéry OBD2 jsou uvedeny jako první.</string>
+    <string name="obd_picker_pair_new">Spárovat nové zařízení</string>
+    <string name="obd_picker_refresh_list">Obnovit seznam</string>
+    <string name="obd_picker_ble_hint">Adaptéry Bluetooth LE (např. Vgate iCar Pro BLE, OBDLink CX, Veepeak BLE+) není nutné párovat. Zapojte adaptér, zapněte zapalování a spusťte vyhledávání.</string>
+    <string name="obd_picker_ble_location_hint">V Androidu 11 a starším vyžaduje vyhledávání oprávnění k poloze a zapnuté určování polohy. Garage je používá jen k nalezení adaptérů.</string>
+    <string name="obd_picker_ble_empty">Zatím nebyla nalezena žádná zařízení Bluetooth LE.</string>
+    <string name="obd_picker_scanning">Vyhledávání…</string>
+    <string name="obd_picker_scan_for_adapters">Vyhledat adaptéry</string>
+    <string name="obd_picker_scan_again">Vyhledat znovu</string>
+    <string name="obd_picker_wifi_hint">Nejprve připojte telefon k síti Wi-Fi adaptéru (často pojmenované „WiFi_OBDII“ nebo „V-LINK“). Většina adaptérů používá adresu 192.168.0.10 a port 35000.</string>
+    <string name="obd_picker_open_wifi_settings">Otevřít nastavení Wi-Fi</string>
+    <string name="obd_picker_wifi_host_label">IP adresa adaptéru</string>
+    <string name="obd_picker_wifi_port_label">Port</string>
+    <string name="obd_picker_use_wifi_adapter">Použít adaptér Wi-Fi</string>
+    <string name="obd_picker_cd_current_adapter">Aktuální adaptér</string>
+
+    <!-- OBD2 scanner: settings -->
+    <string name="settings_obd_adapter_title">Adaptér OBD2</string>
+    <string name="settings_obd_adapter_summary">%1$s · %2$s (%3$s)</string>
+    <string name="settings_obd_adapter_not_set">Nenastaveno — klepnutím vyberte adaptér Bluetooth, BLE nebo Wi-Fi</string>
+
+    <!-- OBD2 scanner: documents (emissions) -->
+    <string name="documents_obd_readiness_label">Připravenost OBD2</string>
+    <string name="documents_obd_readiness_label_scanned">Připravenost OBD2 (skenováno %1$s)</string>
+    <string name="documents_obd_readiness_value">Dokončeno %1$d/%2$d monitorů — %3$s</string>
+    <string name="documents_obd_readiness_not_ready_list">Nepřipraveno: %1$s</string>
+    <string name="documents_obd_readiness_mil_on">Kontrolka motoru svítí — pravděpodobně neuspěje</string>
+    <string name="documents_obd_readiness_likely_ready">Pravděpodobně připraveno na měření</string>
+    <string name="documents_obd_readiness_not_ready">Zatím nepřipraveno — před měřením ještě jezděte</string>
+    <!-- Documents & Driver's License -->
+    <string name="license_empty_message">Zatím nejsou přidány údaje o řidičském průkazu.\nSledujte platnost řidičského průkazu a dostávejte včasné připomínky obnovení.</string>
+    <string name="license_add_button">Přidat řidičský průkaz</string>
+    <string name="license_title">Řidičský průkaz</string>
+    <string name="license_expiration_date">Datum platnosti</string>
+    <string name="license_number">Číslo řidičského průkazu</string>
+    <string name="license_issuing_state">Vydávající stát / úřad</string>
+    <string name="license_notes">Poznámky / oprávnění</string>
+    <string name="license_photos">Fotky průkazu</string>
+    <string name="license_edit">Upravit průkaz</string>
+    <string name="license_delete">Smazat</string>
+    <string name="license_delete_confirm_title">Smazat údaje o řidičském průkazu?</string>
+    <string name="license_delete_confirm_msg">Opravdu chcete smazat záznam o řidičském průkazu? Smažou se i všechny uložené fotky.</string>
+    <string name="license_details_title">Údaje o řidičském průkazu</string>
+    <string name="license_select_exp_date">Vyberte datum platnosti</string>
+    <string name="license_number_label">Číslo průkazu</string>
+    <string name="license_number_placeholder">např. EF123456</string>
+    <string name="license_state_label">Vydávající stát</string>
+    <string name="license_state_placeholder">např. CZ</string>
+    <string name="license_notes_placeholder">Skupina B, oprávnění pro motocykly, poznámky…</string>
+    <string name="license_front_photo">Přední strana průkazu</string>
+    <string name="license_back_photo">Zadní strana průkazu</string>
+    <string name="license_save">Uložit řidičský průkaz</string>
+
+    <!-- Cost of Ownership -->
+    <string name="cost_empty_message">Zatím nejsou zapsány žádné náklady.\nPřidejte záznamy o údržbě nebo tankování a sledujte náklady na vlastnictví.</string>
+    <string name="cost_category_breakdown">Rozdělení podle kategorií</string>
+    <string name="cost_total_title">Celkové náklady na vlastnictví</string>
+    <string name="cost_include_mods">Zahrnout úpravy</string>
+    <string name="cost_include_purchase">Zahrnout pořizovací cenu</string>
+    <string name="cost_purchase_not_counted_in_period">V tomto období se nezapočítává (datum nákupu je mimo rozsah nebo není nastaveno).</string>
+    <string name="time_filter_all_time">Celé období</string>
+    <string name="time_filter_this_year">Letos</string>
+    <string name="time_filter_last_year">Loni</string>
+    <string name="time_filter_12_months">12 měsíců</string>
+    <string name="time_filter_6_months">6 měsíců</string>
+
+    <!-- Fuel & Charging -->
+    <string name="fuel_tab_charging">Nabíjení</string>
+    <string name="fuel_tab_fuel">Palivo</string>
+    <string name="fuel_est_range_100" formatted="false">Aktuální odhad dojezdu při 100 %</string>
+    <string name="fuel_initial_range_100" formatted="false">Počáteční odhad dojezdu při 100 %</string>
+    <string name="fuel_delete_charging_title">Smazat nabíjení</string>
+    <string name="fuel_delete_charging_msg">Opravdu chcete smazat tento záznam o nabíjení?</string>
+    <string name="fuel_log_charging">Zapsat nabíjení</string>
+    <string name="fuel_edit_charging">Upravit nabíjení</string>
+    <string name="fuel_kwh_added">Nabito kWh</string>
+    <string name="fuel_charger_speed">Výkon nabíječky</string>
+    <string name="fuel_location_vendor">Místo / provozovatel</string>
+    <string name="fuel_vendor_placeholder">Název provozovatele (nepovinné, např. ČEZ)</string>
+    <string name="fuel_battery_start" formatted="false">Baterie % na začátku</string>
+    <string name="fuel_battery_end" formatted="false">Baterie % na konci</string>
+    <string name="fuel_total_cost">Celková cena</string>
+    <string name="fuel_odometer_reading">Stav tachometru (%1$s)</string>
+    <string name="fuel_battery_health_title">Stav baterie (nepovinné)</string>
+    <string name="fuel_est_range_soc">Odhad dojezdu při 100%% SoC (%1$s)</string>
+    <string name="fuel_est_range_end">Odhad dojezdu na konci nabíjení</string>
+    <string name="fuel_auto_calculate">Vypočítat automaticky</string>
+    <string name="fuel_save_charging">Uložit nabíjení</string>
+    <string name="fuel_delete_fillup_title">Smazat tankování</string>
+    <string name="fuel_delete_fillup_msg">Opravdu chcete smazat tento záznam o tankování?</string>
+    <string name="fuel_log_fillup">Zapsat tankování</string>
+    <string name="fuel_edit_fillup">Upravit tankování</string>
+    <string name="fuel_liters">Litry</string>
+    <string name="fuel_gallons">Galony</string>
+    <string name="fuel_filled_full">Natankováno do plna</string>
+
+    <!-- Vehicle Documents -->
+    <string name="doc_plate_label">Registrační značka</string>
+    <string name="doc_plate_placeholder">např. 1AB 2345</string>
+    <string name="doc_state_label">Stát / kraj</string>
+    <string name="doc_state_placeholder">např. CZ</string>
+    <string name="doc_reg_exp_label">Platnost registrace</string>
+    <string name="doc_select_date">Vyberte datum</string>
+    <string name="doc_renewal_fee_label">Poplatek za obnovení (nepovinné)</string>
+    <string name="doc_reg_notes_label">Poznámky k registraci</string>
+    <string name="doc_delete_reg_btn">Smazat údaje o značce a registraci</string>
+    <string name="doc_insp_exp_label">Platnost / termín technické kontroly</string>
+    <string name="doc_last_inspected_label">Datum poslední technické kontroly</string>
+    <string name="doc_insp_result_label">Výsledek technické kontroly</string>
+    <string name="doc_insp_result_placeholder">např. Vyhověl, Nevyhověl, Čeká se</string>
+    <string name="doc_insp_notes_label">Poznámky / údaje o stanici technické kontroly</string>
+    <string name="doc_delete_insp_btn">Smazat údaje o technické kontrole</string>
+    <string name="doc_emissions_exp_label">Platnost / termín měření emisí</string>
+    <string name="doc_last_smog_label">Datum posledního měření emisí</string>
+    <string name="doc_emissions_result_label">Výsledek měření</string>
+    <string name="doc_emissions_result_placeholder">např. Vyhověl, Nevyhověl, Osvobozeno</string>
+    <string name="doc_emissions_notes_label">Poznámky / údaje o stanici měření emisí</string>
+    <string name="doc_delete_emissions_btn">Smazat údaje o měření emisí</string>
+    <string name="doc_insur_provider_label">Pojišťovna</string>
+    <string name="doc_insur_policy_num_label">Číslo pojistné smlouvy</string>
+    <string name="doc_insur_exp_label">Konec platnosti pojistky</string>
+    <string name="doc_insur_premium_label">Pojistné / cena (nepovinné)</string>
+    <string name="doc_insur_contact_label">Kontakt na agenta / likvidaci škod</string>
+    <string name="doc_insur_notes_label">Poznámky ke smlouvě / krytí</string>
+    <string name="doc_delete_insur_btn">Smazat údaje o pojistné smlouvě</string>
+    <string name="doc_toll_exp_label">Platnost dálniční známky / povolení</string>
+    <string name="doc_toll_account_label">Účet / známka / č. povolení</string>
+    <string name="doc_toll_notes_label">Poznámky / údaje o poskytovateli</string>
+    <string name="doc_delete_toll_btn">Smazat údaje o mýtu a parkování</string>
+    <string name="doc_save_docs_btn">Uložit dokumenty vozidla</string>
+    <string name="doc_saving_btn">Ukládání…</string>
+    <!-- Fleet Summary -->
+    <string name="fleet_overview_title">Přehled vozového parku</string>
+    <string name="fleet_vehicles">Vozidla</string>
+    <string name="fleet_avg">Průměr parku</string>
+    <string name="fleet_overdue_count">Po termínu: %1$d</string>
+    <string name="fleet_due_soon_count">Brzy na řadě: %1$d</string>
+    <string name="fleet_all_clear">Vše v pořádku</string>
+    <string name="fleet_status">Stav</string>
+
+    <!-- Vehicle Card -->
+    <string name="vehicle_card_no_mileage">Bez nájezdu</string>
+
+    <!-- Vehicle Specs -->
+    <string name="specs_empty_message">Zatím žádné parametry.\nPřidejte je klepnutím na tlačítko úprav nebo dekódujte VIN tohoto vozidla na obrazovce úprav.</string>
+    <string name="specs_edit">Upravit parametry</string>
+    <string name="specs_edit_title">Upravit parametry</string>
+    <string name="specs_group_custom">Další parametry</string>
+    <string name="specs_add_custom">Přidat parametr</string>
+    <string name="specs_custom_label">Název</string>
+    <string name="specs_custom_value">Hodnota</string>
+    <string name="specs_remove_custom">Odebrat parametr</string>
+    <string name="specs_plant_city">Město závodu</string>
+    <string name="specs_plant_state">Stát/region závodu</string>
+    <string name="specs_plant_country">Země závodu</string>
+    <string name="specs_save">Uložit</string>
+    <string name="specs_cancel">Zrušit</string>
+    <string name="specs_edit_hint">Ponecháním pole prázdného jej skryjete.</string>
+    <string name="specs_group_engine">Motor a pohon</string>
+    <string name="specs_group_weights">Hmotnosti a tažení</string>
+    <string name="specs_group_body">Karoserie</string>
+    <string name="specs_group_manufacturing">Výroba</string>
+    <string name="specs_cylinders">Válce</string>
+    <string name="specs_displacement">Zdvihový objem</string>
+    <string name="specs_horsepower">Výkon (k)</string>
+    <string name="specs_fuel_type">Druh paliva</string>
+    <string name="specs_transmission">Převodovka</string>
+    <string name="specs_transmission_speeds">Počet převodových stupňů</string>
+    <string name="specs_towing_braked">Hmotnost přívěsu (brzděného)</string>
+    <string name="specs_towing_unbraked">Hmotnost přívěsu (nebrzděného)</string>
+    <string name="specs_gcwr">Největší hmotnost jízdní soupravy</string>
+    <string name="specs_gvwr">Největší technicky přípustná hmotnost</string>
+    <string name="specs_curb_weight">Pohotovostní hmotnost</string>
+    <string name="specs_vehicle_type">Typ vozidla</string>
+    <string name="specs_body_class">Typ karoserie</string>
+    <string name="specs_doors">Dveře</string>
+    <string name="specs_series">Řada</string>
+    <string name="specs_manufacturer">Výrobce</string>
+    <string name="specs_plant">Závod</string>
+
+    <!-- Parts & Fluids -->
+    <string name="parts_empty_message">Zatím žádné údaje o dílech a náplních.\nKlepnutím na tlačítko úprav přidejte parametry svého vozidla.</string>
+    <string name="parts_manual_verification_title">Ověření v příručce</string>
+    <string name="parts_manual_verification_desc">Ověřte si údaje v příručce k vozidlu, aby byly přesné. Klepnutím zobrazíte podrobnosti.</string>
+    <string name="parts_verify_title">Ověřte v uživatelské příručce</string>
+    <string name="parts_verify_msg">Objemy náplní (např. množství a viskozita oleje) a specifikace dílů na této obrazovce jsou odhadnuty z dekódovaného VIN a parametrů motoru.\n\nTovární výbava, revize motoru a regionální varianty se mohou lišit. Před nákupem náplní nebo provedením servisu vždy ověřte tyto hodnoty v oficiální uživatelské příručce k vozidlu nebo v dílenské dokumentaci výrobce.</string>
+    <string name="parts_got_it">Rozumím</string>
+    <string name="parts_group_oil">Olej</string>
+    <string name="parts_group_ignition">Zapalování</string>
+    <string name="parts_group_filters">Filtry</string>
+    <string name="parts_group_tires">Pneumatiky</string>
+    <string name="parts_group_wipers">Stěrače</string>
+    <string name="parts_oil_viscosity">Viskozita oleje</string>
+    <string name="parts_oil_capacity">Množství oleje</string>
+    <string name="parts_oil_filter_num">Číslo dílu olejového filtru</string>
+    <string name="parts_spark_plug_num">Číslo dílu zapalovací svíčky</string>
+    <string name="parts_spark_plug_gap">Mezera elektrod svíčky</string>
+    <string name="parts_engine_air_filter_num">Číslo dílu vzduchového filtru motoru</string>
+    <string name="parts_cabin_air_filter_num">Číslo dílu kabinového filtru</string>
+    <string name="parts_front_tire_size">Rozměr předních pneumatik</string>
+    <string name="parts_rear_tire_size">Rozměr zadních pneumatik</string>
+    <string name="parts_front_tire_psi">Tlak předních pneumatik</string>
+    <string name="parts_rear_tire_psi">Tlak zadních pneumatik</string>
+    <string name="parts_driver_wiper">Délka stěrače řidiče</string>
+    <string name="parts_passenger_wiper">Délka stěrače spolujezdce</string>
+    <string name="parts_rear_wiper">Délka zadního stěrače</string>
+
+    <!-- Modifications -->
+    <string name="mods_empty_message">Zatím nejsou zapsány žádné úpravy.\nKlepnutím na + přidejte vlastní úpravy, vylepšení nebo příslušenství vozidla.</string>
+    <string name="mods_title_label">Název úpravy *</string>
+    <string name="mods_category_label">Kategorie</string>
+    <string name="mods_desc_label">Popis / poznámky</string>
+    <string name="mods_date_label">Datum instalace</string>
+    <string name="mods_cost_label">Cena (nepovinné)</string>
+    <string name="mods_url_label">Odkaz na produkt / URL (nepovinné)</string>
+    <string name="mods_save_btn">Uložit úpravu</string>
+    <string name="mods_delete_btn">Smazat úpravu</string>
+    <string name="mods_delete_confirm_title">Smazat úpravu?</string>
+    <string name="mods_delete_confirm_msg">Opravdu chcete smazat „%1$s“? Tuto akci nelze vrátit zpět.</string>
+
+    <!-- Recalls -->
+    <string name="recalls_nhtsa_check">Ověřit VIN na NHTSA.gov</string>
+    <string name="recalls_retry">Zkusit znovu</string>
+    <string name="recalls_park_it">Odstavte vozidlo</string>
+    <string name="recalls_park_outside">Parkujte venku</string>
+</resources>

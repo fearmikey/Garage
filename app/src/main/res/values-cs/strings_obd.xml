@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OBD2 scanner: progress while connecting / scanning -->
+    <string name="obd_progress_connecting">Připojování k adaptéru…</string>
+    <string name="obd_progress_reconnecting">Opětovné připojování…</string>
+    <string name="obd_progress_protocol">Zjišťování protokolu vozidla…</string>
+    <string name="obd_progress_battery">Kontrola napětí baterie…</string>
+    <string name="obd_progress_readiness">Kontrola kontrolky motoru a připravenosti…</string>
+    <string name="obd_progress_stored_codes">Čtení uložených chybových kódů…</string>
+    <string name="obd_progress_pending_codes">Čtení čekajících chybových kódů…</string>
+    <string name="obd_progress_permanent_codes">Čtení trvalých chybových kódů…</string>
+    <string name="obd_progress_freeze_frame">Čtení zmrazeného rámce…</string>
+    <string name="obd_progress_odometer">Čtení stavu tachometru…</string>
+    <string name="obd_progress_distance_cleared">Čtení vzdálenosti od vymazání kódů…</string>
+    <string name="obd_progress_vin">Čtení VIN…</string>
+    <!-- %1$s: a sensor name such as "Engine RPM" -->
+    <string name="obd_progress_pid">Čtení: %1$s…</string>
+
+    <!-- OBD2 scanner: errors -->
+    <string name="obd_error_connect_wifi">Nepodařilo se spojit s adaptérem Wi-Fi na adrese %1$s. Ujistěte se, že je telefon připojen k síti Wi-Fi adaptéru.</string>
+    <string name="obd_error_connect_ble">Nepodařilo se připojit k adaptéru Bluetooth LE. Ujistěte se, že je zapojený, zapalování je zapnuté a adaptér není připojen k jinému telefonu.</string>
+    <string name="obd_error_connect_classic">Nepodařilo se spojit s adaptérem. Ujistěte se, že je zapnutý Bluetooth, adaptér je zapojený, zapalování je zapnuté a adaptér je v dosahu.</string>
+    <string name="obd_error_timeout">Adaptér přestal odpovídat. Zkontrolujte, že má napájení a zapalování je zapnuté.</string>
+    <string name="obd_error_lost_connection">Spojení s adaptérem bylo ztraceno.</string>
+    <string name="obd_error_generic">Chyba komunikace s adaptérem OBD: %1$s</string>
+    <string name="obd_error_clear_not_confirmed">Vozidlo nepotvrdilo vymazání. Vypněte motor (zapalování nechte zapnuté) a zkuste to znovu.</string>
+    <string name="obd_error_clear_no_response">Adaptér neodpověděl na požadavek na vymazání.</string>
+    <string name="obd_error_no_live_pids">Toto vozidlo neposkytuje žádná živá data.</string>
+    <string name="obd_error_unable_to_connect">Adaptér nedokázal komunikovat s vozidlem. Je zapnuté zapalování?</string>
+    <string name="obd_error_can_bus">Chyba sběrnice CAN. Zkontrolujte, že je adaptér pevně zasunutý v portu OBD2.</string>
+    <string name="obd_error_vehicle_bus">Chyba sběrnice vozidla. Zkontrolujte, že je adaptér pevně zasunutý v portu OBD2.</string>
+    <string name="obd_error_bus_feedback">Chyba zpětné vazby sběrnice vozidla. Zkontrolujte připojení adaptéru.</string>
+    <string name="obd_error_low_voltage">Adaptér se restartoval kvůli nízkému napětí. Zkontrolujte baterii vozidla.</string>
+    <string name="obd_error_bus_init">Adaptér hlásí chybu inicializace sběrnice. Je zapnuté zapalování?</string>
+    <string name="obd_error_internal">Adaptér hlásí interní chybu %1$s.</string>
+    <string name="obd_error_not_elm327">Adaptér nereaguje na příkazy ELM327. Pokud jde o adaptér Deep OBD, nahrajte do něj firmware ELM327 z aplikace Deep OBD a zkuste to znovu.</string>
+
+    <!-- OBD2 scanner: control modules that reported a code -->
+    <string name="obd_module_engine">Motor (ECM)</string>
+    <string name="obd_module_transmission">Převodovka (TCM)</string>
+    <string name="obd_module_numbered">Modul %1$s</string>
+
+    <!-- OBD2 scanner: emissions readiness monitors -->
+    <string name="obd_monitor_misfire">Vynechávání zapalování</string>
+    <string name="obd_monitor_fuel_system">Palivová soustava</string>
+    <string name="obd_monitor_components">Součásti</string>
+    <string name="obd_monitor_nmhc_catalyst">Katalyzátor NMHC</string>
+    <string name="obd_monitor_nox_scr">Dodatečná úprava NOx/SCR</string>
+    <string name="obd_monitor_boost_pressure">Plnicí tlak</string>
+    <string name="obd_monitor_exhaust_gas_sensor">Snímač výfukových plynů</string>
+    <string name="obd_monitor_pm_filter">Filtr pevných částic</string>
+    <string name="obd_monitor_egr_vvt">Systém EGR/VVT</string>
+    <string name="obd_monitor_catalyst">Katalyzátor</string>
+    <string name="obd_monitor_heated_catalyst">Vyhřívaný katalyzátor</string>
+    <string name="obd_monitor_evap">Systém odvětrání palivové nádrže</string>
+    <string name="obd_monitor_secondary_air">Sekundární vzduch</string>
+    <string name="obd_monitor_ac_refrigerant">Chladivo klimatizace</string>
+    <string name="obd_monitor_o2_sensor">Lambda sonda</string>
+    <string name="obd_monitor_o2_heater">Vyhřívání lambda sondy</string>
+
+    <!-- OBD2 scanner: sensor (PID) names -->
+    <string name="obd_pid_engine_load">Zatížení motoru</string>
+    <string name="obd_pid_coolant_temp">Teplota chladicí kapaliny</string>
+    <string name="obd_pid_short_fuel_trim">Krátkodobá korekce paliva (B1)</string>
+    <string name="obd_pid_long_fuel_trim">Dlouhodobá korekce paliva (B1)</string>
+    <string name="obd_pid_intake_pressure">Tlak v sacím potrubí</string>
+    <string name="obd_pid_rpm">Otáčky motoru</string>
+    <string name="obd_pid_speed">Rychlost vozidla</string>
+    <string name="obd_pid_intake_air_temp">Teplota nasávaného vzduchu</string>
+    <string name="obd_pid_maf">Hmotnostní průtok vzduchu</string>
+    <string name="obd_pid_throttle">Poloha škrticí klapky</string>
+    <string name="obd_pid_run_time">Doba běhu od startu</string>
+    <string name="obd_pid_fuel_rail_pressure">Tlak v palivové liště</string>
+    <string name="obd_pid_fuel_level">Hladina paliva</string>
+    <string name="obd_pid_barometric_pressure">Barometrický tlak</string>
+    <string name="obd_pid_module_voltage">Napětí baterie / modulu</string>
+    <string name="obd_pid_ambient_air_temp">Venkovní teplota</string>
+    <string name="obd_pid_hybrid_battery">Nabití hybridní baterie</string>
+    <string name="obd_pid_oil_temp">Teplota motorového oleje</string>
+</resources>

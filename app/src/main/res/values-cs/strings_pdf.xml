@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Seller report PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
+         to fit fixed-width columns, so keep table headers and labels short. -->
+    <string name="pdf_footer">Garage – servisní kniha a historie vozidla</string>
+    <string name="pdf_page_of">Strana %1$d z %2$d</string>
+    <!-- %1$s: vehicle, e.g. "2023 Toyota Tacoma SR5" -->
+    <string name="pdf_header_continued_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA – %1$s</string>
+    <string name="pdf_continued">Pokračování</string>
+    <string name="pdf_banner_title">SERVISNÍ KNIHA A HISTORIE VOZIDLA</string>
+    <string name="pdf_banner_subtitle">Oficiální zpráva o prodeji a průběžné péči</string>
+    <string name="pdf_generated">Vytvořeno %1$s</string>
+
+    <!-- Vehicle overview -->
+    <string name="pdf_not_recorded">Nezaznamenáno</string>
+    <string name="pdf_not_specified">Neuvedeno</string>
+    <string name="pdf_label_vin">VIN:</string>
+    <string name="pdf_label_current_odometer">AKTUÁLNÍ STAV TACHOMETRU:</string>
+    <string name="pdf_label_current_mileage">AKTUÁLNĚ NAJETO:</string>
+    <string name="pdf_label_drivetrain">POHON:</string>
+    <string name="pdf_label_transmission">PŘEVODOVKA:</string>
+    <!-- %1$s: number of gears -->
+    <string name="pdf_transmission_speeds">%1$s st.</string>
+    <string name="pdf_standard">Standardní</string>
+    <!-- %1$s: number of cylinders -->
+    <string name="pdf_engine_cylinders">%1$s válce</string>
+    <string name="pdf_standard_engine">Standardní motor</string>
+    <string name="pdf_label_engine">MOTOR:</string>
+    <string name="pdf_label_fuel_type">PALIVO:</string>
+    <string name="pdf_label_purchased">ZAKOUPENO:</string>
+    <string name="pdf_label_initial_odometer">POČÁTEČNÍ STAV TACHOMETRU:</string>
+    <string name="pdf_label_initial_mileage">POČÁTEČNÍ NÁJEZD:</string>
+    <string name="pdf_label_specs">PARAMETRY:</string>
+
+    <!-- Care investment summary -->
+    <string name="pdf_summary_title">SOUHRN CELKOVÝCH NÁKLADŮ NA PÉČI</string>
+    <string name="pdf_total_investment">CELKOVÉ NÁKLADY</string>
+    <string name="pdf_maintenance_care">ÚDRŽBA A PÉČE</string>
+    <plurals name="pdf_records_logged">
+        <item quantity="one">%d zaznamenaný záznam</item>
+        <item quantity="few">%d zaznamenané záznamy</item>
+        <item quantity="many">%d zaznamenaného záznamu</item>
+        <item quantity="other">%d zaznamenaných záznamů</item>
+    </plurals>
+    <string name="pdf_upgrades_mods">VYLEPŠENÍ A ÚPRAVY</string>
+    <plurals name="pdf_installed_items">
+        <item quantity="one">%d namontovaná položka</item>
+        <item quantity="few">%d namontované položky</item>
+        <item quantity="many">%d namontované položky</item>
+        <item quantity="other">%d namontovaných položek</item>
+    </plurals>
+    <string name="pdf_logged_range">ZAZNAMENANÝ ROZSAH</string>
+    <!-- %1$s: highest recorded mileage -->
+    <string name="pdf_range_to">do %1$s</string>
+
+    <!-- Safety recalls -->
+    <string name="pdf_recalls_clear">OFICIÁLNÍ STAV SVOLÁVACÍCH AKCÍ: BEZ ZÁVAD (0 OTEVŘENÝCH AKCÍ)</string>
+    <!-- %1$s: year make model; %2$d: campaigns checked -->
+    <plurals name="pdf_recalls_verified_count">
+        <item quantity="one">Ověřeno v databázi NHTSA pro %1$s (zkontrolována %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
+        <item quantity="few">Ověřeno v databázi NHTSA pro %1$s (zkontrolovány %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
+        <item quantity="many">Ověřeno v databázi NHTSA pro %1$s (zkontrolováno %2$d akce – 0 aktivních otevřených svolávacích akcí).</item>
+        <item quantity="other">Ověřeno v databázi NHTSA pro %1$s (zkontrolováno %2$d akcí – 0 aktivních otevřených svolávacích akcí).</item>
+    </plurals>
+    <string name="pdf_recalls_verified_none">Ověřeno v databázi NHTSA pro %1$s. Nebyly nalezeny žádné aktivní svolávací akce.</string>
+    <plurals name="pdf_recalls_open">
+        <item quantity="one">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÁ AKCE</item>
+        <item quantity="few">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÉ AKCE</item>
+        <item quantity="many">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÉ AKCE</item>
+        <item quantity="other">STAV SVOLÁVACÍCH AKCÍ: %d OTEVŘENÝCH AKCÍ</item>
+    </plurals>
+    <!-- %1$s: campaign number; %2$s: affected component -->
+    <string name="pdf_recall_item">• Akce č. %1$s – součást: %2$s</string>
+    <string name="pdf_no_summary">Popis není k dispozici.</string>
+
+    <!-- Sections and table headers -->
+    <string name="pdf_parts_title">SPECIFIKACE DÍLŮ A KAPALIN</string>
+    <string name="pdf_mods_title">VYLEPŠENÍ A ÚPRAVY VOZIDLA</string>
+    <string name="pdf_fuel_title">HISTORIE TANKOVÁNÍ A NABÍJENÍ</string>
+    <string name="pdf_service_title">PRŮBĚŽNÁ SERVISNÍ HISTORIE</string>
+    <string name="pdf_col_date">DATUM</string>
+    <string name="pdf_col_item">ÚPRAVA / POLOŽKA</string>
+    <string name="pdf_col_category">KATEGORIE</string>
+    <string name="pdf_col_description">POPIS / POZNÁMKY</string>
+    <string name="pdf_col_cost">CENA</string>
+    <!-- %1$s: distance unit, e.g. "KM" -->
+    <string name="pdf_col_odometer">TACHOMETR (%1$s)</string>
+    <string name="pdf_col_mileage">NÁJEZD</string>
+    <string name="pdf_col_type">TYP</string>
+    <string name="pdf_col_details">PODROBNOSTI</string>
+    <string name="pdf_col_service">POPIS SERVISU A ÚKONU</string>
+    <string name="pdf_no_maintenance">Pro toto vozidlo nejsou zaznamenány žádné záznamy údržby.</string>
+</resources>

@@ -114,6 +114,7 @@ fun UserPreferencesSettingsScreen(
                     "tr" -> stringResource(R.string.language_turkish)
                     "zh" -> stringResource(R.string.language_chinese_simplified)
                     "ur" -> stringResource(R.string.language_urdu)
+                    "cs" -> stringResource(R.string.language_czech)
                     else -> stringResource(R.string.language_system_default)
                 }
 

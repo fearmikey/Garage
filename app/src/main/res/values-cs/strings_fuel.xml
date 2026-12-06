@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fuel & charging screen -->
+    <string name="fuel_cd_add_charging">Přidat nabíjení</string>
+    <string name="fuel_cd_add_fillup">Přidat tankování</string>
+    <string name="fuel_cd_delete_charging">Smazat nabíjení</string>
+    <string name="fuel_cd_delete_fillup">Smazat tankování</string>
+    <string name="fuel_empty_charging">Zatím nejsou zaznamenána žádná nabíjení.\nKlepnutím na + zaznamenáte první.</string>
+    <string name="fuel_empty_fuel">Zatím nejsou zaznamenána žádná tankování.\nKlepnutím na + zaznamenáte první.</string>
+    <string name="fuel_charging_efficiency">Účinnost nabíjení</string>
+    <string name="fuel_total_charging_spent">Celkem utraceno za nabíjení</string>
+    <string name="fuel_battery_health_card">Stav a degradace baterie</string>
+    <string name="fuel_health_percent">Stav %1$.1f %%</string>
+    <string name="fuel_soc_trend" formatted="false">Trend dojezdu při 100% nabití</string>
+    <string name="fuel_at_mileage">při %1$s</string>
+    <string name="fuel_total_line">%1$s celkem · %2$s</string>
+    <string name="fuel_est_range_chip">Odhad dojezdu při 100%% nabití: %1$s</string>
+    <string name="fuel_economy_title">Spotřeba paliva</string>
+    <string name="fuel_best">Nejlepší</string>
+    <string name="fuel_average">Průměr</string>
+    <string name="fuel_worst">Nejhorší</string>
+    <string name="fuel_total_spent">Celkem utraceno</string>
+    <string name="fuel_partial">Částečné</string>
+    <string name="fuel_since_full_tank">%1$s od poslední plné nádrže</string>
+    <string name="fuel_full_tank_hint">Vypněte, pokud jste nenatankovali plnou nádrž</string>
+    <string name="fuel_grade_title">Druh paliva</string>
+    <string name="fuel_grade_regular">Běžné</string>
+    <string name="fuel_grade_midgrade">Střední třída</string>
+    <string name="fuel_grade_premium">Prémiové</string>
+    <string name="fuel_grade_diesel">Nafta</string>
+    <string name="fuel_grade_e85">E85</string>
+    <string name="fuel_grade_other">Ostatní</string>
+    <string name="fuel_grade_custom_hint">Druh nebo oktanové číslo (např. 93, 98 RON, E10)</string>
+
+    <!-- Trend charts -->
+    <string name="trend_fuel_title">Trendy tankování</string>
+    <string name="trend_charging_title">Trendy nabíjení</string>
+    <string name="trend_rolling_fuel">průměr 3 tankování</string>
+    <string name="trend_rolling_charging">průměr 3 nabíjení</string>
+    <string name="trend_metric_economy">Spotřeba</string>
+    <string name="trend_metric_efficiency">Účinnost</string>
+    <string name="trend_metric_cost_per">Cena/%1$s</string>
+    <string name="trend_metric_price_per">Cena za %1$s</string>
+    <string name="trend_range_last_10">Posl. 10</string>
+    <string name="trend_range_6_months">6 měs.</string>
+    <string name="trend_range_1_year">1 rok</string>
+    <string name="trend_range_all">Vše</string>
+    <string name="trend_chart_cd">Graf %1$s, %2$d bodů, poslední %3$s. Klepnutím nebo tažením zobrazíte body.</string>
+    <string name="trend_avg">prům. %1$s</string>
+    <string name="trend_legend_rolling">Slabá čára: %1$s</string>
+    <string name="trend_legend_average">Přerušovaná: průměr</string>
+    <string name="trend_legend_outliers">Prázdné body: neobvyklé hodnoty, klepnutím zkontrolujete</string>
+    <string name="trend_legend_inspect">Klepnutím nebo tažením zobrazíte detaily</string>
+    <string name="trend_not_enough_data">V tomto rozsahu zatím není dostatek dat. Zkuste širší rozsah.</string>
+    <string name="fuel_price_per_kwh">Cena za kWh (%1$s)</string>
+</resources>

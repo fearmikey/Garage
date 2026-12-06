@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="common_continue">Pokračovat</string>
+    <string name="common_username">Uživatelské jméno</string>
+    <string name="common_password">Heslo</string>
+    <string name="common_server_url">URL serveru</string>
+    <string name="common_just_now">právě teď</string>
+    <string name="common_open_link">Otevřít odkaz</string>
+    <plurals name="common_days">
+        <item quantity="one">%d den</item>
+        <item quantity="few">%d dny</item>
+        <item quantity="many">%d dne</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+
+    <!-- Settings: main screen -->
+    <string name="settings_user_prefs_summary">Jazyk, jednotky, měna, výchozí vozidlo, OBD</string>
+    <string name="settings_header_appearance">Vzhled a přizpůsobení</string>
+    <string name="settings_appearance_summary">Motiv aplikace, čistě černá AMOLED, dynamické barvy, barvy zvýraznění a zabarvení podle vozidla</string>
+    <string name="settings_reminders_summary">Vypršení platnosti dokumentů, předstih upozornění na údržbu a oprávnění k oznámením</string>
+    <string name="settings_header_data">Data a synchronizace</string>
+    <string name="settings_data_summary">Export/import záloh, místní automatické zálohování, cloudová synchronizace WebDAV, LubeLogger, vymazání dat</string>
+    <string name="settings_header_app_info">Informace o aplikaci</string>
+    <string name="settings_about_title">O aplikaci Garage</string>
+    <string name="settings_version">Verze %1$s</string>
+    <string name="settings_version_full">Verze %1$s (%2$d)</string>
+    <string name="settings_license">Licence</string>
+    <string name="settings_license_mit">Licence MIT</string>
+    <string name="settings_report_bug">Nahlásit chybu / zpětná vazba</string>
+    <string name="settings_report_bug_summary">Nahlaste problémy nebo sdílejte zpětnou vazbu na GitHubu.</string>
+    <string name="settings_header_support">Podpora a právní informace</string>
+    <string name="settings_bmac">Buy Me a Coffee</string>
+    <string name="settings_bmac_summary">Podpořte vývoj: %1$s</string>
+    <string name="settings_affiliate_title">Povolit partnerské odkazy</string>
+    <string name="settings_affiliate_summary">Zobrazovat volitelné partnerské odkazy Amazon na nářadí a díly a podpořit tak projekt.</string>
+    <string name="settings_help">Nápověda / FAQ</string>
+    <string name="settings_help_summary">Získejte pomoc s používáním aplikace a odpovědi na časté otázky.</string>
+    <string name="settings_rerun_setup">Znovu spustit nastavení</string>
+    <string name="settings_rerun_setup_summary">Znovu nastavit oprávnění aplikace a měrné jednotky</string>
+    <string name="settings_about_description">Jednoduchá a výkonná aplikace pro správu vozidel ke sledování údržby, servisní historie, spotřeby paliva a připomínek.</string>
+    <string name="settings_about_license">Licencováno pod licencí MIT</string>
+    <string name="settings_about_developer">Vyvíjí fearmikey</string>
+    <string name="settings_feedback_prompt">Vyberte jednu z možností níže a otevřete GitHub v prohlížeči:</string>
+    <string name="settings_report_issue">Nahlásit problém</string>
+    <string name="settings_share_feedback">Sdílet zpětnou vazbu</string>
+    <string name="settings_favorites_intro" formatted="false">Nářadí a díly doporučené vývojářem (FearMikey). Nákupy přes tyto partnerské odkazy Amazon podporují projekt bez jakýchkoli dalších nákladů pro vás. FearMikey z nich obvykle získá 2–5 % z hodnoty vašeho nákupu na Amazonu. Děkuji!</string>
+
+    <!-- Settings: shared dialogs -->
+    <string name="settings_default_vehicle_first">První přidané vozidlo (výchozí)</string>
+    <string name="units_metric">Metrické</string>
+    <string name="units_imperial">Imperiální</string>
+    <string name="units_uk_mixed">UK (smíšené)</string>
+    <string name="settings_insecure_title">Varování před nezabezpečeným připojením</string>
+    <string name="settings_insecure_webdav_message">Připojujete se přes nešifrované připojení HTTP. Abyste ochránili přihlašovací údaje a data cloudové zálohy, používejte k připojení k serveru zabezpečené soukromé VPN připojení (například Tailscale nebo WireGuard).</string>
+    <string name="settings_insecure_lubelogger_message">Připojujete se přes nešifrované připojení HTTP. Abyste ochránili přihlašovací údaje a data o vozidlech, používejte k připojení k serveru zabezpečené soukromé VPN připojení (například Tailscale nebo WireGuard).</string>
+    <string name="settings_webdav_config_title">Nastavení automatického zálohování</string>
+    <string name="settings_password_unchanged">Heslo (beze změny)</string>
+    <string name="settings_test_connection">Otestovat připojení</string>
+    <string name="settings_local_backup_title">Automatické zálohování do místní složky</string>
+    <string name="settings_local_backup_description">Při každé změně v aplikaci Garage automaticky uloží zálohu ve formátu zip (garage-backup.zip) do složky v telefonu. Tuto složku můžete synchronizovat pomocí vlastních nebo jiných cloudových aplikací.</string>
+    <string name="settings_backup_folder_label">Složka zálohy:</string>
+    <string name="settings_select_folder">Vybrat složku</string>
+    <string name="settings_change_folder">Změnit složku</string>
+    <string name="settings_status_error">Stav: %1$s</string>
+    <string name="settings_last_saved">Naposledy uloženo: %1$s</string>
+    <string name="settings_maint_mileage_title">Upozornění na údržbu podle nájezdu</string>
+    <string name="settings_notify_due_within">Upozornit, když údržba připadá do:</string>
+    <string name="settings_maint_time_title">Upozornění na údržbu podle času</string>
+    <plurals name="settings_days_before">
+        <item quantity="one">%d den předem</item>
+        <item quantity="few">%d dny předem</item>
+        <item quantity="many">%d dne předem</item>
+        <item quantity="other">%d dní předem</item>
+    </plurals>
+    <string name="settings_doc_window_title">Předstih upozornění na vypršení dokumentů</string>
+    <string name="settings_select_accent">Vyberte barvu zvýraznění</string>
+    <string name="palette_garage_blue">Garážová modrá</string>
+    <string name="palette_racing_red">Závodní červená</string>
+    <string name="palette_racing_green">Závodní zelená</string>
+    <string name="palette_tuner_amber">Tunerská jantarová</string>
+    <string name="palette_stealth_slate">Nenápadná břidlicová</string>
+    <string name="palette_midnight_purple">Půlnoční fialová</string>
+
+    <!-- Settings: sync status rows -->
+    <string name="sync_not_configured">Nenastaveno</string>
+    <string name="sync_disabled_configured">Vypnuto (nastaveno)</string>
+    <string name="sync_disabled_paired">Vypnuto (spárováno)</string>
+    <string name="sync_syncing">Synchronizace…</string>
+    <string name="sync_failed">Synchronizace selhala</string>
+    <string name="sync_failed_at">Synchronizace selhala · %1$s</string>
+    <string name="sync_recently">nedávno</string>
+    <string name="sync_connected">Připojeno</string>
+    <string name="sync_connected_last">Připojeno · naposledy synchronizováno %1$s</string>
+    <string name="sync_connected_never">Připojeno · zatím nesynchronizováno</string>
+    <string name="sync_connection_failed">Připojení selhalo</string>
+    <string name="sync_connection_failed_at">Připojení selhalo · %1$s</string>
+    <string name="sync_not_connected_yet">Zatím nepřipojeno · klepnutím na Synchronizovat nyní otestujete</string>
+    <string name="sync_last_success">Poslední úspěšná synchronizace %1$s</string>
+    <string name="webdav_title">Cloudová synchronizace WebDAV</string>
+    <string name="webdav_disabled_cd">WebDAV vypnuto</string>
+    <string name="lubelogger_title">Synchronizace LubeLogger</string>
+    <string name="lubelogger_disabled_cd">LubeLogger vypnuto</string>
+    <string name="local_not_configured">Nenastaveno — není vybrána žádná složka</string>
+    <string name="local_disabled_folder">Vypnuto — složka: %1$s</string>
+    <string name="local_failed">Automatické zálohování selhalo</string>
+    <string name="local_active">Aktivní</string>
+    <string name="local_active_last">Aktivní · naposledy uloženo %1$s</string>
+    <string name="local_active_never">Aktivní · zatím neuloženo</string>
+    <string name="local_folder">Složka: %1$s</string>
+    <string name="local_disabled_cd">Místní záloha vypnuta</string>
+    <string name="local_backup_failed_cd">Zálohování selhalo</string>
+    <string name="folder_none">Není vybrána žádná složka</string>
+    <string name="folder_selected">Vybraná složka</string>
+
+    <!-- Settings: appearance -->
+    <string name="appearance_header_theme">Motiv a barevné schéma</string>
+    <string name="appearance_amoled">Čistě černá (AMOLED)</string>
+    <string name="appearance_amoled_summary">Skutečně černé pozadí pro OLED displeje v tmavém režimu</string>
+    <string name="appearance_dynamic">Dynamické barvy</string>
+    <string name="appearance_dynamic_summary">Přizpůsobit barvy tapetě systému (Android 12+)</string>
+    <string name="appearance_accent">Barva zvýraznění</string>
+    <string name="appearance_header_display">Zobrazení a karty vozidel</string>
+    <string name="appearance_tint">Zabarvit obrazovky vozidel</string>
+    <string name="appearance_tint_summary">Použít barvu jednotlivých aut na jejich stránkách s detaily</string>
+    <string name="appearance_fuel_graph">Zobrazit graf trendu spotřeby</string>
+    <string name="appearance_fuel_graph_summary">Zobrazit na kartách vozidel minigraf trendu spotřeby</string>
+    <string name="appearance_fleet">Zobrazit přehled vozového parku</string>
+    <string name="appearance_fleet_summary">Zobrazit na přehledu souhrnnou kartu s průměry vozového parku</string>
+
+    <!-- Settings: reminders -->
+    <string name="reminders_header_documents">Vypršení platnosti dokumentů</string>
+    <string name="reminders_doc_title">Připomínky obnovení dokumentů</string>
+    <string name="reminders_doc_summary">Upozorňovat na končící registrace vozidel, měření emisí, technické kontroly, pojištění, povolení a řidičské průkazy.</string>
+    <string name="reminders_doc_window_summary">Upozornit, když platnost dokumentu vyprší do %1$s</string>
+    <string name="reminders_header_service">Připomínky servisu</string>
+    <string name="reminders_mileage_title">Předstih upozornění na údržbu podle nájezdu</string>
+    <string name="reminders_service_due_within">Upozornit, když servis připadá do %1$s</string>
+    <string name="reminders_time_title">Předstih upozornění na údržbu podle času</string>
+    <string name="reminders_header_push">Push oznámení</string>
+    <string name="reminders_permission_title">Oprávnění k oznámením</string>
+    <string name="reminders_permission_granted">Uděleno — připomínky a upozornění na vypršení platnosti mohou být doručovány.</string>
+    <string name="reminders_permission_denied">Neuděleno — klepnutím povolíte aplikaci Garage odesílat oznámení.</string>
+    <string name="reminders_test_title">Odeslat testovací oznámení</string>
+    <string name="reminders_test_summary">Odešle ukázkové oznámení pro ověření, že push oznámení fungují správně.</string>
+
+    <!-- Settings: user preferences -->
+    <string name="prefs_mileage_rate_title">Sazba náhrady za ujeté kilometry</string>
+    <string name="prefs_mileage_rate_summary">Výchozí pro nové jízdy: %1$s</string>
+    <string name="prefs_default_vehicle_summary">Používá se pro zkratky widgetu (%1$s)</string>
+    <string name="prefs_rate_description">Výchozí sazba předvyplněná při zaznamenání nové jízdy, ve vybrané měně a jednotce vzdálenosti. Stávající jízdy si ponechají sazbu, se kterou byly uloženy.</string>
+    <string name="prefs_rate_label">Sazba (%1$s/%2$s)</string>
+    <string name="prefs_rate_invalid">Zadejte platné nezáporné číslo</string>
+
+    <!-- Settings: data, backup & sync -->
+    <string name="backup_header_local">Místní zálohy</string>
+    <string name="backup_export">Exportovat zálohu</string>
+    <string name="backup_export_summary">Uložit všechna vozidla, historii údržby, připomínky a fotky do souboru zip.</string>
+    <string name="backup_import">Importovat zálohu</string>
+    <string name="backup_import_summary">Obnovit vozidla, historii údržby, připomínky a fotky ze zálohy zip. Nahradí všechna současná data.</string>
+    <string name="backup_local_enable">Povolit místní automatické zálohování</string>
+    <string name="backup_local_enable_summary">Automaticky ukládat zálohy do vybrané místní složky.</string>
+    <string name="backup_local_now">Zálohovat do složky nyní</string>
+    <string name="backup_local_now_summary">Ručně uložit zálohu zip do místní složky.</string>
+    <string name="backup_header_cloud">Cloudová synchronizace</string>
+    <string name="backup_webdav_enable">Povolit cloudovou synchronizaci WebDAV</string>
+    <string name="backup_webdav_enable_summary">Automaticky nahrávat zálohy na server WebDAV.</string>
+    <string name="backup_webdav_now">Synchronizovat WebDAV nyní</string>
+    <string name="backup_webdav_now_summary">Ručně nahrát zálohu na server WebDAV.</string>
+    <string name="backup_header_integrations">Integrace</string>
+    <string name="backup_ll_enable">Povolit synchronizaci LubeLogger</string>
+    <string name="backup_ll_enable_summary">Automaticky vyměňovat záznamy se serverem LubeLogger.</string>
+    <string name="backup_ll_syncing">Synchronizace s LubeLogger…</string>
+    <string name="backup_ll_now">Synchronizovat LubeLogger nyní</string>
+    <string name="backup_ll_syncing_summary">Probíhá výměna záznamů se serverem LubeLogger.</string>
+    <string name="backup_ll_now_summary">Ručně spustit synchronizaci se serverem LubeLogger.</string>
+    <string name="backup_duplicates">Najít duplicitní záznamy</string>
+    <string name="backup_duplicates_summary">Zkontrolovat a odstranit shodné záznamy o tankování nebo údržbě.</string>
+    <string name="backup_header_danger">Nebezpečná zóna</string>
+    <string name="backup_clear">Vymazat všechna data</string>
+    <string name="backup_clear_summary">Trvale smazat všechna vozidla, záznamy, připomínky a fotky.</string>
+    <string name="backup_clear_title">Vymazat všechna data?</string>
+    <string name="backup_clear_message">Trvale smaže všechna vozidla, záznamy o údržbě, připomínky a fotky uložené v aplikaci Garage. Tuto akci nelze vrátit zpět.</string>
+    <string name="backup_clear_confirm">Smazat vše</string>
+    <string name="backup_restart_title">Je nutný restart</string>
+    <string name="backup_restart_message">Vaše data byla obnovena. Aplikace Garage se musí restartovat, aby je načetla.</string>
+    <string name="backup_restart_now">Restartovat nyní</string>
+
+    <!-- Settings: LubeLogger -->
+    <string name="ll_config_title">Připojení k LubeLogger</string>
+    <string name="ll_config_description">Propojte Garage s vlastní instancí LubeLogger a automaticky synchronizujte záznamy.</string>
+    <string name="ll_server_units">Jednotky serveru LubeLogger</string>
+    <string name="ll_units_imperial">Imperiální (mi/gal)</string>
+    <string name="ll_units_metric">Metrické (km/l)</string>
+    <string name="ll_auth_label">Ověření (zadejte buď uživatelské jméno a heslo, NEBO klíč API)</string>
+    <string name="ll_api_key_optional">Klíč API (volitelné)</string>
+    <string name="dup_title">Kontrola duplicit</string>
+    <plurals name="dup_delete_button">
+        <item quantity="one">Smazat %d duplicitní záznam</item>
+        <item quantity="few">Smazat %d duplicitní záznamy</item>
+        <item quantity="many">Smazat %d duplicitního záznamu</item>
+        <item quantity="other">Smazat %d duplicitních záznamů</item>
+    </plurals>
+    <string name="dup_none_title">Nebyly nalezeny žádné duplicitní záznamy!</string>
+    <string name="dup_none_message">Vaše místní záznamy jsou v pořádku.</string>
+    <string name="dup_date">Datum: %1$s</string>
+    <string name="dup_synced">Synchronizováno (#%1$s)</string>
+    <string name="dup_original">Originál</string>
+    <string name="dup_duplicate">Duplikát</string>
+
+    <!-- Settings: snackbar messages -->
+    <string name="msg_ll_sync_done">Synchronizace LubeLogger dokončena.</string>
+    <string name="msg_ll_sync_failed">Synchronizace LubeLogger selhala: %1$s</string>
+    <string name="msg_test_sent">Testovací oznámení odesláno.</string>
+    <string name="msg_notifications_disabled">Oznámení jsou pro aplikaci Garage vypnutá. Povolte je, abyste dostávali testovací oznámení a připomínky.</string>
+    <string name="msg_ble_scan_failed">Vyhledávání Bluetooth LE selhalo. Ujistěte se, že je Bluetooth zapnuté.</string>
+    <string name="msg_export_ok">Záloha byla úspěšně exportována.</string>
+    <string name="msg_export_failed">Export selhal: %1$s</string>
+    <string name="msg_import_failed">Import selhal: %1$s</string>
+    <string name="msg_cleared">Všechna data byla úspěšně vymazána.</string>
+    <string name="msg_clear_failed">Vymazání dat selhalo: %1$s</string>
+    <string name="msg_local_ok">Místní záloha byla úspěšně uložena.</string>
+    <string name="msg_local_failed">Místní zálohování selhalo: %1$s</string>
+    <string name="msg_cloud_ok">Cloudová synchronizace byla úspěšně dokončena.</string>
+    <string name="msg_cloud_failed">Cloudová synchronizace selhala: %1$s</string>
+    <string name="msg_connection_ok">Připojení proběhlo úspěšně.</string>
+    <string name="msg_connection_failed">Připojení selhalo: %1$s</string>
+</resources>

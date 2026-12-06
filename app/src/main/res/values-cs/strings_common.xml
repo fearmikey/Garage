@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions -->
+    <string name="common_cancel">Zrušit</string>
+    <string name="common_save">Uložit</string>
+    <string name="common_delete">Smazat</string>
+    <string name="common_ok">OK</string>
+    <string name="common_back">Zpět</string>
+    <string name="common_discard">Zahodit</string>
+    <string name="common_edit">Upravit</string>
+    <string name="common_close">Zavřít</string>
+    <string name="common_saving">Ukládání…</string>
+    <string name="common_unsaved_title">Neuložené změny</string>
+    <string name="common_unsaved_message">Máte neuložené změny. Chcete je uložit, nebo zahodit?</string>
+    <string name="scan_vin_prompt">Naskenujte čárový kód VIN</string>
+
+    <!-- Vehicle type / drivetrain -->
+    <string name="vehicle_type_car">Osobní / nákladní auto</string>
+    <string name="vehicle_type_motorcycle">Motocykl</string>
+    <string name="drivetrain_unknown">Neznámý</string>
+
+    <!-- Modification categories -->
+    <string name="mod_category_performance">Výkon</string>
+    <string name="mod_category_suspension">Podvozek a řízení</string>
+    <string name="mod_category_exterior">Exteriér a karoserie</string>
+    <string name="mod_category_interior">Interiér a komfort</string>
+    <string name="mod_category_lighting">Osvětlení</string>
+    <string name="mod_category_wheels_tires">Kola a pneumatiky</string>
+    <string name="mod_category_audio_electrical">Audio a elektroinstalace</string>
+    <string name="mod_category_exhaust">Výfuk</string>
+    <string name="mod_category_other">Ostatní</string>
+
+    <!-- Maintenance categories -->
+    <string name="maint_category_fluids">Kapaliny</string>
+    <string name="maint_category_filters">Filtry</string>
+    <string name="maint_category_tires">Pneumatiky</string>
+    <string name="maint_category_brakes">Brzdy</string>
+    <string name="maint_category_battery">Akumulátor</string>
+    <string name="maint_category_engine">Motor a zapalování</string>
+    <string name="maint_category_drivetrain">Pohon a řetěz</string>
+    <string name="maint_category_suspension">Podvozek a řízení</string>
+    <string name="maint_category_electrical">Elektroinstalace a osvětlení</string>
+    <string name="maint_category_hvac">Klimatizace a topení</string>
+    <string name="maint_category_body">Karoserie, skla a stěrače</string>
+    <string name="maint_category_inspection">Prohlídka</string>
+    <string name="maint_category_repair">Oprava</string>
+    <string name="maint_category_other">Ostatní</string>
+
+    <!-- Charging -->
+    <string name="charger_speed_level_1">Level 1 (120 V)</string>
+    <string name="charger_speed_level_2">Level 2 (240 V)</string>
+    <string name="charger_speed_dc_fast">Rychlonabíjení DC</string>
+    <string name="charger_vendor_home">Domácí</string>
+    <string name="charger_vendor_public">Veřejné</string>
+
+    <!-- Timeline date ranges -->
+    <string name="date_range_all">Celé období</string>
+    <string name="date_range_last_30_days">Posledních 30 dní</string>
+    <string name="date_range_last_12_months">Posledních 12 měsíců</string>
+    <string name="date_range_this_year">Letos</string>
+    <string name="date_range_last_year">Loni</string>
+
+    <!-- Add / edit vehicle -->
+    <string name="vehicle_add_title">Přidat vozidlo</string>
+    <string name="vehicle_edit_title">Upravit vozidlo</string>
+    <string name="vehicle_delete">Smazat vozidlo</string>
+    <string name="vehicle_photo_cd">Fotka vozidla %1$d</string>
+    <string name="vehicle_photo_position_multi">Fotka %1$d z %2$d · Tažením nahoru/dolů upravíte pozici</string>
+    <string name="vehicle_photo_position_single">Tažením fotky nahoru/dolů upravíte pozici</string>
+    <string name="vehicle_add_photo">Přidat fotku</string>
+    <string name="vehicle_change_photo">Změnit fotku</string>
+    <string name="vehicle_remove_photo">Odebrat fotku</string>
+    <string name="vehicle_add_photos">Přidat fotky (max. 3)</string>
+    <string name="vehicle_theme_color">Barva motivu vozidla</string>
+    <string name="vehicle_color_extracted">Získáno z fotky</string>
+    <string name="vehicle_color_custom">Vlastní barva</string>
+    <string name="vehicle_color_default">Výchozí motiv aplikace</string>
+    <string name="vehicle_color_customize">Přizpůsobit</string>
+    <string name="vehicle_decode">Dekódovat</string>
+    <string name="vehicle_year">Rok</string>
+    <string name="vehicle_make">Značka</string>
+    <string name="vehicle_model">Model</string>
+    <string name="vehicle_trim">Výbava</string>
+    <string name="vehicle_drivetrain">Pohon</string>
+    <string name="vehicle_condition_new">Nové</string>
+    <string name="vehicle_condition_used">Ojeté</string>
+    <string name="vehicle_purchased_condition">Stav při koupi</string>
+    <string name="vehicle_purchase_price">Kupní cena</string>
+    <string name="vehicle_purchase_date">Datum koupě</string>
+    <string name="vehicle_select_purchase_date">Vyberte datum koupě</string>
+    <string name="vehicle_initial_odometer_km">Počáteční stav tachometru (km)</string>
+    <string name="vehicle_initial_mileage_mi">Počáteční nájezd (mi)</string>
+    <string name="vehicle_this_vehicle">toto vozidlo</string>
+    <string name="vehicle_delete_title">Smazat vozidlo?</string>
+    <string name="vehicle_delete_message">Opravdu chcete smazat %1$s? Z aplikace se odstraní toto vozidlo a všechny jeho záznamy o údržbě, tankování a připomínky.</string>
+    <string name="photo_delete_title">Smazat fotku?</string>
+    <string name="photo_delete_message">Opravdu chcete smazat tuto fotku?</string>
+    <string name="vehicle_color_dialog_title">Vyberte barvu motivu vozidla</string>
+    <string name="vehicle_color_dialog_message">Detaily vozidla, karty a přehledové karty budou zabarveny touto charakteristickou barvou.</string>
+    <string name="vehicle_color_reset">Obnovit výchozí</string>
+
+    <!-- Vehicle color presets -->
+    <string name="color_racing_red">Závodní červená</string>
+    <string name="color_sunset_orange">Oranžová západ slunce</string>
+    <string name="color_speed_yellow">Rychlá žlutá</string>
+    <string name="color_british_racing_green">Britská závodní zelená</string>
+    <string name="color_electric_cyan">Elektrická azurová</string>
+    <string name="color_daytona_blue">Modrá Daytona</string>
+    <string name="color_midnight_navy">Půlnoční námořnická</string>
+    <string name="color_midnight_purple">Půlnoční fialová</string>
+    <string name="color_silver_slate">Stříbrná / břidlicová</string>
+    <string name="color_charcoal_graphite">Grafitová</string>
+    <string name="color_bronze_brown">Bronzová / hnědá</string>
+    <string name="color_pure_black">Čistě černá</string>
+</resources>
