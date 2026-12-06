@@ -103,6 +103,7 @@ fun DefaultVehicleDialog(
 
                 vehicles.forEach { vehicle ->
                     val vehicleName = listOfNotNull(vehicle.year?.toString(), vehicle.make, vehicle.model)
+                        .filter { it.isNotBlank() }
                         .joinToString(" ")
                         .ifBlank { vehicle.vin }
 
