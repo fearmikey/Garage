@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.fearmikey.garage.data.repository.OverdueRemindFrequency
 import com.fearmikey.garage.obd.ObdAdapterConfig
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.ui.util.AppCurrency
@@ -46,6 +47,7 @@ class PreferencesManager(private val context: Context) {
         val DRIVERS_LICENSE_IMAGE_BACK_KEY = stringPreferencesKey("drivers_license_image_back")
         val DOCUMENT_EXPIRATION_REMINDERS_ENABLED_KEY = booleanPreferencesKey("document_expiration_reminders_enabled")
         val DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY = intPreferencesKey("document_expiration_days_window")
+        val OVERDUE_REMIND_FREQUENCY_KEY = stringPreferencesKey("overdue_remind_frequency")
         val SHOW_FUEL_TREND_GRAPH_KEY = booleanPreferencesKey("show_fuel_trend_graph")
         val SHOW_FLEET_OVERVIEW_KEY = booleanPreferencesKey("show_fleet_overview")
 
@@ -182,6 +184,11 @@ class PreferencesManager(private val context: Context) {
     val documentExpirationDaysWindow: Flow<Int> = context.dataStore.data
         .map { preferences ->
             preferences[DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY] ?: DEFAULT_DOCUMENT_EXPIRATION_DAYS_WINDOW
+        }
+
+    val overdueRemindFrequency: Flow<OverdueRemindFrequency> = context.dataStore.data
+        .map { preferences ->
+            OverdueRemindFrequency.fromString(preferences[OVERDUE_REMIND_FREQUENCY_KEY])
         }
 
     val driversLicenseNumber: Flow<String?> = context.dataStore.data
@@ -382,6 +389,12 @@ class PreferencesManager(private val context: Context) {
     suspend fun setDocumentExpirationDaysWindow(days: Int) {
         context.dataStore.edit { preferences ->
             preferences[DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY] = days
+        }
+    }
+
+    suspend fun setOverdueRemindFrequency(frequency: OverdueRemindFrequency) {
+        context.dataStore.edit { preferences ->
+            preferences[OVERDUE_REMIND_FREQUENCY_KEY] = frequency.name
         }
     }
 

@@ -62,6 +62,8 @@ interface PreferencesRepository {
         get() = flowOf(true)
     val documentExpirationDaysWindow: Flow<Int>
         get() = flowOf(30)
+    val overdueRemindFrequency: Flow<OverdueRemindFrequency>
+        get() = flowOf(OverdueRemindFrequency.DEFAULT)
     val driversLicenseNumber: Flow<String?>
         get() = flowOf(null)
     val driversLicenseState: Flow<String?>
@@ -102,6 +104,7 @@ interface PreferencesRepository {
     suspend fun setDefaultHiddenTabs(raw: String) {}
     suspend fun setDocumentExpirationRemindersEnabled(enabled: Boolean) {}
     suspend fun setDocumentExpirationDaysWindow(days: Int) {}
+    suspend fun setOverdueRemindFrequency(frequency: OverdueRemindFrequency) {}
     fun getTabOrder(vehicleId: Long): Flow<String> = flowOf("")
     suspend fun setTabOrder(vehicleId: Long, rawOrder: String) {}
     suspend fun setActiveTripDistance(distance: Double) {}
@@ -155,6 +158,7 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
     override val activeTripVehicleId: Flow<Long?> = preferencesManager.activeTripVehicleId
     override val documentExpirationRemindersEnabled: Flow<Boolean> = preferencesManager.documentExpirationRemindersEnabled
     override val documentExpirationDaysWindow: Flow<Int> = preferencesManager.documentExpirationDaysWindow
+    override val overdueRemindFrequency: Flow<OverdueRemindFrequency> = preferencesManager.overdueRemindFrequency
     override val driversLicenseNumber: Flow<String?> = preferencesManager.driversLicenseNumber
     override val driversLicenseState: Flow<String?> = preferencesManager.driversLicenseState
     override val driversLicenseExpiration: Flow<Long?> = preferencesManager.driversLicenseExpiration
@@ -249,6 +253,10 @@ class PreferencesRepositoryImpl(private val preferencesManager: PreferencesManag
 
     override suspend fun setDocumentExpirationDaysWindow(days: Int) {
         preferencesManager.setDocumentExpirationDaysWindow(days)
+    }
+
+    override suspend fun setOverdueRemindFrequency(frequency: OverdueRemindFrequency) {
+        preferencesManager.setOverdueRemindFrequency(frequency)
     }
 
     override suspend fun setDriversLicense(

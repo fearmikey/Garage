@@ -143,6 +143,10 @@
     <string name="reminders_permission_denied">Neuděleno — klepnutím povolíte aplikaci Garage odesílat oznámení.</string>
     <string name="reminders_test_title">Odeslat testovací oznámení</string>
     <string name="reminders_test_summary">Odešle ukázkové oznámení pro ověření, že push oznámení fungují správně.</string>
+    <string name="reminders_overdue_repeat_title">Připomínat položky po termínu</string>
+    <string name="reminders_overdue_repeat_daily">Denně</string>
+    <string name="reminders_overdue_repeat_weekly">Týdně</string>
+    <string name="reminders_overdue_repeat_monthly">Měsíčně</string>
 
     <!-- Settings: user preferences -->
     <string name="prefs_mileage_rate_title">Sazba náhrady za ujeté kilometry</string>

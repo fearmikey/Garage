@@ -141,6 +141,10 @@
     <string name="reminders_permission_denied">Не предоставлено — нажмите, чтобы разрешить Garage отправлять уведомления.</string>
     <string name="reminders_test_title">Отправить тестовое уведомление</string>
     <string name="reminders_test_summary">Отправить пример уведомления, чтобы проверить работу push-уведомлений.</string>
+    <string name="reminders_overdue_repeat_title">Напоминать о просроченных пунктах</string>
+    <string name="reminders_overdue_repeat_daily">Ежедневно</string>
+    <string name="reminders_overdue_repeat_weekly">Еженедельно</string>
+    <string name="reminders_overdue_repeat_monthly">Ежемесячно</string>
 
     <string name="prefs_mileage_rate_title">Ставка компенсации за пробег</string>
     <string name="prefs_mileage_rate_summary">По умолчанию для новых поездок: %1$s</string>

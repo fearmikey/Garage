@@ -137,6 +137,10 @@
     <string name="reminders_permission_denied">Verilmedi — Garage\'ın bildirim göndermesine izin vermek için dokunun.</string>
     <string name="reminders_test_title">Test bildirimi gönder</string>
     <string name="reminders_test_summary">Bildirimlerin doğru çalıştığını doğrulamak için örnek bir bildirim gönder.</string>
+    <string name="reminders_overdue_repeat_title">Gecikmiş öğeleri hatırlat</string>
+    <string name="reminders_overdue_repeat_daily">Günlük</string>
+    <string name="reminders_overdue_repeat_weekly">Haftalık</string>
+    <string name="reminders_overdue_repeat_monthly">Aylık</string>
 
     <string name="prefs_mileage_rate_title">Kilometre başına geri ödeme</string>
     <string name="prefs_mileage_rate_summary">Yeni yolculuklar için varsayılan: %1$s</string>

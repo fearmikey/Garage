@@ -55,7 +55,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
 import com.fearmikey.garage.R
+import com.fearmikey.garage.data.repository.OverdueRemindFrequency
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.ui.theme.AppThemePalette
 import com.fearmikey.garage.ui.util.label
@@ -596,6 +598,60 @@ fun DocumentDaysDialog(
                         )
                         Text(
                             text = label,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text(stringResource(R.string.obd_cancel))
+            }
+        },
+    )
+}
+
+/** Label of the "Remind me about overdue items" choice. */
+@StringRes
+fun OverdueRemindFrequency.labelRes(): Int = when (this) {
+    OverdueRemindFrequency.DAILY -> R.string.reminders_overdue_repeat_daily
+    OverdueRemindFrequency.WEEKLY -> R.string.reminders_overdue_repeat_weekly
+    OverdueRemindFrequency.MONTHLY -> R.string.reminders_overdue_repeat_monthly
+}
+
+@Composable
+fun OverdueRemindFrequencyDialog(
+    current: OverdueRemindFrequency,
+    onOptionSelected: (OverdueRemindFrequency) -> Unit,
+    onDismissRequest: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = { Text(stringResource(R.string.reminders_overdue_repeat_title)) },
+        text = {
+            Column {
+                OverdueRemindFrequency.entries.forEach { frequency ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                onOptionSelected(frequency)
+                                onDismissRequest()
+                            }
+                            .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = (frequency == current),
+                            onClick = {
+                                onOptionSelected(frequency)
+                                onDismissRequest()
+                            },
+                        )
+                        Text(
+                            text = stringResource(frequency.labelRes()),
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(start = 8.dp),
                         )

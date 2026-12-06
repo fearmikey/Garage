@@ -137,6 +137,10 @@
     <string name="reminders_permission_denied">未授予 — 点按以允许 Garage 发送通知。</string>
     <string name="reminders_test_title">发送测试通知</string>
     <string name="reminders_test_summary">发送一条示例通知，以验证推送通知是否正常工作。</string>
+    <string name="reminders_overdue_repeat_title">提醒我逾期项目</string>
+    <string name="reminders_overdue_repeat_daily">每天</string>
+    <string name="reminders_overdue_repeat_weekly">每周</string>
+    <string name="reminders_overdue_repeat_monthly">每月</string>
 
     <!-- Settings: user preferences -->
     <string name="prefs_mileage_rate_title">里程报销费率</string>

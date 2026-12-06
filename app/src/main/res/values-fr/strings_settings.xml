@@ -139,6 +139,10 @@
     <string name="reminders_permission_denied">Non accordée — touchez pour autoriser Garage à envoyer des notifications.</string>
     <string name="reminders_test_title">Envoyer une notification de test</string>
     <string name="reminders_test_summary">Envoyer une notification d\'exemple pour vérifier que les notifications fonctionnent.</string>
+    <string name="reminders_overdue_repeat_title">Me rappeler les éléments en retard</string>
+    <string name="reminders_overdue_repeat_daily">Tous les jours</string>
+    <string name="reminders_overdue_repeat_weekly">Toutes les semaines</string>
+    <string name="reminders_overdue_repeat_monthly">Tous les mois</string>
 
     <string name="prefs_mileage_rate_title">Taux de remboursement kilométrique</string>
     <string name="prefs_mileage_rate_summary">Par défaut pour les nouveaux trajets : %1$s</string>

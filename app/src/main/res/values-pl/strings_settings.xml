@@ -141,6 +141,10 @@
     <string name="reminders_permission_denied">Nieprzyznane — dotknij, aby zezwolić Garage na wysyłanie powiadomień.</string>
     <string name="reminders_test_title">Wyślij powiadomienie testowe</string>
     <string name="reminders_test_summary">Wyślij przykładowe powiadomienie, aby sprawdzić, czy powiadomienia działają.</string>
+    <string name="reminders_overdue_repeat_title">Przypominaj o zaległych pozycjach</string>
+    <string name="reminders_overdue_repeat_daily">Codziennie</string>
+    <string name="reminders_overdue_repeat_weekly">Co tydzień</string>
+    <string name="reminders_overdue_repeat_monthly">Co miesiąc</string>
 
     <string name="prefs_mileage_rate_title">Stawka zwrotu za kilometr</string>
     <string name="prefs_mileage_rate_summary">Domyślna dla nowych przejazdów: %1$s</string>

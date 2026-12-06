@@ -139,6 +139,10 @@
     <string name="reminders_permission_denied">No concedido: toca para permitir que Garage envíe notificaciones.</string>
     <string name="reminders_test_title">Enviar notificación de prueba</string>
     <string name="reminders_test_summary">Envía una notificación de ejemplo para comprobar que las notificaciones funcionan.</string>
+    <string name="reminders_overdue_repeat_title">Recordarme los elementos vencidos</string>
+    <string name="reminders_overdue_repeat_daily">Diariamente</string>
+    <string name="reminders_overdue_repeat_weekly">Semanalmente</string>
+    <string name="reminders_overdue_repeat_monthly">Mensualmente</string>
 
     <string name="prefs_mileage_rate_title">Tarifa de reembolso por kilometraje</string>
     <string name="prefs_mileage_rate_summary">Predeterminada para nuevos viajes: %1$s</string>

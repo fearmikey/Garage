@@ -137,6 +137,10 @@
     <string name="reminders_permission_denied">Niet verleend — tik om Garage meldingen te laten sturen.</string>
     <string name="reminders_test_title">Testmelding sturen</string>
     <string name="reminders_test_summary">Stuur een voorbeeldmelding om te controleren of pushmeldingen werken.</string>
+    <string name="reminders_overdue_repeat_title">Herinner me aan achterstallige items</string>
+    <string name="reminders_overdue_repeat_daily">Dagelijks</string>
+    <string name="reminders_overdue_repeat_weekly">Wekelijks</string>
+    <string name="reminders_overdue_repeat_monthly">Maandelijks</string>
 
     <string name="prefs_mileage_rate_title">Kilometervergoeding</string>
     <string name="prefs_mileage_rate_summary">Standaard voor nieuwe ritten: %1$s</string>
