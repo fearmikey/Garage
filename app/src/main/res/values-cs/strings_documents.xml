@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="common_notes">Poznámky</string>
+    <string name="common_cost">Cena</string>
+    <string name="common_cost_optional">Cena (volitelné)</string>
+    <string name="common_remove">Odebrat</string>
+    <string name="common_edit_item">Upravit %1$s</string>
+    <string name="common_copy_label">Kopírovat %1$s</string>
+    <string name="common_copied_to_clipboard">%1$s zkopírováno do schránky</string>
+
+    <!-- Vehicle documents: edit screen -->
+    <string name="doc_edit_title">Upravit dokumenty</string>
+    <string name="doc_tab_registration">SPZ a registrace</string>
+    <string name="doc_tab_insurance">Pojištění</string>
+    <string name="doc_tab_inspection">Technická kontrola</string>
+    <string name="doc_tab_emissions">Emise</string>
+    <string name="doc_tab_stickers">Nálepky</string>
+    <string name="doc_tab_toll">Mýto / parkování</string>
+    <string name="doc_tab_purchase">Koupě</string>
+    <string name="doc_select_expiration_date">Vyberte datum vypršení platnosti</string>
+    <string name="doc_select_due_date">Vyberte datum splatnosti</string>
+    <string name="doc_select_date_tested">Vyberte datum testu</string>
+    <string name="doc_reg_notes_placeholder">VIN v technickém průkazu, poznámky z registru vozidel…</string>
+    <string name="doc_reg_card_front">Osvědčení o registraci – přední strana / strana 1</string>
+    <string name="doc_reg_card_back">Osvědčení o registraci – zadní strana / strana 2</string>
+    <string name="doc_insp_notes_placeholder">Název stanice, číslo protokolu…</string>
+    <string name="doc_emissions_notes_placeholder">Umístění stanice, číslo protokolu, poznámky…</string>
+    <string name="doc_sticker_exp_label">Datum obnovení / vypršení nálepky</string>
+    <string name="doc_sticker_number_label">Číslo nálepky / známky</string>
+    <string name="doc_sticker_number_placeholder">např. STK-2025-9988</string>
+    <string name="doc_sticker_notes_label">Poznámky / umístění nálepky</string>
+    <string name="doc_sticker_notes_placeholder">např. čelní sklo vlevo dole, místní známka…</string>
+    <string name="doc_delete_sticker_btn">Smazat údaje o kontrolní nálepce</string>
+    <string name="doc_insur_provider_placeholder">např. Kooperativa, Allianz, ČSOB Pojišťovna</string>
+    <string name="doc_insur_policy_placeholder">např. POL-987654321</string>
+    <string name="doc_insur_contact_placeholder">např. Jan Novák 555-0199 nebo 1-800-CLAIM</string>
+    <string name="doc_insur_notes_placeholder">Spoluúčast, asistenční služba, rozsah krytí…</string>
+    <string name="doc_insur_card_photo">Fotka zelené karty</string>
+    <string name="doc_toll_account_placeholder">např. dálniční známka #1234567, rezidentní karta #88</string>
+    <string name="doc_toll_notes_placeholder">Sériové číslo palubní jednotky, číslo parkovacího místa, poznámky k zóně…</string>
+    <string name="doc_seller_label">Prodejce / dealer</string>
+    <string name="doc_seller_placeholder">např. Toyota Hlavní ulice, soukromý prodej</string>
+    <string name="doc_purchase_notes_label">Poznámky ke koupi</string>
+    <string name="doc_purchase_notes_placeholder">Protiúčet, financování, daně a poplatky…</string>
+    <string name="doc_bill_of_sale">Kupní smlouva</string>
+    <string name="doc_delete_purchase_btn">Smazat údaje o koupi</string>
+    <string name="doc_delete_reg_title">Smazat údaje o SPZ a registraci?</string>
+    <string name="doc_delete_reg_message">Opravdu chcete smazat údaje o SPZ a registraci tohoto vozidla?</string>
+    <string name="doc_delete_insp_title">Smazat údaje o technické kontrole?</string>
+    <string name="doc_delete_insp_message">Opravdu chcete smazat údaje o technické kontrole tohoto vozidla?</string>
+    <string name="doc_delete_emissions_title">Smazat údaje o měření emisí?</string>
+    <string name="doc_delete_emissions_message">Opravdu chcete smazat údaje o měření emisí tohoto vozidla?</string>
+    <string name="doc_delete_sticker_title">Smazat údaje o kontrolní nálepce?</string>
+    <string name="doc_delete_sticker_message">Opravdu chcete smazat údaje o kontrolní nálepce tohoto vozidla?</string>
+    <string name="doc_delete_insur_title">Smazat údaje o pojistné smlouvě?</string>
+    <string name="doc_delete_insur_message">Opravdu chcete smazat údaje o pojistné smlouvě tohoto vozidla?</string>
+    <string name="doc_delete_purchase_title">Smazat údaje o koupi?</string>
+    <string name="doc_delete_purchase_message">Opravdu chcete smazat údaje o koupi tohoto vozidla?</string>
+    <string name="doc_delete_toll_title">Smazat údaje o mýtu a parkování?</string>
+    <string name="doc_delete_toll_message">Opravdu chcete smazat údaje o mýtném a parkovacích oprávněních tohoto vozidla?</string>
+
+    <!-- Vehicle documents: view screen -->
+    <string name="doc_add_other">Přidat jiný dokument</string>
+    <string name="doc_edit_details">Upravit podrobnosti</string>
+    <string name="doc_add_documents">Přidat dokumenty vozidla</string>
+    <string name="doc_empty_message">Zatím nebyly přidány žádné dokumenty vozidla.\nKlepnutím na + můžete sledovat registraci, technickou kontrolu, emise, nálepky, pojištění, mýtné nebo údaje o koupi.\nMalým tlačítkem přidáte jakýkoli jiný dokument (záruka, technický průkaz, asistenční služba…).</string>
+    <string name="doc_other_documents">Další dokumenty</string>
+    <string name="doc_section_registration">Registrace vozidla a SPZ</string>
+    <string name="doc_license_plate">SPZ</string>
+    <string name="doc_no_plate">BEZ SPZ</string>
+    <string name="doc_renewal_fee">Poplatek za obnovení</string>
+    <string name="doc_reg_document">Registrační dokument / osvědčení</string>
+    <string name="doc_reg_photo_cd">Fotka registračního dokumentu %1$d</string>
+    <string name="doc_section_inspection">Technická kontrola vozidla</string>
+    <string name="doc_station_notes">Poznámky / údaje o stanici</string>
+    <string name="doc_section_emissions">Měření emisí</string>
+    <string name="doc_section_stickers">Státní a místní kontrolní nálepky</string>
+    <string name="doc_section_insurance">Pojistná smlouva</string>
+    <string name="doc_insurance_provider">Pojišťovna</string>
+    <string name="doc_policy_number">Číslo pojistné smlouvy</string>
+    <string name="doc_premium">Pojistné / cena</string>
+    <string name="doc_agent_contact">Zprostředkovatel / kontakt</string>
+    <string name="doc_insur_document">Zelená karta / dokument</string>
+    <string name="doc_section_toll">Mýtné a parkovací oprávnění</string>
+    <string name="doc_status_expired">Vypršelo (před %1$d d)</string>
+    <string name="doc_status_expires_in">Vyprší za %1$d d</string>
+    <string name="doc_status_active">Platné (zbývá %1$d d)</string>
+    <string name="doc_add_item">Přidat %1$s</string>
+    <string name="doc_close_preview">Zavřít náhled</string>
+    <string name="doc_preview">Náhled dokumentu</string>
+
+    <!-- Custom ("other") documents -->
+    <string name="custom_doc_expiration">Platnost do</string>
+    <string name="custom_doc_reference_short">Reference / č. smlouvy</string>
+    <string name="custom_doc_view_pdf">Zobrazit PDF</string>
+    <string name="custom_doc_view_photo">Zobrazit fotku</string>
+    <string name="custom_doc_add_title">Přidat dokument</string>
+    <string name="custom_doc_edit_title">Upravit dokument</string>
+    <string name="custom_doc_name_label">Název dokumentu *</string>
+    <string name="custom_doc_name_placeholder">např. prodloužená záruka, asistenční služba, technický průkaz</string>
+    <string name="custom_doc_reference_label">Reference / č. pojistky / č. smlouvy</string>
+    <string name="custom_doc_expiration_optional">Platnost do (volitelné)</string>
+    <string name="custom_doc_clear_expiration">Vymazat platnost</string>
+    <string name="custom_doc_notes_placeholder">Poskytovatel, krytí, telefonní číslo…</string>
+    <string name="custom_doc_replace_attachment">Nahradit fotku / PDF</string>
+    <string name="custom_doc_attach">Připojit fotku / PDF</string>
+    <string name="custom_doc_save">Uložit dokument</string>
+    <string name="custom_doc_delete">Smazat dokument</string>
+    <string name="custom_doc_delete_title">Smazat %1$s?</string>
+    <string name="custom_doc_delete_message">Tento dokument a jeho příloha budou trvale odstraněny.</string>
+</resources>

@@ -552,6 +552,7 @@ private fun LanguageSection() {
             "tr" to stringResource(R.string.language_turkish),
             "zh-CN" to stringResource(R.string.language_chinese_simplified),
             "ur" to stringResource(R.string.language_urdu),
+            "cs" to stringResource(R.string.language_czech),
         )
 
         var languageExpanded by remember { mutableStateOf(false) }

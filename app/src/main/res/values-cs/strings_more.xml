@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Maintenance schedule / suggestions -->
+    <string name="sugg_cd_add_rule">Přidat vlastní pravidlo</string>
+    <string name="sugg_empty">Zatím žádné návrhy.\nZaznamenejte údržbu a stav tachometru a uvidíte, co je potřeba udělat.</string>
+    <string name="sugg_custom_rules">Vaše vlastní pravidla</string>
+    <string name="sugg_ignored_tasks">Ignorované úkony (%1$d)</string>
+    <string name="sugg_months_short">%1$d měs.</string>
+    <string name="sugg_cd_edit_rule">Upravit pravidlo</string>
+    <string name="sugg_cd_delete_rule">Smazat vlastní pravidlo</string>
+    <string name="sugg_last_done_at">naposledy při %1$s</string>
+    <string name="sugg_due_at">na řadě při %1$s</string>
+    <string name="sugg_due_by">na řadě do %1$s</string>
+    <string name="sugg_ignore">Ignorovat</string>
+    <string name="sugg_log_now">Zaznamenat</string>
+    <string name="sugg_ignored_for_vehicle">Ignorováno u tohoto vozidla</string>
+    <string name="sugg_restore">Obnovit</string>
+    <string name="sugg_edit_title">Upravit servisní interval</string>
+    <string name="sugg_add_title">Přidat vlastní pravidlo</string>
+    <string name="sugg_presets">Předvolby plánu</string>
+    <string name="sugg_presets_desc">Použít připravené šablony údržby (tahání přívěsu, elektromobil, dojíždění, veterán).</string>
+    <string name="sugg_task_name">Název úkonu</string>
+    <string name="sugg_interval_distance">Interval (%1$s)</string>
+    <string name="sugg_interval_months">Interval (měsíce)</string>
+
+    <!-- Cost of ownership -->
+    <string name="cost_fuel_fillup">Tankování</string>
+    <string name="cost_fuel">Palivo</string>
+    <string name="cost_charging_session">Nabíjení (%1$s)</string>
+    <string name="cost_ev_charging">Nabíjení elektromobilu</string>
+    <string name="cost_modifications">Úpravy</string>
+    <string name="cost_vehicle_purchase">Koupě vozidla</string>
+    <string name="cost_maintenance">Údržba</string>
+    <string name="cost_maintenance_repairs">Údržba a opravy</string>
+    <string name="cost_fuel_spent">Utraceno za palivo</string>
+    <string name="cost_collapse">Sbalit</string>
+    <string name="cost_expand">Rozbalit</string>
+    <plurals name="cost_records">
+        <item quantity="one">%d záznam</item>
+        <item quantity="few">%d záznamy</item>
+        <item quantity="many">%d záznamu</item>
+        <item quantity="other">%d záznamů</item>
+    </plurals>
+    <plurals name="cost_fillups">
+        <item quantity="one">%d tankování</item>
+        <item quantity="few">%d tankování</item>
+        <item quantity="many">%d tankování</item>
+        <item quantity="other">%d tankování</item>
+    </plurals>
+    <plurals name="cost_entries_share">
+        <item quantity="one">%1$d položka · %2$s %% z celku</item>
+        <item quantity="few">%1$d položky · %2$s %% z celku</item>
+        <item quantity="many">%1$d položky · %2$s %% z celku</item>
+        <item quantity="other">%1$d položek · %2$s %% z celku</item>
+    </plurals>
+
+    <!-- Trips -->
+    <string name="trip_cat_business">Služební</string>
+    <string name="trip_cat_personal">Soukromá</string>
+    <string name="trip_cat_commute">Dojíždění</string>
+    <string name="trip_cat_medical">Zdravotní</string>
+    <string name="trip_cat_charity">Charita</string>
+    <string name="trip_cat_other">Jiná</string>
+    <string name="trip_cd_add">Přidat jízdu</string>
+    <string name="trip_cd_more">Další možnosti</string>
+    <string name="trip_empty">Zatím žádné zaznamenané jízdy.\nPřidejte jízdu klepnutím na „Spustit jízdu s GPS“ nebo na tlačítko +.</string>
+    <string name="trip_deduction">Odpočet: %1$s</string>
+    <string name="trip_start_gps">Spustit jízdu s GPS</string>
+    <string name="trip_precise_location_required">Záznam jízd přes GPS vyžaduje přesnou polohu. V nastavení aplikace Garage zapněte „Používat přesnou polohu“.</string>
+    <string name="trip_paused">Jízda pozastavena</string>
+    <string name="trip_tracking">Sledování jízdy…</string>
+    <string name="trip_resume">Pokračovat</string>
+    <string name="trip_pause">Pozastavit</string>
+    <string name="trip_stop_save">Zastavit a uložit</string>
+    <string name="trip_log_title">Zaznamenat jízdu</string>
+    <string name="trip_edit_title">Upravit jízdu</string>
+    <string name="trip_distance">Vzdálenost (%1$s)</string>
+    <string name="trip_rate">Sazba náhrady (%1$s/%2$s)</string>
+    <string name="trip_notes">Poznámky (cíl, účel)</string>
+</resources>

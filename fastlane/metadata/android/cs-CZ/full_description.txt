@@ -1,0 +1,60 @@
+Garage je aplikace pro správu vozidel pro Android, která dbá na soukromí. Evidujte údržbu, tankování a nabíjení elektromobilů, náklady, úpravy, doklady a jízdy všech svých vozidel na jednom místě. Bez reklam, bez sledování a bez účtu – a funguje zcela offline.
+
+<b>Vozidla</b>
+<ul>
+<li>Správa více vozidel: osobní auta, nákladní vozy, motocykly, elektromobily a plug-in hybridy</li>
+<li>Načtení čárového kódu VIN fotoaparátem a automatické dekódování údajů (NHTSA vPIC)</li>
+<li>Upravitelný technický list s vlastními poli</li>
+<li>Údaje o registraci a pojištění s připomenutím konce platnosti</li>
+<li>Uložení informací o dílech, poznámek a vlastních dokladů s fotografiemi</li>
+</ul>
+
+<b>Údržba</b>
+<ul>
+<li>Úplná servisní historie na časové ose s filtrováním podle kategorie a období</li>
+<li>Chytré návrhy údržby podle najetých kilometrů a časových intervalů</li>
+<li>Vestavěné šablony servisních plánů i vlastní pravidla</li>
+<li>Export servisní historie do PDF, užitečný při prodeji vozidla</li>
+</ul>
+
+<b>Palivo a nabíjení</b>
+<ul>
+<li>Záznam tankování s druhem paliva a výpočet spotřeby</li>
+<li>Záznam nabíjení elektromobilu s rychlostí nabíječky a statistikami účinnosti</li>
+<li>Grafy vývoje spotřeby, cen a výdajů</li>
+</ul>
+
+<b>Náklady a statistiky</b>
+<ul>
+<li>Celkové náklady na vlastnictví: palivo, údržba, úpravy a pojištění</li>
+<li>Náklady na kilometr nebo míli</li>
+<li>Přehled se souhrnem vozového parku, nedávnou aktivitou a nadcházejícím servisem</li>
+</ul>
+
+<b>Další nástroje</b>
+<ul>
+<li>Evidence úprav a vylepšení vozidla včetně nákladů</li>
+<li>Znalostní báze pro utahovací momenty, objemy kapalin a referenční poznámky</li>
+<li>Kniha jízd (ručně nebo přes GPS) pro služební a soukromé cesty</li>
+<li>Diagnostika OBD-II přes Bluetooth nebo Wi-Fi: živá data ze senzorů, čtení a mazání chybových kódů</li>
+<li>Kontrola svolávacích akcí (NHTSA, vozidla z USA)</li>
+<li>Widgety na domovskou obrazovku a dlaždice Rychlého nastavení pro záznam tankování a aktualizaci stavu tachometru</li>
+</ul>
+
+<b>Vaše data pod vaší kontrolou</b>
+<ul>
+<li>Všechna data jsou uložena v zařízení</li>
+<li>Ruční i automatické zálohy a obnovení</li>
+<li>Volitelná synchronizace s vlastním serverem WebDAV (Nextcloud, ownCloud a další)</li>
+<li>Volitelná obousměrná synchronizace s vlastní instancí LubeLogger</li>
+<li>Přístup k síti se používá jen pro dekódování VIN, vyhledávání svolávacích akcí a servery, které si sami nastavíte</li>
+</ul>
+
+<b>Přizpůsobení</b>
+<ul>
+<li>Design Material You s barevnými paletami a světlým i tmavým režimem</li>
+<li>Imperiální nebo metrické jednotky a mnoho měn</li>
+<li>K dispozici v češtině, angličtině, němčině, francouzštině, španělštině, italštině, portugalštině, nizozemštině, polštině, ruštině, turečtině, zjednodušené čínštině a urdštině</li>
+</ul>
+
+Garage je 100% svobodný software s otevřeným zdrojovým kódem pod licencí MIT. Pokud je pro vás užitečný, můžete vývoj podpořit přes Buy Me a Coffee.

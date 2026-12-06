@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Maintenance timeline -->
+    <string name="maint_cd_add_odometer">Přidat stav tachometru</string>
+    <string name="maint_cd_add_record">Přidat záznam údržby</string>
+    <string name="maint_cd_edit_record">Upravit záznam</string>
+    <string name="maint_cd_delete_record">Smazat záznam</string>
+    <string name="maint_empty">Zatím žádná zaznamenaná údržba.\nKlepnutím na + přidáte první záznam.</string>
+    <string name="maint_no_matches">Filtrům neodpovídají žádné položky.</string>
+    <string name="maint_clear_filters">Zrušit filtry</string>
+    <string name="maint_delete_title">Smazat záznam</string>
+    <string name="maint_delete_message">Opravdu chcete tuto položku smazat?</string>
+    <string name="maint_receipt_invoice">Účtenka / faktura</string>
+    <string name="maint_receipt_image">Obrázek účtenky</string>
+    <string name="maint_pdf_receipt">Účtenka v PDF</string>
+    <string name="maint_open_with_app">Otevřít v aplikaci</string>
+    <string name="maint_add_title">Přidat záznam údržby</string>
+    <string name="maint_date">Datum</string>
+    <string name="maint_task_other">Jiné / vlastní</string>
+    <string name="maint_specific_task">Konkrétní úkon</string>
+    <string name="maint_description">Popis</string>
+    <string name="maint_mileage_unit">Najeto (%1$s)</string>
+    <string name="maint_cost_unit">Cena (%1$s)</string>
+    <string name="maint_inspected_only">Pouze zkontrolováno (výměna odložena)</string>
+    <string name="maint_remind_in_distance">Připomenout za (%1$s) *</string>
+    <string name="maint_remind_in_months">Připomenout za (měsíce) *</string>
+    <string name="maint_attached_pdf">Přiložená účtenka v PDF</string>
+    <string name="maint_pdf_document">Dokument PDF</string>
+    <string name="maint_change_attachment">Změnit přílohu</string>
+    <string name="maint_remove_attachment">Odebrat přílohu</string>
+    <string name="maint_attach_receipt">Přiložit účtenku / fakturu (obrázek nebo PDF)</string>
+    <string name="maint_open_receipt">Otevřít účtenku</string>
+    <string name="maint_open_file_failed">Soubor nelze otevřít</string>
+    <string name="maint_odometer_update">Aktualizace tachometru</string>
+
+    <!-- Timeline filters -->
+    <string name="maint_search_placeholder">Hledat v popisu nebo úkonu</string>
+    <string name="maint_close_search">Zavřít hledání</string>
+    <string name="maint_search">Hledat</string>
+    <string name="maint_has_receipt">S účtenkou</string>
+    <string name="maint_hide_auto">Skrýt tachometr a skenování</string>
+    <string name="maint_showing_count">Zobrazeno %1$d z %2$d</string>
+    <plurals name="maint_categories_count">
+        <item quantity="one">%d kategorie</item>
+        <item quantity="few">%d kategorie</item>
+        <item quantity="many">%d kategorie</item>
+        <item quantity="other">%d kategorií</item>
+    </plurals>
+
+    <!-- Schedule templates -->
+    <string name="template_title">Přednastavené šablony plánu</string>
+    <string name="template_subtitle">Vyberte předvolbu a přidejte k tomuto vozidlu přizpůsobené intervaly údržby.</string>
+    <string name="template_included_rules">Zahrnutá pravidla (%1$d):</string>
+    <plurals name="template_months">
+        <item quantity="one">%d měsíc</item>
+        <item quantity="few">%d měsíce</item>
+        <item quantity="many">%d měsíce</item>
+        <item quantity="other">%d měsíců</item>
+    </plurals>
+    <string name="template_interval_or">%1$s nebo %2$s</string>
+    <string name="template_every">Každých %1$s</string>
+    <string name="template_apply">Použít předvolbu %1$s</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Parts & fluids editor -->
+    <string name="parts_edit_title">Upravit díly a kapaliny</string>
+    <string name="parts_autofill">Automaticky vyplnit odhadované parametry</string>
+    <string name="parts_autofill_msg">Automaticky vyplněné objemy kapalin a parametry dílů jsou odhadnuty z dekódovaného VIN a údajů o motoru.\n\nPřed nákupem kapalin nebo servisem vozidla prosím všechny hodnoty ověřte v oficiální příručce k vozidlu.</string>
+    <string name="parts_apply_understand">Rozumím, použít</string>
+
+    <!-- Vehicle detail toolbar -->
+    <string name="vehicle_cd_obd">Skener OBD2</string>
+    <string name="vehicle_cd_export">Exportovat záznamy údržby</string>
+    <string name="vehicle_unnamed">Vozidlo bez názvu</string>
+    <string name="tabs_cd_reorder">Změnit pořadí karty</string>
+
+    <!-- Shared components -->
+    <string name="currency_select_title">Vybrat měnu</string>
+    <string name="currency_search">Hledat měny…</string>
+    <string name="currency_none_found">Nebyly nalezeny žádné odpovídající měny.</string>
+    <string name="bmac_title">Podpořte Garage</string>
+    <string name="bmac_message">Líbí se vám Garage? Pokud vám aplikace pomáhá, zvažte podporu jejího open-source vývoje!</string>
+    <string name="bmac_dont_ask">Už se neptat</string>
+    <string name="bmac_later">Možná později</string>
+    <string name="status_overdue">Po termínu</string>
+    <string name="status_upcoming">Blíží se</string>
+    <string name="status_on_track">V pořádku</string>
+    <string name="status_done">Hotovo</string>
+    <string name="odo_vehicle">Vozidlo</string>
+    <string name="odo_current">Aktuálně: %1$s</string>
+    <string name="odo_new_reading">Nový stav tachometru (%1$s)</string>
+    <string name="odo_notes_optional">Poznámky (nepovinné)</string>
+    <string name="odo_notes_placeholder">např. týdenní záznam tachometru</string>
+    <string name="trend_tap_to_edit">Klepnutím upravíte</string>
+    <string name="trend_unusual_reading">Neobvyklá hodnota</string>
+    <string name="url_invalid">Neplatná adresa URL</string>
+    <string name="url_open_failed">Odkaz nelze otevřít</string>
+
+    <!-- Parts & Supplies tab: supplies list (synced with LubeLogger Supplies) -->
+    <string name="parts_reference_title">Rychlý přehled</string>
+    <string name="supplies_title">Zásoby</string>
+    <string name="supplies_empty">Zatím žádné zásoby. Klepnutím na + zaznamenáte díly a kapaliny, které jste koupili nebo máte na skladě.</string>
+    <string name="supplies_cd_add">Přidat zásobu</string>
+    <string name="supplies_add_title">Přidat zásobu</string>
+    <string name="supplies_edit_title">Upravit zásobu</string>
+    <string name="supplies_description_label">Popis *</string>
+    <string name="supplies_description_placeholder">např. olejový filtr, olej 5W-30</string>
+    <string name="supplies_part_number_label">Číslo dílu</string>
+    <string name="supplies_supplier_label">Dodavatel</string>
+    <string name="supplies_quantity_label">Množství</string>
+    <string name="supplies_cost_label">Celková cena</string>
+    <string name="supplies_date_label">Datum nákupu</string>
+    <!-- %1$s: quantity, e.g. "2" or "1.5" -->
+    <string name="supplies_qty_value">Množství %1$s</string>
+    <string name="supplies_delete_title">Smazat zásobu?</string>
+    <string name="supplies_delete_message">Položka „%1$s“ bude smazána. Pokud je synchronizovaná, odstraní se i z LubeLoggeru.</string>
+    <string name="supplies_add_as_supply">Přidat jako zásobu</string>
+    <!-- Pre-filled description when a quick-reference part number is added as a supply -->
+    <string name="supply_desc_oil_filter">Olejový filtr</string>
+    <string name="supply_desc_spark_plug">Zapalovací svíčky</string>
+    <string name="supply_desc_engine_air_filter">Vzduchový filtr motoru</string>
+    <string name="supply_desc_cabin_air_filter">Kabinový filtr</string>
+</resources>

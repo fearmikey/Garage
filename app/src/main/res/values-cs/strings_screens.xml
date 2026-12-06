@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Knowledge (torque specs & repair notes) -->
+    <string name="kb_add_torque">Přidat utahovací moment</string>
+    <string name="kb_edit_torque">Upravit utahovací moment</string>
+    <string name="kb_add_note">Přidat poznámku k opravě</string>
+    <string name="kb_edit_note">Upravit poznámku k opravě</string>
+    <string name="kb_cd_add">Přidat</string>
+    <string name="kb_empty">Nebyly nalezeny žádné utahovací momenty ani poznámky.\nKlepnutím na tlačítko + nějaké přidáte.</string>
+    <string name="kb_torque_specs">Utahovací momenty</string>
+    <string name="kb_repair_notes">Poznámky k opravám</string>
+    <string name="kb_component">Součást (např. matice kol)</string>
+    <string name="kb_torque_unit">Moment (%1$s)</string>
+    <string name="kb_content">Obsah (podporuje Markdown)</string>
+
+    <!-- Dashboard -->
+    <string name="dash_empty">Zatím žádná vozidla.\nKlepnutím na + přidáte první.</string>
+    <string name="dash_license_back">Zadní strana průkazu</string>
+    <string name="dash_fuel_trend">Trend spotřeby</string>
+    <string name="dash_fuel_trend_cd">Trend spotřeby za posledních %1$d tankování. Poslední %2$s.</string>
+
+    <!-- Recalls -->
+    <string name="recalls_vin_copied">VIN (%1$s) zkopírován do schránky pro snadné vložení</string>
+    <string name="recalls_missing_info">Pro kontrolu svolávacích akcí doplňte na obrazovce úprav rok výroby, značku a model vozidla.</string>
+    <string name="recalls_ymm_title">Akce podle roku / značky / modelu</string>
+    <string name="recalls_ymm_subtitle">Obecné bezpečnostní svolávací akce pro %1$s:</string>
+    <string name="recalls_none_for_model">Pro %1$s nejsou obecně hlášeny žádné otevřené bezpečnostní svolávací akce.</string>
+    <string name="recalls_none">Pro toto vozidlo nebyly nalezeny žádné otevřené bezpečnostní svolávací akce.</string>
+    <string name="recalls_vin_title">Oficiální kontrola svolávacích akcí podle VIN</string>
+    <string name="recalls_vin_desc">Ověřte přesné nedokončené svolávací akce pro VIN %1$s přímo na NHTSA.gov. (VIN se automaticky zkopíruje do schránky, takže ho na webu NHTSA snadno vložíte.)</string>
+    <string name="recalls_no_vin">U tohoto vozidla není uložen VIN. Přidejte VIN na obrazovce úprav a ověřte přesný stav svolávacích akcí přímo na NHTSA.gov.</string>
+    <string name="recalls_campaign">Akce č. %1$s</string>
+    <string name="recalls_state_open">Otevřená</string>
+    <string name="recalls_state_serviced">Vyřízená</string>
+    <string name="recalls_state_not_affected">Netýká se</string>
+    <string name="recalls_state_serviced_long">Vyřízená / dokončená</string>
+    <string name="recalls_state_not_affected_long">Netýká se tohoto vozidla</string>
+    <string name="recalls_reported">Nahlášeno %1$s</string>
+    <string name="recalls_consequence">Důsledek: %1$s</string>
+    <string name="recalls_remedy">Náprava: %1$s</string>
+
+    <!-- Home screen widgets -->
+    <string name="widget_recent_tank">Poslední nádrž: %1$s</string>
+    <string name="widget_recent">Poslední: %1$s</string>
+    <string name="widget_all_caught_up">Vše hotovo!</string>
+    <string name="widget_log_fuel">Tankování</string>
+    <string name="widget_odometer">Tachometr</string>
+    <string name="widget_log_service">Servis</string>
+    <string name="widget_due">Na řadě</string>
+    <string name="widget_no_mileage">Bez nájezdu</string>
+    <string name="widget_update">Aktualizovat</string>
+</resources>
