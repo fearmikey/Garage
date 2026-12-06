@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Только осмотр (замена позже)</string>
     <string name="maint_remind_in_distance">Напомнить через (%1$s) *</string>
     <string name="maint_remind_in_months">Напомнить через (мес.) *</string>
-    <string name="maint_attached_pdf">Прикреплённый чек в PDF</string>
-    <string name="maint_pdf_document">Документ PDF</string>
-    <string name="maint_change_attachment">Заменить вложение</string>
     <string name="maint_remove_attachment">Удалить вложение</string>
+    <string name="maint_add_attachment">Добавить вложение</string>
     <string name="maint_attach_receipt">Прикрепить чек / счёт (фото или PDF)</string>
     <string name="maint_open_receipt">Открыть чек</string>
     <string name="maint_open_file_failed">Не удалось открыть файл</string>

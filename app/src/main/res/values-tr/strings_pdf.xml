@@ -69,4 +69,8 @@
     <string name="pdf_col_details">AYRINTILAR</string>
     <string name="pdf_col_service">BAKIM VE AÇIKLAMA</string>
     <string name="pdf_no_maintenance">Bu araç için kayıtlı bakım yok.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d ek</item>
+        <item quantity="other">%d ek</item>
+    </plurals>
 </resources>

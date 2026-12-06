@@ -23,10 +23,8 @@
     <string name="maint_inspected_only">Yalnızca kontrol edildi (değişim ertelendi)</string>
     <string name="maint_remind_in_distance">Hatırlatma aralığı (%1$s) *</string>
     <string name="maint_remind_in_months">Hatırlatma aralığı (ay) *</string>
-    <string name="maint_attached_pdf">Ekli PDF fiş</string>
-    <string name="maint_pdf_document">PDF belgesi</string>
-    <string name="maint_change_attachment">Eki değiştir</string>
     <string name="maint_remove_attachment">Eki kaldır</string>
+    <string name="maint_add_attachment">Ek ekle</string>
     <string name="maint_attach_receipt">Fiş / fatura ekle (görüntü veya PDF)</string>
     <string name="maint_open_receipt">Fişi aç</string>
     <string name="maint_open_file_failed">Dosya açılamadı</string>

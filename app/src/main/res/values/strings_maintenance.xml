@@ -24,10 +24,8 @@
     <string name="maint_inspected_only">Inspected only (defer replacement)</string>
     <string name="maint_remind_in_distance">Remind in (%1$s) *</string>
     <string name="maint_remind_in_months">Remind in (months) *</string>
-    <string name="maint_attached_pdf">Attached PDF Receipt</string>
-    <string name="maint_pdf_document">PDF Document</string>
-    <string name="maint_change_attachment">Change Attachment</string>
     <string name="maint_remove_attachment">Remove Attachment</string>
+    <string name="maint_add_attachment">Add Attachment</string>
     <string name="maint_attach_receipt">Attach Receipt / Invoice (Image or PDF)</string>
     <string name="maint_open_receipt">Open Receipt</string>
     <string name="maint_open_file_failed">Could not open file</string>

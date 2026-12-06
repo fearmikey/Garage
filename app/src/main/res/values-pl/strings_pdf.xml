@@ -77,4 +77,10 @@
     <string name="pdf_col_details">SZCZEGÓŁY</string>
     <string name="pdf_col_service">USŁUGA I OPIS</string>
     <string name="pdf_no_maintenance">Brak wpisów serwisowych dla tego pojazdu.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d załącznik</item>
+        <item quantity="few">%d załączniki</item>
+        <item quantity="many">%d załączników</item>
+        <item quantity="other">%d załącznika</item>
+    </plurals>
 </resources>

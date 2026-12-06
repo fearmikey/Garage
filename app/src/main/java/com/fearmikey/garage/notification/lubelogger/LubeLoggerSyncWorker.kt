@@ -13,6 +13,16 @@ import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.LubeLoggerPendingDelete
 import com.fearmikey.garage.data.local.entity.LubeLoggerRecordType
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
+import com.fearmikey.garage.data.remote.lubelogger.LubeLoggerServerFile
+import com.fearmikey.garage.data.remote.lubelogger.attachmentMimeType
+import com.fearmikey.garage.data.remote.lubelogger.filesWithUploads
+import com.fearmikey.garage.data.remote.lubelogger.mergeAttachmentSyncResult
+import com.fearmikey.garage.data.remote.lubelogger.planAttachmentSync
+import com.fearmikey.garage.data.remote.lubelogger.toServerFileOrNull
+import com.fearmikey.garage.data.remote.lubelogger.uploadFileName
+import com.fearmikey.garage.data.remote.lubelogger.withDownloadedAttachment
+import com.fearmikey.garage.data.remote.lubelogger.withUploadedAttachments
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
@@ -272,6 +282,8 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 }
                 syncServiceRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
                 syncRepairRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
+                syncServiceAttachments(api, local.id, mappedId, unitSystem)
+                syncRepairAttachments(api, local.id, mappedId, unitSystem)
                 syncUpgradeRecords(api, local.id, mappedId, unitSystem, pendingDeletes)
                 syncSupplyRecords(api, local.id, mappedId, pendingDeletes)
                 syncNotes(api, local.id, mappedId, pendingDeletes)
@@ -366,9 +378,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash, lubeLoggerRecordType = LubeLoggerRecordType.SERVICE)
             },
             onDeletesSkipped = ::logSkippedDeletes,
-            onRemoteAdded = { record, newRemoteId ->
-                uploadRecordAttachments(api, newRemoteId, entityType = 0, listOfNotNull(record.receiptUri))
-            },
+            // Attachments are mirrored afterwards by syncServiceAttachments.
         )
     }
 
@@ -408,9 +418,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash, lubeLoggerRecordType = LubeLoggerRecordType.REPAIR)
             },
             onDeletesSkipped = ::logSkippedDeletes,
-            onRemoteAdded = { record, newRemoteId ->
-                uploadRecordAttachments(api, newRemoteId, entityType = 1, listOfNotNull(record.receiptUri))
-            },
+            // Attachments are mirrored afterwards by syncRepairAttachments.
         )
     }
 
@@ -472,6 +480,136 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 uploadRecordAttachments(api, newRemoteId, entityType = 2, record.imageUris)
             },
         )
+    }
+
+    // ---------------------------------------------------------------------
+    // Maintenance record attachments (see LubeLoggerAttachmentSync.kt)
+    // ---------------------------------------------------------------------
+
+    /** Mirrors files between Garage's service records and LubeLogger's (after the record sync). */
+    private suspend fun syncServiceAttachments(api: LubeLoggerApiService, localVehicleId: Long, mappedId: Int, unitSystem: String) {
+        val remoteRecords = api.getServiceRecords(mappedId).bodyIfSuccessful()?.filter { (it.id ?: 0) > 0 } ?: return
+        syncMaintenanceAttachments(
+            api = api,
+            localVehicleId = localVehicleId,
+            recordType = LubeLoggerRecordType.SERVICE,
+            serverFiles = remoteRecords.associate { it.id!! to it.files },
+        ) { local, files ->
+            val remote = remoteRecords.firstOrNull { it.id == local.lubeLoggerId } ?: return@syncMaintenanceAttachments false
+            api.updateServiceRecord(local.toLubeLoggerDto(mappedId, unitSystem, remote.copy(files = files))).isOperationSuccess
+        }
+    }
+
+    /** Mirrors files between Garage's repair records and LubeLogger's (after the record sync). */
+    private suspend fun syncRepairAttachments(api: LubeLoggerApiService, localVehicleId: Long, mappedId: Int, unitSystem: String) {
+        val remoteRecords = api.getRepairRecords(mappedId).bodyIfSuccessful()?.filter { (it.id ?: 0) > 0 } ?: return
+        syncMaintenanceAttachments(
+            api = api,
+            localVehicleId = localVehicleId,
+            recordType = LubeLoggerRecordType.REPAIR,
+            serverFiles = remoteRecords.associate { it.id!! to it.files },
+        ) { local, files ->
+            val remote = remoteRecords.firstOrNull { it.id == local.lubeLoggerId } ?: return@syncMaintenanceAttachments false
+            api.updateRepairRecord(local.toLubeLoggerRepairDto(mappedId, unitSystem, remote.copy(files = files))).isOperationSuccess
+        }
+    }
+
+    /**
+     * For each linked record of [recordType]: downloads server documents Garage hasn't mirrored
+     * yet, uploads Garage attachments the server doesn't have, and appends those to the server
+     * record's files via [pushFiles] (which sends the record with the given `files` list). Nothing
+     * is ever deleted or overwritten on either side. A failed transfer is retried next sync.
+     */
+    private suspend fun syncMaintenanceAttachments(
+        api: LubeLoggerApiService,
+        localVehicleId: Long,
+        recordType: LubeLoggerRecordType,
+        serverFiles: Map<Int, List<com.google.gson.JsonObject>?>,
+        pushFiles: suspend (MaintenanceRecord, List<com.google.gson.JsonObject>) -> Boolean,
+    ) {
+        val localRecords = maintenanceRepository.getRecordsForVehicle(localVehicleId).first()
+            .filter { it.lubeLoggerRecordType == recordType && it.lubeLoggerId != null }
+        for (local in localRecords) {
+            val remoteId = local.lubeLoggerId ?: continue
+            if (!serverFiles.containsKey(remoteId)) continue
+            val files = serverFiles[remoteId]
+            val plan = planAttachmentSync(local, files)
+            if (plan.isEmpty) continue
+
+            var updated = local
+            for (file in plan.toDownload) {
+                downloadAttachment(api, file)?.let { filename -> updated = updated.withDownloadedAttachment(file, filename) }
+            }
+
+            val uploaded = linkedMapOf<String, LubeLoggerServerFile>()
+            for (attachment in plan.toUpload) {
+                uploadAttachment(api, attachment)?.let { uploaded[attachment.filename] = it }
+            }
+            if (uploaded.isNotEmpty()) {
+                if (pushFiles(updated, filesWithUploads(files, uploaded.values.toList()))) {
+                    updated = updated.withUploadedAttachments(uploaded)
+                } else {
+                    Log.w(TAG, "Could not attach ${uploaded.size} uploaded file(s) to LubeLogger record $remoteId")
+                }
+            }
+
+            if (updated != local) {
+                // Re-read so an edit made while files transferred isn't lost; only the file
+                // bookkeeping is taken from this pass.
+                val current = maintenanceRepository.getRecordsForVehicle(localVehicleId).first().firstOrNull { it.id == local.id }
+                if (current == null) {
+                    // Deleted meanwhile: drop the files downloaded for it.
+                    val before = local.attachments.map { it.filename }.toSet()
+                    updated.attachments.filter { it.filename !in before }.forEach { imageStorageManager.deleteImage(it.filename) }
+                    continue
+                }
+                val merged = mergeAttachmentSyncResult(current = current, before = local, after = updated)
+                maintenanceRepository.saveRecord(merged)
+            }
+        }
+    }
+
+    /** Downloads a server document into app storage; returns its stored filename, or null. */
+    private suspend fun downloadAttachment(api: LubeLoggerApiService, file: LubeLoggerServerFile): String? = try {
+        val response = api.downloadFileStreaming(file.location)
+        val body = response.body()
+        if (!response.isSuccessful || body == null) {
+            Log.w(TAG, "Attachment download failed (${file.location}): HTTP ${response.code()}")
+            null
+        } else {
+            body.use { imageStorageManager.saveDownloadedFile(it.byteStream(), file.name.ifBlank { file.location }) }
+        }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "Attachment download failed (${file.location})", e)
+        null
+    }
+
+    /** Uploads one stored attachment to the server's documents; returns the server file, or null. */
+    private suspend fun uploadAttachment(api: LubeLoggerApiService, attachment: MaintenanceAttachment): LubeLoggerServerFile? = try {
+        val file = imageStorageManager.imageFile(attachment.filename)
+        if (!file.exists()) {
+            null
+        } else {
+            val part = MultipartBody.Part.createFormData(
+                "documents",
+                uploadFileName(attachment),
+                file.asRequestBody(attachmentMimeType(attachment).toMediaType()),
+            )
+            val response = api.uploadDocuments(listOf(part))
+            val uploaded = if (response.isSuccessful) response.body().orEmpty().firstNotNullOfOrNull { it.toServerFileOrNull() } else null
+            if (uploaded == null) {
+                // 404: server older than the documents API; 400: e.g. extension not allowed there.
+                Log.w(TAG, "Attachment upload failed (${attachment.filename}): HTTP ${response.code()}")
+            }
+            uploaded
+        }
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "Attachment upload failed (${attachment.filename})", e)
+        null
     }
 
     /**
@@ -772,9 +910,9 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                     else -> false
                 }
                 if (deleted) {
-                    maintenanceRepository.saveRecord(
-                        record.copy(lubeLoggerId = null, lubeLoggerSyncHash = null, lubeLoggerRecordType = null),
-                    )
+                    // Unlinking also marks its attachments unsynced, so they're uploaded to the
+                    // record that replaces it in the other list.
+                    maintenanceRepository.saveRecord(record.unlinkedFromLubeLogger())
                 }
             }
     }

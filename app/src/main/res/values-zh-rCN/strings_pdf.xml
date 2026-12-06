@@ -65,4 +65,7 @@
     <string name="pdf_col_details">详情</string>
     <string name="pdf_col_service">保养与项目描述</string>
     <string name="pdf_no_maintenance">此车辆尚未记录任何保养。</string>
+    <plurals name="pdf_attachments">
+        <item quantity="other">%d 个附件</item>
+    </plurals>
 </resources>

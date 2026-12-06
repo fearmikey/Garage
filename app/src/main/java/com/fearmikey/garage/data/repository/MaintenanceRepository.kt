@@ -9,7 +9,9 @@ import com.fearmikey.garage.data.local.dao.MaintenanceDao
 import com.fearmikey.garage.data.local.entity.IgnoredMaintenanceRule
 import com.fearmikey.garage.data.local.entity.LubeLoggerPendingDelete
 import com.fearmikey.garage.data.local.entity.LubeLoggerRecordType
+import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import java.io.File
@@ -50,28 +52,34 @@ class MaintenanceRepository @Inject constructor(
 
     fun imageFileFor(filename: String): File? = imageStorageManager?.imageFile(filename)
 
+    /**
+     * Saves [record]. [newPickedFiles] (images or PDFs from the document picker) are copied into
+     * app storage and appended to its attachments. [removedAttachments] are files the user
+     * removed in the editor: they are deleted from storage once the record no longer lists them.
+     */
     suspend fun saveRecord(
         record: MaintenanceRecord,
-        newPickedReceiptUri: Uri? = null,
-        deleteExistingReceipt: Boolean = false,
+        newPickedFiles: List<Uri> = emptyList(),
+        removedAttachments: List<MaintenanceAttachment> = emptyList(),
     ): Long {
-        val finalRecord = when {
-            (newPickedReceiptUri != null) && (imageStorageManager != null) -> {
-                val newFilename = imageStorageManager.copyPickedFileToInternalStorage(newPickedReceiptUri)
-                record.receiptUri?.let { oldFilename ->
-                    if (oldFilename != newFilename) {
-                        imageStorageManager.deleteImage(oldFilename)
-                    }
-                }
-                record.copy(receiptUri = newFilename)
+        val storage = imageStorageManager
+        val added = if (storage == null) emptyList() else newPickedFiles.mapNotNull { uri ->
+            try {
+                MaintenanceAttachment(
+                    filename = storage.copyPickedFileToInternalStorage(uri),
+                    name = storage.displayNameOf(uri),
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null // Unreadable pick (revoked grant, undecodable image): skip just that file.
             }
-            deleteExistingReceipt -> {
-                record.receiptUri?.let { imageStorageManager?.deleteImage(it) }
-                record.copy(receiptUri = null)
-            }
-            else -> record
         }
-        return maintenanceDao.upsert(finalRecord)
+        val finalRecord = if (added.isEmpty()) record else record.copy(attachments = record.attachments + added)
+        val id = maintenanceDao.upsert(finalRecord)
+        val kept = finalRecord.attachments.map { it.filename }.toSet()
+        removedAttachments.filter { it.filename !in kept }.forEach { imageStorageManager?.deleteImage(it.filename) }
+        return id
     }
 
     suspend fun deleteRecord(record: MaintenanceRecord) {
@@ -91,12 +99,16 @@ class MaintenanceRepository @Inject constructor(
         } else {
             maintenanceDao.delete(record)
         }
-        record.receiptUri?.let { imageStorageManager?.deleteImage(it) }
+        deleteAttachmentFiles(record)
     }
 
     /** Deletes a record that was already deleted in LubeLogger, without queuing a server delete. */
     suspend fun deleteRecordFromSync(record: MaintenanceRecord) {
         maintenanceDao.delete(record)
-        record.receiptUri?.let { imageStorageManager?.deleteImage(it) }
+        deleteAttachmentFiles(record)
+    }
+
+    private fun deleteAttachmentFiles(record: MaintenanceRecord) {
+        record.attachments.forEach { imageStorageManager?.deleteImage(it.filename) }
     }
 }

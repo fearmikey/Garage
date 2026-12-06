@@ -90,4 +90,10 @@
     <string name="pdf_col_details">PODROBNOSTI</string>
     <string name="pdf_col_service">POPIS SERVISU A ÚKONU</string>
     <string name="pdf_no_maintenance">Pro toto vozidlo nejsou zaznamenány žádné záznamy údržby.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d příloha</item>
+        <item quantity="few">%d přílohy</item>
+        <item quantity="many">%d přílohy</item>
+        <item quantity="other">%d příloh</item>
+    </plurals>
 </resources>

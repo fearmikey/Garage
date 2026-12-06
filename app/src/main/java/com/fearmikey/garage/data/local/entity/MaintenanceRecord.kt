@@ -48,11 +48,12 @@ data class MaintenanceRecord(
      */
     val taskName: String? = null,
     /**
-     * An optional attached receipt/invoice filename stored under
-     * [com.fearmikey.garage.data.repository.ImageStorageManager.imagesDir]
-     * (e.g. "3f1c...jpg" or "3f1c...pdf").
+     * Attached receipts, invoices and other files (images, PDFs, or any file type synced from
+     * LubeLogger). Replaced the single `receiptUri` column in schema v39; the migration turned an
+     * existing receipt into the first attachment (see Migrations.kt).
      */
-    val receiptUri: String? = null,
+    @ColumnInfo(defaultValue = "[]")
+    val attachments: List<MaintenanceAttachment> = emptyList(),
     /**
      * Whether this record represents an inspection (deferral) rather than a full replacement/service.
      */
@@ -72,4 +73,20 @@ data class MaintenanceRecord(
     val lubeLoggerSyncHash: String? = null,
     @ColumnInfo(defaultValue = "NULL")
     val lubeLoggerRecordType: LubeLoggerRecordType? = null,
-)
+    /**
+     * Every LubeLogger file location (e.g. "/documents/abc.pdf") this record has already mirrored,
+     * in either direction. The sync downloads only server files that aren't listed here, so an
+     * attachment removed in Garage isn't pulled back in (and is never deleted on the server).
+     */
+    @ColumnInfo(defaultValue = "[]")
+    val lubeLoggerFileLocations: List<String> = emptyList(),
+) {
+    /** The same record detached from LubeLogger: the next sync adds it, and its files, as new. */
+    fun unlinkedFromLubeLogger(): MaintenanceRecord = copy(
+        lubeLoggerId = null,
+        lubeLoggerSyncHash = null,
+        lubeLoggerRecordType = null,
+        lubeLoggerFileLocations = emptyList(),
+        attachments = attachments.map { it.copy(lubeLoggerLocation = null) },
+    )
+}

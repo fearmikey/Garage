@@ -73,4 +73,8 @@
     <string name="pdf_col_details">تفصیلات</string>
     <string name="pdf_col_service">سروس اور کام کی تفصیل</string>
     <string name="pdf_no_maintenance">اس گاڑی کے لیے دیکھ بھال کا کوئی ریکارڈ درج نہیں۔</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d منسلکہ</item>
+        <item quantity="other">%d منسلکات</item>
+    </plurals>
 </resources>

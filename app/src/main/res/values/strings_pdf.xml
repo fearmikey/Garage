@@ -82,4 +82,8 @@
     <string name="pdf_col_details">DETAILS</string>
     <string name="pdf_col_service">SERVICE &amp; TASK DESCRIPTION</string>
     <string name="pdf_no_maintenance">No maintenance records logged for this vehicle.</string>
+    <plurals name="pdf_attachments">
+        <item quantity="one">%d attachment</item>
+        <item quantity="other">%d attachments</item>
+    </plurals>
 </resources>
