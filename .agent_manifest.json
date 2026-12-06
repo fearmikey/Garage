@@ -435,7 +435,8 @@
       "dist/": "Git-ignored build output of build-release.sh.",
       "CHANGELOG.md": "One '## [X.Y.Z] - YYYY-MM-DD' section per release, newest first.",
       "fastlane/metadata/android/en-US/changelogs/<versionCode>.txt": "Short F-Droid store changelog per versionCode.",
-      "app/build.gradle.kts": "versionCode (+1 per release) and versionName. release buildType keeps vcsInfo.include=false and dependenciesInfo.includeInApk=false for reproducibility."
+      "app/build.gradle.kts": "versionCode (+1 per release) and versionName. release buildType keeps vcsInfo.include=false and dependenciesInfo.includeInApk=false for reproducibility.",
+      ".github/workflows/ci.yml": "GitHub Actions on push to master, pull requests and manual dispatch: JDK 25, ./gradlew --no-daemon testDebugUnitTest assembleDebug lintDebug, uploads test and lint reports. Debug only, read-only token; never builds or signs releases."
     },
     "fdroid_recipe": "Lives only in fdroiddata (metadata/com.fearmikey.garage.yml): Binaries .../releases/download/v%v/app-release.apk, AllowedAPKSigningKeys 4171af965565fe07585f8fd7d2f936f5724d8d9fabe70f1d9a6c7cee8a8a327b, AutoUpdateMode Version, UpdateCheckMode Tags. There is no copy in this repo (the old fdroid/ folder was removed).",
     "tag_format": "Annotated tag vX.Y.Z on the single 'Release X.Y.Z: ...' commit."
