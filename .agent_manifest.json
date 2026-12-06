@@ -142,7 +142,7 @@
       ]
     },
     "maintenance_and_schedules": {
-      "description": "Maintenance logging, scheduled maintenance rules/engine, custom rules, suggestions, timeline filtering, and PDF export. Attachments (DB v39): MaintenanceRecord.attachments is a JSON List<MaintenanceAttachment> (filename under ImageStorageManager.imagesDir, original name, lubeLoggerLocation once mirrored) that replaced the single receiptUri column; MIGRATION_38_39 in data/local/Migrations.kt is the first manual migration (table rebuild, receipt -> first attachment) and every Room.databaseBuilder must add ALL_MANUAL_MIGRATIONS. MaintenanceRepository.saveRecord(record, newPickedFiles, removedAttachments) copies picks in and deletes removed files; MaintenanceAttachmentsUi.kt holds the timeline chips and the sheet editor (multi-pick via OpenMultipleDocuments). The PDF export notes the attachment count per entry (plurals pdf_attachments). ZIP/WebDAV backups carry the files because the whole images dir is zipped.",
+      "description": "Maintenance logging, scheduled maintenance rules/engine, custom rules, suggestions, timeline filtering, and PDF export. Attachments (DB v39): MaintenanceRecord.attachments is a JSON List<MaintenanceAttachment> (filename under ImageStorageManager.imagesDir, original name, lubeLoggerLocation once mirrored) that replaced the single receiptUri column; MIGRATION_38_39 in data/local/Migrations.kt is the first manual migration (table rebuild, receipt -> first attachment) and every Room.databaseBuilder must add ALL_MANUAL_MIGRATIONS. MaintenanceRepository.saveRecord(record, newPickedFiles, removedAttachments) copies picks in and deletes removed files; MaintenanceAttachmentsUi.kt holds the timeline chips and the sheet editor (multi-pick via OpenMultipleDocuments). The PDF export notes the attachment count per entry (plurals pdf_attachments). ZIP/WebDAV backups carry the files because the whole images dir is zipped. Schedule tab: both schedule cards and custom rule cards have 'Log now', which opens AddEditMaintenanceRecordSheet prefilled by prefilledLogRecord() (LogPrefill.kt); custom rules go through CustomMaintenanceRule.toMaintenanceRule(), so they can be logged even when their task name is ignored.",
       "entities": [
         "app/src/main/java/com/fearmikey/garage/data/local/entity/MaintenanceRecord.kt",
         "app/src/main/java/com/fearmikey/garage/data/local/entity/MaintenanceCategory.kt",
@@ -173,6 +173,7 @@
       "ui_components": [
         "app/src/main/java/com/fearmikey/garage/ui/maintenance/MaintenanceTimelineScreen.kt",
         "app/src/main/java/com/fearmikey/garage/ui/maintenance/MaintenanceSuggestionsScreen.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/maintenance/LogPrefill.kt",
         "app/src/main/java/com/fearmikey/garage/ui/maintenance/TimelineFilterBar.kt",
         "app/src/main/java/com/fearmikey/garage/ui/maintenance/ApplyTemplateSheet.kt",
         "app/src/main/java/com/fearmikey/garage/ui/maintenance/export/MaintenanceExportScreen.kt",

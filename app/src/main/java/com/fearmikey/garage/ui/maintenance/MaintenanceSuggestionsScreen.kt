@@ -68,6 +68,7 @@ import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.schedule.MaintenanceRule
 import com.fearmikey.garage.data.schedule.MaintenanceSuggestion
+import com.fearmikey.garage.data.schedule.toMaintenanceRule
 import com.fearmikey.garage.ui.components.EmptyState
 import com.fearmikey.garage.ui.components.StatusChip
 import com.fearmikey.garage.ui.theme.GarageTheme
@@ -91,7 +92,7 @@ fun MaintenanceSuggestionsScreen(
     val latestMileage by viewModel.latestMileage.collectAsStateWithLifecycle()
     val unitSystem by viewModel.unitSystem.collectAsStateWithLifecycle()
     val vehicleType by viewModel.vehicleType.collectAsStateWithLifecycle()
-    var logSheetSuggestion by remember { mutableStateOf<MaintenanceSuggestion?>(null) }
+    var logSheetRule by remember { mutableStateOf<MaintenanceRule?>(null) }
     var showAddRuleSheet by remember { mutableStateOf(false) }
     var editingRule by remember { mutableStateOf<MaintenanceRule?>(null) }
     var showApplyTemplateSheet by remember { mutableStateOf(false) }
@@ -101,7 +102,8 @@ fun MaintenanceSuggestionsScreen(
         customRules = customRules,
         ignoredRules = ignoredRules,
         unitSystem = unitSystem,
-        onLogNow = { logSheetSuggestion = it },
+        onLogNow = { logSheetRule = it.rule },
+        onLogCustomRule = { logSheetRule = it.toMaintenanceRule() },
         onIgnoreRule = { viewModel.ignoreRule(it.rule.taskName) },
         onRestoreRule = { viewModel.unignoreRule(it.taskName) },
         onAddCustomRule = { showAddRuleSheet = true },
@@ -112,25 +114,22 @@ fun MaintenanceSuggestionsScreen(
         onDeleteCustomRule = viewModel::deleteCustomRule,
     )
 
-    logSheetSuggestion?.let { suggestion ->
+    logSheetRule?.let { rule ->
         AddEditMaintenanceRecordSheet(
             unitSystem = unitSystem,
             vehicleType = vehicleType,
             latestMileage = latestMileage,
             receiptFileProvider = viewModel::receiptFileFor,
-            onDismiss = { logSheetSuggestion = null },
+            onDismiss = { logSheetRule = null },
             onSave = { record, pickedFiles, removedAttachments ->
                 viewModel.logMaintenance(record, pickedFiles, removedAttachments)
-                logSheetSuggestion = null
+                logSheetRule = null
             },
-            initial = MaintenanceRecord(
-                vehicleId = 0,
-                date = System.currentTimeMillis(),
-                mileage = latestMileage ?: 0.0,
-                description = formatTaskName(suggestion.rule.taskName),
-                cost = 0.0,
-                category = suggestion.rule.category,
-                taskName = suggestion.rule.taskName,
+            initial = prefilledLogRecord(
+                rule = rule,
+                description = formatTaskName(rule.taskName),
+                latestMileage = latestMileage,
+                now = System.currentTimeMillis(),
             ),
         )
     }
@@ -176,6 +175,7 @@ private fun MaintenanceSuggestionsContent(
     ignoredRules: List<IgnoredMaintenanceRule>,
     unitSystem: UnitSystem,
     onLogNow: (MaintenanceSuggestion) -> Unit,
+    onLogCustomRule: (CustomMaintenanceRule) -> Unit,
     onIgnoreRule: (MaintenanceSuggestion) -> Unit,
     onRestoreRule: (IgnoredMaintenanceRule) -> Unit,
     onAddCustomRule: () -> Unit,
@@ -231,6 +231,7 @@ private fun MaintenanceSuggestionsContent(
                                 )
                             },
                             onDelete = { onDeleteCustomRule(rule) },
+                            onLogNow = { onLogCustomRule(rule) },
                         )
                     }
                 }
@@ -272,36 +273,46 @@ private fun CustomMaintenanceRuleRow(
     unitSystem: UnitSystem,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onLogNow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
         onClick = onEdit,
     ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(rule.category.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(formatTaskName(rule.taskName), style = MaterialTheme.typography.titleMedium)
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(rule.category.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(formatTaskName(rule.taskName), style = MaterialTheme.typography.titleMedium)
 
-                val interval = listOfNotNull(
-                    rule.intervalMiles?.let { UnitConverter.formatDistance(it, unitSystem) },
-                    rule.intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
-                ).joinToString(" / ")
-                Text(stringResource(R.string.template_every, interval), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val interval = listOfNotNull(
+                        rule.intervalMiles?.let { UnitConverter.formatDistance(it, unitSystem) },
+                        rule.intervalMonths?.let { stringResource(R.string.sugg_months_short, it) },
+                    ).joinToString(" / ")
+                    Text(stringResource(R.string.template_every, interval), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-                rule.notes?.let {
-                    Text(scheduleNote(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    rule.notes?.let {
+                        Text(scheduleNote(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Row {
+                    IconButton(onClick = onEdit) {
+                        Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.sugg_cd_edit_rule))
+                    }
+                    IconButton(onClick = onDelete) {
+                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.sugg_cd_delete_rule))
+                    }
                 }
             }
-            Row {
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.sugg_cd_edit_rule))
-                }
-                IconButton(onClick = onDelete) {
-                    Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.sugg_cd_delete_rule))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                Button(onClick = onLogNow) {
+                    Text(stringResource(R.string.sugg_log_now))
                 }
             }
         }
@@ -595,6 +606,7 @@ private fun MaintenanceSuggestionsScreenPreview() {
             ignoredRules = emptyList(),
             unitSystem = UnitSystem.IMPERIAL,
             onLogNow = {},
+            onLogCustomRule = {},
             onIgnoreRule = {},
             onRestoreRule = {},
             onAddCustomRule = {},
