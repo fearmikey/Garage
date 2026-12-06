@@ -165,6 +165,7 @@ fun UserPreferencesSettingsScreen(
             item {
                 val selectedVehicleName = uiState.vehicles.find { it.id == uiState.defaultVehicleId }?.let { vehicle ->
                     listOfNotNull(vehicle.year?.toString(), vehicle.make, vehicle.model)
+                        .filter { it.isNotBlank() }
                         .joinToString(" ")
                         .ifBlank { vehicle.vin }
                 } ?: stringResource(R.string.settings_default_vehicle_first)

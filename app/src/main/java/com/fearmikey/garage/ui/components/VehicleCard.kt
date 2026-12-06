@@ -323,7 +323,8 @@ private fun StatChipContent(
 
 @Composable
 private fun vehicleLabel(vehicle: Vehicle): String {
-    val name = listOfNotNull(vehicle.year?.toString(), vehicle.make, vehicle.model).joinToString(" ")
+    val name = listOfNotNull(vehicle.year?.toString(), vehicle.make, vehicle.model)
+        .filter { it.isNotBlank() }.joinToString(" ")
     return name.ifBlank { vehicle.vin }.ifBlank { stringResource(R.string.vehicle_unnamed) }
 }
 
