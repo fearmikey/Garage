@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Import z innych aplikacji</string>
+    <string name="import_entry_summary">Tankowania i koszty serwisu ze Spritmonitor, Fuelly, Fuelio lub dowolnego pliku CSV</string>
+    <string name="import_intro">Wybierz eksport CSV z innej aplikacji. Garage rozpoznaje eksporty Spritmonitor (tankowania i koszty), eksporty Fuelly i kopie CSV z Fuelio; w każdym innym pliku CSV sam przypisujesz kolumny. Wpisy trafiają do wybranego pojazdu; nic nie jest usuwane, a wpisy, które już są w Garage, są pomijane.</string>
+    <string name="import_choose_file">Wybierz plik</string>
+    <string name="import_file">Plik: %1$s</string>
+    <string name="import_detected">Format: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Tankowania Spritmonitor</string>
+    <string name="import_source_spritmonitor_costs">Koszty Spritmonitor</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Kopia Fuelio</string>
+    <string name="import_source_generic">Inny CSV (przypisz kolumny)</string>
+    <string name="import_header_columns">Kolumny</string>
+    <string name="import_field_date">Data</string>
+    <string name="import_field_odometer">Przebieg</string>
+    <string name="import_field_quantity">Ilość paliwa</string>
+    <string name="import_field_total_cost">Koszt całkowity</string>
+    <string name="import_field_unit_price">Cena za jednostkę</string>
+    <string name="import_field_full_tank">Pełny bak</string>
+    <string name="import_field_partial_fill">Tankowanie częściowe</string>
+    <string name="import_field_fuel_grade">Rodzaj paliwa</string>
+    <string name="import_column_unused">Nieużywana</string>
+    <string name="import_required_hint">Data, przebieg i ilość paliwa są wymagane.</string>
+    <string name="import_date_format">Format daty</string>
+    <string name="import_decimal_comma">Przecinek dziesiętny (1,5 to półtora)</string>
+    <string name="import_header_units">Jednostki w pliku</string>
+    <string name="import_units_hint_from_file">Odczytane z pliku. Zmień je tylko, jeśli podgląd wygląda źle.</string>
+    <string name="import_units_hint_choose">Ten plik nie podaje jednostek. Wybierz te, których używałeś w innej aplikacji.</string>
+    <string name="import_header_vehicle">Dodaj do pojazdu</string>
+    <string name="import_new_vehicle">Nowy pojazd</string>
+    <string name="import_new_vehicle_name">Nazwa pojazdu</string>
+    <string name="import_include_other_costs">Importuj też inne koszty</string>
+    <string name="import_include_other_costs_summary">Ubezpieczenie, podatki, opłaty drogowe, parkowanie i nieznane rodzaje kosztów są pomijane, chyba że to włączysz. Wtedy zapisują się jako serwis „Inne”.</string>
+    <string name="import_header_preview">Podgląd</string>
+    <string name="import_preview_fuel">Tankowania do dodania: %1$d</string>
+    <string name="import_preview_maintenance">Wpisy serwisowe do dodania: %1$d</string>
+    <string name="import_preview_duplicates">Już w Garage (pominięte): %1$d</string>
+    <string name="import_preview_other_costs">Pominięte inne koszty: %1$d</string>
+    <string name="import_preview_skipped">Pominięte nieczytelne lub niepaliwowe wiersze: %1$d</string>
+    <string name="import_preview_range">Daty: %1$s – %2$s</string>
+    <string name="import_preview_first">Najstarsze tankowanie: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Nie ma nic nowego do zaimportowania.</string>
+    <string name="import_button">Importuj</string>
+    <string name="import_done">Import zakończony. Dodane tankowania: %1$d. Dodane wpisy serwisowe: %2$d.</string>
+    <string name="import_error_empty">Plik nie zawiera wierszy z danymi.</string>
+    <string name="import_error_read">Nie udało się odczytać pliku. Sprawdź, czy to eksport CSV.</string>
+    <string name="import_error_save">Import nie powiódł się. Nic nie zapisano.</string>
+</resources>

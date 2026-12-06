@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Importar de outros apps</string>
+    <string name="import_entry_summary">Abastecimentos e custos de manutenção do Spritmonitor, Fuelly, Fuelio ou qualquer CSV</string>
+    <string name="import_intro">Escolhe uma exportação CSV de outro app. O Garage reconhece exportações do Spritmonitor (abastecimentos e custos), do Fuelly e backups CSV do Fuelio; em qualquer outro CSV, tu associas as colunas. Os registros são adicionados ao veículo escolhido; nada é apagado e os registros que já estão no Garage são ignorados.</string>
+    <string name="import_choose_file">Escolher arquivo</string>
+    <string name="import_file">Arquivo: %1$s</string>
+    <string name="import_detected">Formato: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Abastecimentos do Spritmonitor</string>
+    <string name="import_source_spritmonitor_costs">Custos do Spritmonitor</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Backup do Fuelio</string>
+    <string name="import_source_generic">Outro CSV (associar colunas)</string>
+    <string name="import_header_columns">Colunas</string>
+    <string name="import_field_date">Data</string>
+    <string name="import_field_odometer">Odômetro</string>
+    <string name="import_field_quantity">Quantidade de combustível</string>
+    <string name="import_field_total_cost">Custo total</string>
+    <string name="import_field_unit_price">Preço por unidade</string>
+    <string name="import_field_full_tank">Tanque cheio</string>
+    <string name="import_field_partial_fill">Abastecimento parcial</string>
+    <string name="import_field_fuel_grade">Tipo de combustível</string>
+    <string name="import_column_unused">Não usada</string>
+    <string name="import_required_hint">Data, odômetro e quantidade de combustível são obrigatórios.</string>
+    <string name="import_date_format">Formato de data</string>
+    <string name="import_decimal_comma">Vírgula decimal (1,5 é um e meio)</string>
+    <string name="import_header_units">Unidades do arquivo</string>
+    <string name="import_units_hint_from_file">Lidas do arquivo. Altera só se a prévia parecer errada.</string>
+    <string name="import_units_hint_choose">Este arquivo não indica as unidades. Escolhe as que usavas no outro app.</string>
+    <string name="import_header_vehicle">Adicionar ao veículo</string>
+    <string name="import_new_vehicle">Novo veículo</string>
+    <string name="import_new_vehicle_name">Nome do veículo</string>
+    <string name="import_include_other_costs">Importar também outros custos</string>
+    <string name="import_include_other_costs_summary">Seguro, impostos, pedágios, estacionamento e tipos de custo desconhecidos ficam de fora se não ativares isto. Nesse caso são salvos como manutenção \"Outro\".</string>
+    <string name="import_header_preview">Prévia</string>
+    <string name="import_preview_fuel">Abastecimentos a adicionar: %1$d</string>
+    <string name="import_preview_maintenance">Manutenções a adicionar: %1$d</string>
+    <string name="import_preview_duplicates">Já no Garage (ignorados): %1$d</string>
+    <string name="import_preview_other_costs">Outros custos deixados de fora: %1$d</string>
+    <string name="import_preview_skipped">Linhas ilegíveis ou sem combustível ignoradas: %1$d</string>
+    <string name="import_preview_range">Datas: %1$s – %2$s</string>
+    <string name="import_preview_first">Abastecimento mais antigo: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Nada de novo para importar.</string>
+    <string name="import_button">Importar</string>
+    <string name="import_done">Importação concluída. Abastecimentos adicionados: %1$d. Manutenções adicionadas: %2$d.</string>
+    <string name="import_error_empty">O arquivo não tem linhas de dados.</string>
+    <string name="import_error_read">Não foi possível ler o arquivo. Verifica se é uma exportação CSV.</string>
+    <string name="import_error_save">A importação falhou. Nada foi salvo.</string>
+</resources>

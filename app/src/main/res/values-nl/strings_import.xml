@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Importeren uit andere apps</string>
+    <string name="import_entry_summary">Tankbeurten en onderhoudskosten uit Spritmonitor, Fuelly, Fuelio of elk CSV-bestand</string>
+    <string name="import_intro">Kies een CSV-export uit een andere app. Garage herkent Spritmonitor-exports (tankbeurten en kosten), Fuelly-exports en CSV-back-ups van Fuelio; bij elk ander CSV-bestand koppel je zelf de kolommen. De gegevens worden toegevoegd aan het gekozen voertuig; er wordt niets verwijderd en items die al in Garage staan worden overgeslagen.</string>
+    <string name="import_choose_file">Bestand kiezen</string>
+    <string name="import_file">Bestand: %1$s</string>
+    <string name="import_detected">Indeling: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor-tankbeurten</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor-kosten</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio-back-up</string>
+    <string name="import_source_generic">Andere CSV (kolommen koppelen)</string>
+    <string name="import_header_columns">Kolommen</string>
+    <string name="import_field_date">Datum</string>
+    <string name="import_field_odometer">Kilometerstand</string>
+    <string name="import_field_quantity">Hoeveelheid brandstof</string>
+    <string name="import_field_total_cost">Totale kosten</string>
+    <string name="import_field_unit_price">Prijs per eenheid</string>
+    <string name="import_field_full_tank">Volle tank</string>
+    <string name="import_field_partial_fill">Gedeeltelijk getankt</string>
+    <string name="import_field_fuel_grade">Brandstofsoort</string>
+    <string name="import_column_unused">Niet gebruikt</string>
+    <string name="import_required_hint">Datum, kilometerstand en hoeveelheid brandstof zijn verplicht.</string>
+    <string name="import_date_format">Datumnotatie</string>
+    <string name="import_decimal_comma">Decimale komma (1,5 is anderhalf)</string>
+    <string name="import_header_units">Eenheden in het bestand</string>
+    <string name="import_units_hint_from_file">Uit het bestand gelezen. Wijzig ze alleen als het voorbeeld niet klopt.</string>
+    <string name="import_units_hint_choose">Dit bestand vermeldt geen eenheden. Kies de eenheden die je in de andere app gebruikte.</string>
+    <string name="import_header_vehicle">Toevoegen aan voertuig</string>
+    <string name="import_new_vehicle">Nieuw voertuig</string>
+    <string name="import_new_vehicle_name">Naam van voertuig</string>
+    <string name="import_include_other_costs">Ook andere kosten importeren</string>
+    <string name="import_include_other_costs_summary">Verzekering, belasting, tol, parkeren en onbekende kostensoorten worden weggelaten tenzij je dit aanzet. Ze worden dan opgeslagen als onderhoud \"Overig\".</string>
+    <string name="import_header_preview">Voorbeeld</string>
+    <string name="import_preview_fuel">Toe te voegen tankbeurten: %1$d</string>
+    <string name="import_preview_maintenance">Toe te voegen onderhoudsitems: %1$d</string>
+    <string name="import_preview_duplicates">Al in Garage (overgeslagen): %1$d</string>
+    <string name="import_preview_other_costs">Weggelaten andere kosten: %1$d</string>
+    <string name="import_preview_skipped">Overgeslagen onleesbare of niet-brandstofregels: %1$d</string>
+    <string name="import_preview_range">Datums: %1$s – %2$s</string>
+    <string name="import_preview_first">Oudste tankbeurt: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Niets nieuws om te importeren.</string>
+    <string name="import_button">Importeren</string>
+    <string name="import_done">Import voltooid. Tankbeurten toegevoegd: %1$d. Onderhoudsitems toegevoegd: %2$d.</string>
+    <string name="import_error_empty">Het bestand bevat geen gegevensregels.</string>
+    <string name="import_error_read">Kan dit bestand niet lezen. Controleer of het een CSV-export is.</string>
+    <string name="import_error_save">Importeren mislukt. Er is niets opgeslagen.</string>
+</resources>

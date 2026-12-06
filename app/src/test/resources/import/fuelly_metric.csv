@@ -1,0 +1,4 @@
+car_name, model, l/100km,  odometer, km, litres, price, city_percentage, fuelup_date, date_added, tags, notes, missed_fuelup, partial_fuelup, latitude, longitude, brand
+"My SX4","Suzuki SX4",9.85,222998.0,315.995,31.139,1.139,50,2024-01-03,2024-01-03 23:53:49,"","",0,0,,,""
+"My SX4","Suzuki SX4",10.4,222682.0,308.994,32.127,1.099,50,2023-12-20,2023-12-20 22:55:05,"","",0,1,,,""
+"My SX4","Suzuki SX4",10.25,222373.0,311.006,31.873,1.189,50,2023-12-13,2023-12-13 12:56:55,"","",0,0,,,""

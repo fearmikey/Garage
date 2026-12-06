@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Импорт из других приложений</string>
+    <string name="import_entry_summary">Заправки и расходы на обслуживание из Spritmonitor, Fuelly, Fuelio или любого CSV-файла</string>
+    <string name="import_intro">Выберите CSV-экспорт из другого приложения. Garage распознаёт экспорт Spritmonitor (заправки и расходы), экспорт Fuelly и CSV-копии Fuelio; для любого другого CSV вы сами сопоставляете столбцы. Записи добавляются к выбранному автомобилю; ничего не удаляется, а записи, которые уже есть в Garage, пропускаются.</string>
+    <string name="import_choose_file">Выбрать файл</string>
+    <string name="import_file">Файл: %1$s</string>
+    <string name="import_detected">Формат: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Заправки Spritmonitor</string>
+    <string name="import_source_spritmonitor_costs">Расходы Spritmonitor</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Резервная копия Fuelio</string>
+    <string name="import_source_generic">Другой CSV (сопоставить столбцы)</string>
+    <string name="import_header_columns">Столбцы</string>
+    <string name="import_field_date">Дата</string>
+    <string name="import_field_odometer">Пробег</string>
+    <string name="import_field_quantity">Количество топлива</string>
+    <string name="import_field_total_cost">Общая стоимость</string>
+    <string name="import_field_unit_price">Цена за единицу</string>
+    <string name="import_field_full_tank">Полный бак</string>
+    <string name="import_field_partial_fill">Неполная заправка</string>
+    <string name="import_field_fuel_grade">Вид топлива</string>
+    <string name="import_column_unused">Не используется</string>
+    <string name="import_required_hint">Дата, пробег и количество топлива обязательны.</string>
+    <string name="import_date_format">Формат даты</string>
+    <string name="import_decimal_comma">Десятичная запятая (1,5 — полтора)</string>
+    <string name="import_header_units">Единицы в файле</string>
+    <string name="import_units_hint_from_file">Прочитаны из файла. Меняйте их, только если предпросмотр выглядит неверно.</string>
+    <string name="import_units_hint_choose">В этом файле не указаны единицы. Выберите те, которые вы использовали в другом приложении.</string>
+    <string name="import_header_vehicle">Добавить к автомобилю</string>
+    <string name="import_new_vehicle">Новый автомобиль</string>
+    <string name="import_new_vehicle_name">Название автомобиля</string>
+    <string name="import_include_other_costs">Импортировать и другие расходы</string>
+    <string name="import_include_other_costs_summary">Страховка, налоги, платные дороги, парковка и неизвестные виды расходов пропускаются, если вы не включите этот параметр. Тогда они сохраняются как обслуживание «Другое».</string>
+    <string name="import_header_preview">Предпросмотр</string>
+    <string name="import_preview_fuel">Заправок к добавлению: %1$d</string>
+    <string name="import_preview_maintenance">Записей обслуживания к добавлению: %1$d</string>
+    <string name="import_preview_duplicates">Уже в Garage (пропущено): %1$d</string>
+    <string name="import_preview_other_costs">Пропущено других расходов: %1$d</string>
+    <string name="import_preview_skipped">Пропущено нечитаемых или нетопливных строк: %1$d</string>
+    <string name="import_preview_range">Даты: %1$s – %2$s</string>
+    <string name="import_preview_first">Самая ранняя заправка: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Нечего импортировать.</string>
+    <string name="import_button">Импортировать</string>
+    <string name="import_done">Импорт завершён. Добавлено заправок: %1$d. Добавлено записей обслуживания: %2$d.</string>
+    <string name="import_error_empty">В файле нет строк с данными.</string>
+    <string name="import_error_read">Не удалось прочитать файл. Убедитесь, что это CSV-экспорт.</string>
+    <string name="import_error_save">Импорт не удался. Ничего не сохранено.</string>
+</resources>

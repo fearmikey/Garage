@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Aus anderen Apps importieren</string>
+    <string name="import_entry_summary">Tankbuch und Servicekosten aus Spritmonitor, Fuelly, Fuelio oder einer beliebigen CSV-Datei</string>
+    <string name="import_intro">Wählen Sie einen CSV-Export aus einer anderen App. Garage erkennt Spritmonitor-Exporte (Tankungen und Kosten), Fuelly-Exporte und Fuelio-CSV-Sicherungen; bei jeder anderen CSV-Datei ordnen Sie die Spalten selbst zu. Die Einträge werden dem gewählten Fahrzeug hinzugefügt. Es wird nichts gelöscht, und bereits vorhandene Einträge werden übersprungen.</string>
+    <string name="import_choose_file">Datei wählen</string>
+    <string name="import_file">Datei: %1$s</string>
+    <string name="import_detected">Format: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor-Tankungen</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor-Kosten</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio-Sicherung</string>
+    <string name="import_source_generic">Andere CSV (Spalten zuordnen)</string>
+    <string name="import_header_columns">Spalten</string>
+    <string name="import_field_date">Datum</string>
+    <string name="import_field_odometer">Kilometerstand</string>
+    <string name="import_field_quantity">Kraftstoffmenge</string>
+    <string name="import_field_total_cost">Gesamtkosten</string>
+    <string name="import_field_unit_price">Preis pro Einheit</string>
+    <string name="import_field_full_tank">Vollgetankt</string>
+    <string name="import_field_partial_fill">Teilbetankung</string>
+    <string name="import_field_fuel_grade">Kraftstoffsorte</string>
+    <string name="import_column_unused">Nicht verwendet</string>
+    <string name="import_required_hint">Datum, Kilometerstand und Kraftstoffmenge sind erforderlich.</string>
+    <string name="import_date_format">Datumsformat</string>
+    <string name="import_decimal_comma">Dezimalkomma (1,5 bedeutet eineinhalb)</string>
+    <string name="import_header_units">Einheiten in der Datei</string>
+    <string name="import_units_hint_from_file">Aus der Datei gelesen. Ändern Sie sie nur, wenn die Vorschau falsch aussieht.</string>
+    <string name="import_units_hint_choose">Diese Datei enthält keine Einheiten. Wählen Sie die Einheiten, die Sie in der anderen App verwendet haben.</string>
+    <string name="import_header_vehicle">Zu Fahrzeug hinzufügen</string>
+    <string name="import_new_vehicle">Neues Fahrzeug</string>
+    <string name="import_new_vehicle_name">Fahrzeugname</string>
+    <string name="import_include_other_costs">Auch andere Kosten importieren</string>
+    <string name="import_include_other_costs_summary">Versicherung, Steuer, Maut, Parken und unbekannte Kostenarten werden ausgelassen, wenn Sie dies nicht aktivieren. Sie werden dann als Wartung „Sonstiges“ gespeichert.</string>
+    <string name="import_header_preview">Vorschau</string>
+    <string name="import_preview_fuel">Neue Tankungen: %1$d</string>
+    <string name="import_preview_maintenance">Neue Wartungseinträge: %1$d</string>
+    <string name="import_preview_duplicates">Bereits in Garage (übersprungen): %1$d</string>
+    <string name="import_preview_other_costs">Ausgelassene andere Kosten: %1$d</string>
+    <string name="import_preview_skipped">Übersprungene unlesbare oder Nicht-Kraftstoff-Zeilen: %1$d</string>
+    <string name="import_preview_range">Zeitraum: %1$s – %2$s</string>
+    <string name="import_preview_first">Älteste Tankung: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Nichts Neues zu importieren.</string>
+    <string name="import_button">Importieren</string>
+    <string name="import_done">Import abgeschlossen. Hinzugefügte Tankungen: %1$d. Hinzugefügte Wartungseinträge: %2$d.</string>
+    <string name="import_error_empty">Die Datei enthält keine Datenzeilen.</string>
+    <string name="import_error_read">Diese Datei konnte nicht gelesen werden. Prüfen Sie, ob es ein CSV-Export ist.</string>
+    <string name="import_error_save">Import fehlgeschlagen. Es wurde nichts gespeichert.</string>
+</resources>

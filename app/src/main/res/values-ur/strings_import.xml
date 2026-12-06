@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">دوسری ایپس سے امپورٹ کریں</string>
+    <string name="import_entry_summary">Spritmonitor، Fuelly، Fuelio یا کسی بھی CSV فائل سے فیول لاگ اور سروس کے اخراجات</string>
+    <string name="import_intro">کسی دوسری ایپ کی CSV ایکسپورٹ فائل منتخب کریں۔ Garage، Spritmonitor کی ایکسپورٹس (فیولنگ اور اخراجات)، Fuelly کی ایکسپورٹس اور Fuelio کے CSV بیک اپ پہچانتا ہے؛ کسی بھی دوسری CSV فائل میں آپ خود کالم منتخب کرتے ہیں۔ ریکارڈز آپ کی منتخب کردہ گاڑی میں شامل کیے جاتے ہیں؛ کچھ حذف نہیں ہوتا اور جو ریکارڈز پہلے سے Garage میں ہیں وہ چھوڑ دیے جاتے ہیں۔</string>
+    <string name="import_choose_file">فائل منتخب کریں</string>
+    <string name="import_file">فائل: %1$s</string>
+    <string name="import_detected">فارمیٹ: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor فیولنگ</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor اخراجات</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio بیک اپ</string>
+    <string name="import_source_generic">دوسری CSV (کالم منتخب کریں)</string>
+    <string name="import_header_columns">کالم</string>
+    <string name="import_field_date">تاریخ</string>
+    <string name="import_field_odometer">اوڈومیٹر</string>
+    <string name="import_field_quantity">فیول کی مقدار</string>
+    <string name="import_field_total_cost">کل لاگت</string>
+    <string name="import_field_unit_price">فی یونٹ قیمت</string>
+    <string name="import_field_full_tank">ٹینک فل</string>
+    <string name="import_field_partial_fill">جزوی فیولنگ</string>
+    <string name="import_field_fuel_grade">فیول کی قسم</string>
+    <string name="import_column_unused">استعمال نہیں</string>
+    <string name="import_required_hint">تاریخ، اوڈومیٹر اور فیول کی مقدار ضروری ہیں۔</string>
+    <string name="import_date_format">تاریخ کا فارمیٹ</string>
+    <string name="import_decimal_comma">اعشاری کوما (1,5 کا مطلب ڈیڑھ)</string>
+    <string name="import_header_units">فائل میں یونٹس</string>
+    <string name="import_units_hint_from_file">فائل سے پڑھے گئے۔ انہیں صرف تب بدلیں جب پیش منظر غلط لگے۔</string>
+    <string name="import_units_hint_choose">یہ فائل اپنے یونٹس نہیں بتاتی۔ وہ یونٹس منتخب کریں جو آپ دوسری ایپ میں استعمال کرتے تھے۔</string>
+    <string name="import_header_vehicle">گاڑی میں شامل کریں</string>
+    <string name="import_new_vehicle">نئی گاڑی</string>
+    <string name="import_new_vehicle_name">گاڑی کا نام</string>
+    <string name="import_include_other_costs">دوسرے اخراجات بھی امپورٹ کریں</string>
+    <string name="import_include_other_costs_summary">انشورنس، ٹیکس، ٹول، پارکنگ اور نامعلوم اقسام کے اخراجات چھوڑ دیے جاتے ہیں جب تک آپ اسے آن نہ کریں۔ پھر وہ \"دیگر\" مینٹیننس کے طور پر محفوظ ہوتے ہیں۔</string>
+    <string name="import_header_preview">پیش منظر</string>
+    <string name="import_preview_fuel">شامل ہونے والی فیولنگ: %1$d</string>
+    <string name="import_preview_maintenance">شامل ہونے والے سروس ریکارڈز: %1$d</string>
+    <string name="import_preview_duplicates">پہلے سے Garage میں (چھوڑ دیے گئے): %1$d</string>
+    <string name="import_preview_other_costs">چھوڑے گئے دوسرے اخراجات: %1$d</string>
+    <string name="import_preview_skipped">چھوڑی گئی ناقابلِ مطالعہ یا غیر فیول قطاریں: %1$d</string>
+    <string name="import_preview_range">تاریخیں: %1$s – %2$s</string>
+    <string name="import_preview_first">سب سے پرانی فیولنگ: %1$s، %2$s، %3$s</string>
+    <string name="import_preview_nothing">امپورٹ کرنے کے لیے کچھ نیا نہیں۔</string>
+    <string name="import_button">امپورٹ کریں</string>
+    <string name="import_done">امپورٹ مکمل۔ شامل کی گئی فیولنگ: %1$d۔ شامل کیے گئے سروس ریکارڈز: %2$d۔</string>
+    <string name="import_error_empty">فائل میں ڈیٹا کی کوئی قطار نہیں۔</string>
+    <string name="import_error_read">یہ فائل پڑھی نہیں جا سکی۔ یقینی بنائیں کہ یہ CSV ایکسپورٹ ہے۔</string>
+    <string name="import_error_save">امپورٹ ناکام ہو گیا۔ کچھ محفوظ نہیں ہوا۔</string>
+</resources>
