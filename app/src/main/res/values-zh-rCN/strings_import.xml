@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">从其他应用导入</string>
+    <string name="import_entry_summary">从 Spritmonitor、Fuelly、Fuelio 或任意 CSV 文件导入加油记录和保养费用</string>
+    <string name="import_intro">请选择其他应用导出的 CSV 文件。Garage 可识别 Spritmonitor 导出（加油和费用）、Fuelly 导出以及 Fuelio 的 CSV 备份；其他 CSV 文件可由您自行对应列。记录会添加到您选择的车辆；不会删除任何内容，Garage 中已有的记录会被跳过。</string>
+    <string name="import_choose_file">选择文件</string>
+    <string name="import_file">文件：%1$s</string>
+    <string name="import_detected">格式：%1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor 加油记录</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor 费用</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio 备份</string>
+    <string name="import_source_generic">其他 CSV（对应列）</string>
+    <string name="import_header_columns">列</string>
+    <string name="import_field_date">日期</string>
+    <string name="import_field_odometer">里程表</string>
+    <string name="import_field_quantity">加油量</string>
+    <string name="import_field_total_cost">总费用</string>
+    <string name="import_field_unit_price">单价</string>
+    <string name="import_field_full_tank">加满</string>
+    <string name="import_field_partial_fill">部分加油</string>
+    <string name="import_field_fuel_grade">燃油类型</string>
+    <string name="import_column_unused">不使用</string>
+    <string name="import_required_hint">日期、里程表和加油量为必填项。</string>
+    <string name="import_date_format">日期格式</string>
+    <string name="import_decimal_comma">小数逗号（1,5 表示一点五）</string>
+    <string name="import_header_units">文件中的单位</string>
+    <string name="import_units_hint_from_file">已从文件读取。仅在预览看起来不对时修改。</string>
+    <string name="import_units_hint_choose">此文件未注明单位。请选择您在其他应用中使用的单位。</string>
+    <string name="import_header_vehicle">添加到车辆</string>
+    <string name="import_new_vehicle">新车辆</string>
+    <string name="import_new_vehicle_name">车辆名称</string>
+    <string name="import_include_other_costs">同时导入其他费用</string>
+    <string name="import_include_other_costs_summary">除非您开启此项，否则保险、税费、通行费、停车费和未知类型的费用将被排除。开启后它们会保存为“其他”保养。</string>
+    <string name="import_header_preview">预览</string>
+    <string name="import_preview_fuel">将添加的加油记录：%1$d</string>
+    <string name="import_preview_maintenance">将添加的保养记录：%1$d</string>
+    <string name="import_preview_duplicates">Garage 中已存在（已跳过）：%1$d</string>
+    <string name="import_preview_other_costs">已排除的其他费用：%1$d</string>
+    <string name="import_preview_skipped">已跳过的无法读取或非燃油行：%1$d</string>
+    <string name="import_preview_range">日期：%1$s – %2$s</string>
+    <string name="import_preview_first">最早的加油记录：%1$s，%2$s，%3$s</string>
+    <string name="import_preview_nothing">没有可导入的新内容。</string>
+    <string name="import_button">导入</string>
+    <string name="import_done">导入完成。已添加加油记录：%1$d。已添加保养记录：%2$d。</string>
+    <string name="import_error_empty">文件中没有数据行。</string>
+    <string name="import_error_read">无法读取此文件。请确认它是 CSV 导出文件。</string>
+    <string name="import_error_save">导入失败。未保存任何内容。</string>
+</resources>

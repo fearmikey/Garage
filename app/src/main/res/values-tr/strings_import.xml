@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Diğer uygulamalardan içe aktar</string>
+    <string name="import_entry_summary">Spritmonitor, Fuelly, Fuelio veya herhangi bir CSV dosyasından yakıt ve bakım masrafları</string>
+    <string name="import_intro">Başka bir uygulamadan alınmış bir CSV dışa aktarımı seçin. Garage, Spritmonitor dışa aktarımlarını (yakıt alımları ve masraflar), Fuelly dışa aktarımlarını ve Fuelio CSV yedeklerini tanır; diğer CSV dosyalarında sütunları siz eşleştirirsiniz. Kayıtlar seçtiğiniz araca eklenir; hiçbir şey silinmez ve Garage\'da zaten bulunan kayıtlar atlanır.</string>
+    <string name="import_choose_file">Dosya seçin</string>
+    <string name="import_file">Dosya: %1$s</string>
+    <string name="import_detected">Biçim: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor yakıt alımları</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor masrafları</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio yedeği</string>
+    <string name="import_source_generic">Diğer CSV (sütunları eşleştirin)</string>
+    <string name="import_header_columns">Sütunlar</string>
+    <string name="import_field_date">Tarih</string>
+    <string name="import_field_odometer">Kilometre sayacı</string>
+    <string name="import_field_quantity">Yakıt miktarı</string>
+    <string name="import_field_total_cost">Toplam tutar</string>
+    <string name="import_field_unit_price">Birim fiyat</string>
+    <string name="import_field_full_tank">Depo dolu</string>
+    <string name="import_field_partial_fill">Kısmi dolum</string>
+    <string name="import_field_fuel_grade">Yakıt türü</string>
+    <string name="import_column_unused">Kullanılmıyor</string>
+    <string name="import_required_hint">Tarih, kilometre sayacı ve yakıt miktarı zorunludur.</string>
+    <string name="import_date_format">Tarih biçimi</string>
+    <string name="import_decimal_comma">Ondalık virgül (1,5 bir buçuk demektir)</string>
+    <string name="import_header_units">Dosyadaki birimler</string>
+    <string name="import_units_hint_from_file">Dosyadan okundu. Yalnızca önizleme yanlış görünüyorsa değiştirin.</string>
+    <string name="import_units_hint_choose">Bu dosya birimleri belirtmiyor. Diğer uygulamada kullandığınız birimleri seçin.</string>
+    <string name="import_header_vehicle">Araca ekle</string>
+    <string name="import_new_vehicle">Yeni araç</string>
+    <string name="import_new_vehicle_name">Araç adı</string>
+    <string name="import_include_other_costs">Diğer masrafları da içe aktar</string>
+    <string name="import_include_other_costs_summary">Sigorta, vergi, geçiş ücreti, otopark ve bilinmeyen masraf türleri, bunu açmadığınız sürece dışarıda bırakılır. Açarsanız \"Diğer\" bakım olarak kaydedilir.</string>
+    <string name="import_header_preview">Önizleme</string>
+    <string name="import_preview_fuel">Eklenecek yakıt alımı: %1$d</string>
+    <string name="import_preview_maintenance">Eklenecek bakım kaydı: %1$d</string>
+    <string name="import_preview_duplicates">Zaten Garage\'da (atlandı): %1$d</string>
+    <string name="import_preview_other_costs">Dışarıda bırakılan diğer masraf: %1$d</string>
+    <string name="import_preview_skipped">Atlanan okunamayan veya yakıt dışı satır: %1$d</string>
+    <string name="import_preview_range">Tarihler: %1$s – %2$s</string>
+    <string name="import_preview_first">En eski yakıt alımı: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">İçe aktarılacak yeni bir şey yok.</string>
+    <string name="import_button">İçe aktar</string>
+    <string name="import_done">İçe aktarma tamamlandı. Eklenen yakıt alımı: %1$d. Eklenen bakım kaydı: %2$d.</string>
+    <string name="import_error_empty">Dosyada veri satırı yok.</string>
+    <string name="import_error_read">Bu dosya okunamadı. Bir CSV dışa aktarımı olduğundan emin olun.</string>
+    <string name="import_error_save">İçe aktarma başarısız oldu. Hiçbir şey kaydedilmedi.</string>
+</resources>

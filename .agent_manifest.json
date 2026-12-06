@@ -53,7 +53,7 @@
     },
     "localization": {
       "locales": "values (en), values-de, -fr, -es, -it, -pt, -nl, -pl, -ru, -tr, -zh-rCN (Simplified Chinese), -ur (Urdu, RTL; manifest has supportsRtl=true). Every user-visible string must exist in all 12; check parity of <string>/<plurals> names across values*/strings*.xml. New locales must also be added to res/xml/locales_config.xml and the three language pickers (SettingsComponents.LanguageSelectionDialog, StartupScreen LanguageSection dropdown, UserPreferencesSettingsScreen current-language label); all three read and set the language through AppLanguage (works on every supported Android version). Picker codes may carry a region ('zh-CN'); the current app locale is compared by bare language (substringBefore('-')).",
-      "string_files": "strings.xml (original) plus per-area files: strings_common, strings_documents, strings_settings, strings_fuel, strings_mods, strings_misc, strings_maintenance, strings_more (suggestions/cost/trips), strings_screens (knowledge/dashboard/recalls/widgets), strings_export, strings_obd (OBD progress/errors, readiness monitor, module and sensor/PID names), strings_runtime (messages built in code: document-renewal notifications, trip notification, VIN/recall/backup/WebDAV/LubeLogger errors). Add new keys to the matching area file in every locale.",
+      "string_files": "strings.xml (original) plus per-area files: strings_common, strings_documents, strings_settings, strings_fuel, strings_mods, strings_misc, strings_maintenance, strings_more (suggestions/cost/trips), strings_screens (knowledge/dashboard/recalls/widgets), strings_export, strings_obd (OBD progress/errors, readiness monitor, module and sensor/PID names), strings_runtime (messages built in code: document-renewal notifications, trip notification, VIN/recall/backup/WebDAV/LubeLogger errors), strings_import (Import from other apps screen). Add new keys to the matching area file in every locale.",
       "runtime_text": "Never build user-visible text from English literals in Kotlin. Composables: stringResource. Context available (workers, services, widgets, Backup/WebDav repos, AutoBackupManager): context.getString. ViewModels without a usable context in unit tests: hold ui/util/UiText (UiText.res(id, args), resolved with asString()) as ObdViewModel does, or carry an @StringRes id next to the English message as VinLookupResult/RecallLookupResult do (English stays for logs/tests). ObdAdapterException carries an ObdAdapterError reason mapped in ui/obd/ObdLabels.kt, which also maps ObdPid -> labelRes, monitor names -> monitorDisplayName(), module names -> moduleDisplayName(). Built-in task names are stored in English; display them via ui/util/TaskNameFormatter.kt: formatTaskName() (Compose) / Context.localizedTaskName() (notifications, widget) / taskNameRes().",
       "enum_labels": "app/src/main/java/com/fearmikey/garage/ui/util/EnumLabels.kt: labelRes/label() for VehicleType, FuelGrade (plus fuelGradeLabel(stored) for preset-or-custom text), Drivetrain, MaintenanceCategory, ModificationCategory, ChargerSpeed, ChargerVendorType, TimelineDateRange, TimeFilter, AppThemePalette, TripCategory. Enum displayName stays stable English (search/CSV/tests); UI must use label().",
       "rules": "Tone per locale: de formal 'Sie', fr 'vous', ru 'вы', tr 'siz', zh-CN '您', ur 'آپ'; es/it/pt/nl/pl informal. ur: plurals use 'one'/'other', Urdu full stop '۔' and comma '،'; brand/technical tokens (VIN, OBD2, LubeLogger, WebDAV, units) stay Latin. zh-CN: plurals use only quantity='other'; use full-width punctuation (，。：（）“”). Keep segmented-button labels short (~9 chars; e.g. ru 'Цена/%1$s'). Dates: always use toDisplayDate() (locale-aware FormatStyle.MEDIUM), never hard-coded patterns. Composables: stringResource/pluralStringResource; capture strings in vals before non-composable lambdas. Toasts in composables: LocalResources.current.getString (lint flags LocalContext getString). ViewModels/widgets/non-UI: context.getString. Stored data stays English: fuel type values, maintenance task names, 'Odometer check-in' (LubeLoggerMapper marker), knowledge note 'General' category, schedule template catalog. PDF report body: strings_pdf.xml, drawn by generatePdf() in the app language; values are placed after the measured label width (drawLabeled) and table cells are ellipsized to their column (fit), so translations may be any length. Preset schedule catalog stays English in code (its task names/notes are copied into custom rules); display goes through ui/util/ScheduleTemplateText.kt (templateTitleRes/templateDescriptionRes by template id, scheduleNoteRes/scheduleNote by English note text) and taskNameRes for template task names; strings in strings_templates.xml. Editing an English note or task name in the catalog requires updating these lookups. Not yet translated: DTC descriptions (obd/DtcDescriptions.kt, resources/obd/dtc_generic.tsv) and the Developer Favorites product list."
@@ -370,6 +370,30 @@
         "app/src/main/java/com/fearmikey/garage/service/LogFuelTileService.kt",
         "app/src/main/java/com/fearmikey/garage/service/UpdateOdometerTileService.kt",
         "app/src/main/java/com/fearmikey/garage/service/TileLaunch.kt"
+      ]
+    },
+    "data_import": {
+      "description": "Settings > Data & sync > Import from other apps (issue #47). Reads CSV exports from Spritmonitor (fuelings and costs files; ';' delimited, dd.MM.yyyy, decimal commas, columns read by position so translated headers work), Fuelly (fuelly.com export, units from header), Fuelio (CSV backup with ## Vehicle/## Log/## CostCategories/## Costs sections) and any other CSV fuel log via a column mapping (GenericCsvImporter.guessMapping pre-fills it from header names in several languages). Flow: SAF pick -> CsvReader.decode (BOM, strict UTF-8, else windows-1252) -> ImportFormatDetector -> parser returns ParsedImport in source units -> user picks units (pre-set when the file states them), target vehicle or a new one, and whether non-maintenance costs (insurance, tax, tolls...) go in as OTHER -> ImportPlanner converts to miles/US gallons and drops rows matching existing records (same day + mileage within 1 mi + gallons within 0.02; maintenance: same day + cost + description) -> DataImportRepository.apply inserts in one transaction. Append-only; no new permissions or dependencies. Strings in strings_import.xml (unit labels are translatable=false in values only).",
+      "logic": [
+        "app/src/main/java/com/fearmikey/garage/data/importer/CsvReader.kt",
+        "app/src/main/java/com/fearmikey/garage/data/importer/ImportModels.kt",
+        "app/src/main/java/com/fearmikey/garage/data/importer/ImportValues.kt",
+        "app/src/main/java/com/fearmikey/garage/data/importer/ImportParsers.kt",
+        "app/src/main/java/com/fearmikey/garage/data/importer/GenericCsvImporter.kt",
+        "app/src/main/java/com/fearmikey/garage/data/importer/ImportPlanner.kt"
+      ],
+      "repositories": [
+        "app/src/main/java/com/fearmikey/garage/data/repository/DataImportRepository.kt"
+      ],
+      "view_models": [
+        "app/src/main/java/com/fearmikey/garage/ui/settings/importer/DataImportViewModel.kt"
+      ],
+      "ui_components": [
+        "app/src/main/java/com/fearmikey/garage/ui/settings/importer/DataImportScreen.kt"
+      ],
+      "tests": [
+        "app/src/test/java/com/fearmikey/garage/data/importer/DataImportTest.kt",
+        "app/src/test/resources/import/"
       ]
     }
   },

@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.MoveToInbox
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -53,6 +54,7 @@ import com.fearmikey.garage.ui.util.AppRestarter
 fun BackupSettingsScreen(
     onBack: () -> Unit,
     onOpenDuplicates: () -> Unit = {},
+    onOpenImport: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -124,6 +126,16 @@ fun BackupSettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(enabled = !uiState.isBusy) { importLauncher.launch(arrayOf("application/zip")) },
+                )
+            }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.import_title)) },
+                    supportingContent = { Text(stringResource(R.string.import_entry_summary)) },
+                    leadingContent = { Icon(Icons.Filled.MoveToInbox, contentDescription = null) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = !uiState.isBusy) { onOpenImport() },
                 )
             }
             item {

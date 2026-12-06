@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
+    <string name="import_title">Import from other apps</string>
+    <string name="import_entry_summary">Fuel logs and service costs from Spritmonitor, Fuelly, Fuelio or any CSV file</string>
+    <string name="import_intro">Pick a CSV export from another app. Garage recognizes Spritmonitor fuelings and costs exports, Fuelly exports and Fuelio CSV backups, and lets you map the columns of any other CSV fuel log. Records are added to the vehicle you choose; nothing is deleted, and entries already in Garage are skipped.</string>
+    <string name="import_choose_file">Choose file</string>
+    <string name="import_file">File: %1$s</string>
+    <string name="import_detected">Format: %1$s</string>
+    <string name="import_source_spritmonitor_fuel">Spritmonitor fuelings</string>
+    <string name="import_source_spritmonitor_costs">Spritmonitor costs</string>
+    <string name="import_source_fuelly">Fuelly</string>
+    <string name="import_source_fuelio">Fuelio backup</string>
+    <string name="import_source_generic">Other CSV (map the columns)</string>
+    <string name="import_header_columns">Columns</string>
+    <string name="import_field_date">Date</string>
+    <string name="import_field_odometer">Odometer</string>
+    <string name="import_field_quantity">Fuel quantity</string>
+    <string name="import_field_total_cost">Total cost</string>
+    <string name="import_field_unit_price">Price per unit</string>
+    <string name="import_field_full_tank">Full tank</string>
+    <string name="import_field_partial_fill">Partial fill-up</string>
+    <string name="import_field_fuel_grade">Fuel grade</string>
+    <string name="import_column_unused">Not used</string>
+    <string name="import_required_hint">Date, odometer and fuel quantity are required.</string>
+    <string name="import_date_format">Date format</string>
+    <string name="import_decimal_comma">Decimal comma (1,5 means one and a half)</string>
+    <string name="import_header_units">Units in the file</string>
+    <string name="import_units_hint_from_file">Read from the file. Change them only if the preview looks wrong.</string>
+    <string name="import_units_hint_choose">This file doesn\'t say which units it uses. Choose the ones you used in the other app.</string>
+    <string name="import_header_vehicle">Add to vehicle</string>
+    <string name="import_new_vehicle">New vehicle</string>
+    <string name="import_new_vehicle_name">Vehicle name</string>
+    <string name="import_include_other_costs">Also import other costs</string>
+    <string name="import_include_other_costs_summary">Insurance, tax, tolls, parking and unknown cost types are left out unless you turn this on. They are then saved as \"Other\" maintenance.</string>
+    <string name="import_header_preview">Preview</string>
+    <string name="import_preview_fuel">Fill-ups to add: %1$d</string>
+    <string name="import_preview_maintenance">Service records to add: %1$d</string>
+    <string name="import_preview_duplicates">Already in Garage (skipped): %1$d</string>
+    <string name="import_preview_other_costs">Other costs left out: %1$d</string>
+    <string name="import_preview_skipped">Unreadable or non-fuel rows skipped: %1$d</string>
+    <string name="import_preview_range">Dates: %1$s – %2$s</string>
+    <string name="import_preview_first">Oldest fill-up: %1$s, %2$s, %3$s</string>
+    <string name="import_preview_nothing">Nothing new to import.</string>
+    <string name="import_button">Import</string>
+    <string name="import_done">Import finished. Fill-ups added: %1$d. Service records added: %2$d.</string>
+    <string name="import_error_empty">The file has no data rows.</string>
+    <string name="import_error_read">Couldn\'t read this file. Make sure it\'s a CSV export.</string>
+    <string name="import_error_save">Import failed. Nothing was saved.</string>
+    <string name="import_unit_km" translatable="false">km</string>
+    <string name="import_unit_mi" translatable="false">mi</string>
+    <string name="import_unit_liters" translatable="false">L</string>
+    <string name="import_unit_us_gal" translatable="false">US gal</string>
+    <string name="import_unit_uk_gal" translatable="false">UK gal</string>
+</resources>
