@@ -17,8 +17,8 @@ import javax.inject.Singleton
 
 /**
  * Posts/updates a single notification per reminder, keyed by the reminder's
- * own database id so [ReminderCheckWorker] can safely re-run daily and just
- * refresh the same notification in place instead of stacking duplicates.
+ * own id so [ReminderCheckWorker] can safely re-run and just refresh the same
+ * notification in place instead of stacking duplicates.
  */
 @Singleton
 class ReminderNotifier @Inject constructor(
@@ -45,12 +45,13 @@ class ReminderNotifier @Inject constructor(
         status: ReminderStatus,
         vehicleId: Long = MainActivity.NO_VEHICLE_ID_EXTRA,
         action: String = MainActivity.ACTION_OPEN_REMINDERS,
-    ) {
+        alert: Boolean = true,
+    ): Boolean {
         val hasPermission = ContextCompat.checkSelfPermission(
             context,
             POST_NOTIFICATIONS_PERMISSION,
         ) == PackageManager.PERMISSION_GRANTED
-        if (!hasPermission) return
+        if (!hasPermission) return false
 
         val title = if (status == ReminderStatus.OVERDUE) {
             context.getString(R.string.reminder_overdue_title, taskName)
@@ -80,11 +81,22 @@ class ReminderNotifier @Inject constructor(
             .setContentText(vehicleLabel)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
+            // A silent refresh of a notification that is already showing must not ring again.
+            .setOnlyAlertOnce(!alert)
 
         pendingIntent?.let { notificationBuilder.setContentIntent(it) }
 
         notificationManager.notify(notificationId, notificationBuilder.build())
+        return true
     }
+
+    /** Whether the notification with [notificationId] is showing (not dismissed by the user). */
+    fun isShowing(notificationId: Int): Boolean =
+        try {
+            notificationManager.activeNotifications.any { it.id == notificationId }
+        } catch (_: Exception) {
+            false
+        }
 
     fun cancel(reminderId: Long) {
         notificationManager.cancel(reminderId.toInt())

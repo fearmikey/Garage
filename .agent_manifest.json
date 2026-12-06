@@ -349,7 +349,8 @@
       "description": "User preference persistence (units, currency, theme, reminders, developer options).",
       "preferences": [
         "app/src/main/java/com/fearmikey/garage/data/local/PreferencesManager.kt",
-        "app/src/main/java/com/fearmikey/garage/data/repository/PreferencesRepository.kt"
+        "app/src/main/java/com/fearmikey/garage/data/repository/PreferencesRepository.kt",
+        "app/src/main/java/com/fearmikey/garage/data/repository/OverdueRemindFrequency.kt"
       ],
       "view_models": [
         "app/src/main/java/com/fearmikey/garage/ui/settings/SettingsViewModel.kt"
@@ -413,7 +414,7 @@
     "data/repository": "Data repositories bridging DAOs, remote APIs, and UI ViewModels.",
     "data/schedule": "Maintenance schedule engine, rule evaluations, and default templates.",
     "di": "Hilt Dependency Injection modules (DatabaseModule, NetworkModule, RepositoryModule, CoroutineScopeModule providing the @ApplicationScope CoroutineScope).",
-    "notification": "WorkManager workers and notification dispatchers for reminders and auto-backups.",
+    "notification": "WorkManager workers and notification dispatchers for reminders and auto-backups. Reminder alerts (ReminderCheckWorker): only newly due items alert; a still-overdue item re-alerts once per the 'Remind me about overdue items' period (OverdueRemindFrequency, DataStore key overdue_remind_frequency) and only from the periodic check. Immediate checks (WorkScheduler.triggerImmediateReminderCheck sets KEY_IMMEDIATE) only refresh notifications still showing, silently (setOnlyAlertOnce). Decision logic: ReminderAlertPolicy (unit-tested); last alert time/status per reminder key: ReminderAlertStore (SharedPreferences reminder_alert_state), cleared when the item is no longer due.",
     "obd": "OBD-II Bluetooth & Wi-Fi communication, PID definitions, and response parsing.",
     "service": "Foreground services (TripTrackingService) and Quick Settings TileServices.",
     "ui/components": "Reusable UI components (VehicleCard, TrendChart, Scrollbar, StatusChip, ScrollToTopOnInsert for keeping tab lists pinned to newly inserted top entries, etc.).",

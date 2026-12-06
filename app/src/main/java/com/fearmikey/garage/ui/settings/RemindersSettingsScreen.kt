@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -65,6 +66,7 @@ fun RemindersSettingsScreen(
     var showMaintenanceMileageDialog by remember { mutableStateOf(false) }
     var showMaintenanceDaysDialog by remember { mutableStateOf(false) }
     var showDocumentDaysDialog by remember { mutableStateOf(false) }
+    var showOverdueFrequencyDialog by remember { mutableStateOf(false) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -213,6 +215,16 @@ fun RemindersSettingsScreen(
             }
             item {
                 ListItem(
+                    headlineContent = { Text(stringResource(R.string.reminders_overdue_repeat_title)) },
+                    supportingContent = { Text(stringResource(uiState.overdueRemindFrequency.labelRes())) },
+                    leadingContent = { Icon(Icons.Filled.Repeat, contentDescription = null) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { showOverdueFrequencyDialog = true },
+                )
+            }
+            item {
+                ListItem(
                     headlineContent = { Text(stringResource(R.string.reminders_test_title)) },
                     supportingContent = { Text(stringResource(R.string.reminders_test_summary)) },
                     leadingContent = { Icon(Icons.Filled.NotificationsActive, contentDescription = null) },
@@ -246,6 +258,14 @@ fun RemindersSettingsScreen(
             currentDaysWindow = uiState.documentExpirationDaysWindow,
             onOptionSelected = { viewModel.setDocumentExpirationDaysWindow(it) },
             onDismissRequest = { showDocumentDaysDialog = false },
+        )
+    }
+
+    if (showOverdueFrequencyDialog) {
+        OverdueRemindFrequencyDialog(
+            current = uiState.overdueRemindFrequency,
+            onOptionSelected = { viewModel.setOverdueRemindFrequency(it) },
+            onDismissRequest = { showOverdueFrequencyDialog = false },
         )
     }
 }

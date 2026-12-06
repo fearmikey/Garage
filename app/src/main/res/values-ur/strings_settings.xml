@@ -139,6 +139,10 @@
     <string name="reminders_permission_denied">اجازت نہیں — Garage کو اطلاعات بھیجنے کی اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="reminders_test_title">آزمائشی اطلاع بھیجیں</string>
     <string name="reminders_test_summary">پش اطلاعات کے درست کام کرنے کی تصدیق کے لیے ایک نمونہ اطلاع بھیجیں۔</string>
+    <string name="reminders_overdue_repeat_title">تاخیر شدہ اشیاء کی یاد دہانی کرائیں</string>
+    <string name="reminders_overdue_repeat_daily">روزانہ</string>
+    <string name="reminders_overdue_repeat_weekly">ہفتہ وار</string>
+    <string name="reminders_overdue_repeat_monthly">ماہانہ</string>
 
     <!-- Settings: user preferences -->
     <string name="prefs_mileage_rate_title">مائلیج معاوضے کی شرح</string>

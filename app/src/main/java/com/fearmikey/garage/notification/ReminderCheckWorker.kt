@@ -10,6 +10,7 @@ import com.fearmikey.garage.data.local.entity.CustomDocument
 import com.fearmikey.garage.data.repository.CustomDocumentRepository
 import com.fearmikey.garage.data.repository.CustomMaintenanceRuleRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
+import com.fearmikey.garage.data.repository.OverdueRemindFrequency
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.ReminderStatus
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -28,6 +29,10 @@ import java.util.concurrent.TimeUnit
  * Runs periodically (see [WorkScheduler]) or immediately upon data changes
  * and re-evaluates every incomplete reminder and maintenance interval across all vehicles,
  * notifying for anything overdue or due soon.
+ *
+ * Only newly due items alert. An item that stays overdue alerts again once per the user's
+ * "Remind me about overdue items" period, and only from the periodic check: immediate checks
+ * just refresh notifications that are still showing, silently (see [ReminderAlertPolicy]).
  */
 @HiltWorker
 class ReminderCheckWorker @AssistedInject constructor(
@@ -39,10 +44,41 @@ class ReminderCheckWorker @AssistedInject constructor(
     private val preferencesRepository: PreferencesRepository,
     private val notifier: ReminderNotifier,
     private val customDocumentRepository: CustomDocumentRepository,
+    private val alertStore: ReminderAlertStore,
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
         notifier.ensureChannel()
+
+        val now = System.currentTimeMillis()
+        val allowRepeat = !inputData.getBoolean(KEY_IMMEDIATE, false)
+        val frequency = preferencesRepository.overdueRemindFrequency.firstOrNull()
+            ?: OverdueRemindFrequency.DEFAULT
+        val seenKeys = mutableSetOf<String>()
+
+        /**
+         * Shows, refreshes or cancels one reminder's notification. [post] posts it, with
+         * sound when its argument is `true`, and returns whether it was posted.
+         */
+        fun handleReminder(key: String, notificationId: Int, status: ReminderStatus, isDue: Boolean, post: (alert: Boolean) -> Boolean) {
+            seenKeys += key
+            if (!isDue) {
+                // Resolved: forget it so it alerts again the next time it becomes due.
+                alertStore.remove(key)
+                notifier.cancel(notificationId.toLong())
+                return
+            }
+            val previous = alertStore.get(key)
+            val isShowing = notifier.isShowing(notificationId)
+            val alert = ReminderAlertPolicy.shouldAlert(previous, status, now, frequency, allowRepeat, isShowing)
+            if (alert) {
+                if (post(true)) alertStore.put(key, ReminderAlertRecord(now, status))
+            } else {
+                // Never re-post a notification the user dismissed; only refresh one that's showing.
+                if (isShowing) post(false)
+                alertStore.put(key, ReminderAlertRecord(previous?.lastAlertAt ?: now, status))
+            }
+        }
 
         val upcomingWindowMiles = preferencesRepository.maintenanceMileageWindow.firstOrNull()
             ?: DEFAULT_UPCOMING_WINDOW_MILES
@@ -77,16 +113,16 @@ class ReminderCheckWorker @AssistedInject constructor(
                 val taskNameLower = suggestion.rule.taskName.lowercase()
 
                 val notificationId = taskNameLower.hashCode() xor vehicle.id.toInt()
-                if ((suggestion.status == ReminderStatus.OVERDUE) || (suggestion.status == ReminderStatus.UPCOMING)) {
+                val isDue = (suggestion.status == ReminderStatus.OVERDUE) || (suggestion.status == ReminderStatus.UPCOMING)
+                handleReminder("maintenance_${vehicle.id}_$taskNameLower", notificationId, suggestion.status, isDue) { alert ->
                     notifier.notifyDue(
                         notificationId = notificationId,
                         taskName = applicationContext.localizedTaskName(suggestion.rule.taskName),
                         vehicleLabel = vehicleLabel,
                         status = suggestion.status,
                         vehicleId = vehicle.id,
+                        alert = alert,
                     )
-                } else {
-                    notifier.cancel(notificationId.toLong())
                 }
             }
 
@@ -102,7 +138,7 @@ class ReminderCheckWorker @AssistedInject constructor(
                 val notificationId = (vehicle.id.toString() + "_" + docReminder.idKey).hashCode()
                 // When reminders are switched off, also clear any document notifications still showing.
                 val isDue = (docReminder.status == ReminderStatus.OVERDUE) || (docReminder.status == ReminderStatus.UPCOMING)
-                if (docRemindersEnabled && isDue) {
+                handleReminder("document_${vehicle.id}_${docReminder.idKey}", notificationId, docReminder.status, docRemindersEnabled && isDue) { alert ->
                     notifier.notifyDue(
                         notificationId = notificationId,
                         taskName = docReminder.localizedTitle(customDocuments),
@@ -110,9 +146,8 @@ class ReminderCheckWorker @AssistedInject constructor(
                         status = docReminder.status,
                         vehicleId = vehicle.id,
                         action = MainActivity.ACTION_OPEN_DOCUMENTS,
+                        alert = alert,
                     )
-                } else {
-                    notifier.cancel(notificationId.toLong())
                 }
             }
         }
@@ -120,28 +155,30 @@ class ReminderCheckWorker @AssistedInject constructor(
         // Personal Driver's License Expiry Reminder
         val dlExpiration = preferencesRepository.driversLicenseExpiration.firstOrNull()
         val dlNotificationId = "personal_drivers_license".hashCode()
-        if (dlExpiration != null && docRemindersEnabled) {
+        val dlStatus = if (dlExpiration != null && docRemindersEnabled) {
             val windowMillis = TimeUnit.DAYS.toMillis(docDaysWindow.coerceAtLeast(1).toLong())
-            val now = System.currentTimeMillis()
-            val dlStatus = when {
+            when {
                 dlExpiration <= now -> ReminderStatus.OVERDUE
                 dlExpiration <= (now + windowMillis) -> ReminderStatus.UPCOMING
                 else -> ReminderStatus.OK
             }
-            if ((dlStatus == ReminderStatus.OVERDUE) || (dlStatus == ReminderStatus.UPCOMING)) {
-                notifier.notifyDue(
-                    notificationId = dlNotificationId,
-                    taskName = applicationContext.getString(R.string.reminder_doc_drivers_license),
-                    vehicleLabel = applicationContext.getString(R.string.reminder_personal_document),
-                    status = dlStatus,
-                    action = MainActivity.ACTION_OPEN_DRIVERS_LICENSE,
-                )
-            } else {
-                notifier.cancel(dlNotificationId.toLong())
-            }
         } else {
-            notifier.cancel(dlNotificationId.toLong())
+            ReminderStatus.OK
         }
+        val dlIsDue = (dlStatus == ReminderStatus.OVERDUE) || (dlStatus == ReminderStatus.UPCOMING)
+        handleReminder("personal_drivers_license", dlNotificationId, dlStatus, dlIsDue) { alert ->
+            notifier.notifyDue(
+                notificationId = dlNotificationId,
+                taskName = applicationContext.getString(R.string.reminder_doc_drivers_license),
+                vehicleLabel = applicationContext.getString(R.string.reminder_personal_document),
+                status = dlStatus,
+                action = MainActivity.ACTION_OPEN_DRIVERS_LICENSE,
+                alert = alert,
+            )
+        }
+
+        // Forget reminders that no longer exist, so they alert again if they ever come back.
+        alertStore.retainOnly(seenKeys)
 
         WidgetRefresher.refresh(applicationContext)
         return Result.success()
@@ -169,6 +206,8 @@ class ReminderCheckWorker @AssistedInject constructor(
     companion object {
         const val UNIQUE_WORK_NAME = "reminder-check"
         const val IMMEDIATE_WORK_NAME = "reminder-check-immediate"
+        /** Input flag set on immediate (non-periodic) checks; they never repeat an alert. */
+        const val KEY_IMMEDIATE = "immediate"
         const val DEFAULT_UPCOMING_WINDOW_MILES = 500
         const val DEFAULT_UPCOMING_WINDOW_DAYS = 10
     }

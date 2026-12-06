@@ -15,6 +15,7 @@ import com.fearmikey.garage.notification.lubelogger.LubeLoggerSyncWorker
 import com.fearmikey.garage.data.repository.AutoBackupManager
 import com.fearmikey.garage.data.repository.BackupRepository
 import com.fearmikey.garage.data.repository.BackupResult
+import com.fearmikey.garage.data.repository.OverdueRemindFrequency
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.data.repository.WebDavBackupRepository
@@ -53,6 +54,7 @@ data class SettingsUiState(
     val maintenanceDaysWindow: Int = 10,
     val documentExpirationRemindersEnabled: Boolean = true,
     val documentExpirationDaysWindow: Int = 30,
+    val overdueRemindFrequency: OverdueRemindFrequency = OverdueRemindFrequency.DEFAULT,
     val affiliateLinksEnabled: Boolean = false,
     val mileageReimbursementRate: Double = com.fearmikey.garage.data.local.PreferencesManager.DEFAULT_MILEAGE_REIMBURSEMENT_RATE,
     val showFuelTrendGraph: Boolean = true,
@@ -216,6 +218,11 @@ class SettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
+            preferencesRepository.overdueRemindFrequency.collect { frequency ->
+                _uiState.update { it.copy(overdueRemindFrequency = frequency) }
+            }
+        }
+        viewModelScope.launch {
             preferencesRepository.savedObdAdapter.collect { adapter ->
                 _uiState.update { it.copy(savedObdAdapter = adapter) }
             }
@@ -374,6 +381,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             preferencesRepository.setDocumentExpirationDaysWindow(days)
             WorkScheduler.triggerImmediateReminderCheck(context)
+        }
+    }
+
+    fun setOverdueRemindFrequency(frequency: OverdueRemindFrequency) {
+        // No immediate check: the next periodic check uses the new period.
+        viewModelScope.launch {
+            preferencesRepository.setOverdueRemindFrequency(frequency)
         }
     }
 

@@ -6,6 +6,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import androidx.work.workDataOf
 import java.util.concurrent.TimeUnit
 
 /** Schedules background jobs for reminder and maintenance checks. */
@@ -27,7 +28,9 @@ object WorkScheduler {
 
     fun triggerImmediateReminderCheck(context: Context) {
         try {
-            val request = OneTimeWorkRequestBuilder<ReminderCheckWorker>().build()
+            val request = OneTimeWorkRequestBuilder<ReminderCheckWorker>()
+                .setInputData(workDataOf(ReminderCheckWorker.KEY_IMMEDIATE to true))
+                .build()
             WorkManager.getInstance(context).enqueueUniqueWork(
                 ReminderCheckWorker.IMMEDIATE_WORK_NAME,
                 ExistingWorkPolicy.REPLACE,

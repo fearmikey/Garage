@@ -137,6 +137,10 @@
     <string name="reminders_permission_denied">Nicht erteilt – tippen, um Garage Benachrichtigungen zu erlauben.</string>
     <string name="reminders_test_title">Testbenachrichtigung senden</string>
     <string name="reminders_test_summary">Eine Beispielbenachrichtigung senden, um zu prüfen, ob Push-Benachrichtigungen funktionieren.</string>
+    <string name="reminders_overdue_repeat_title">An überfällige Einträge erinnern</string>
+    <string name="reminders_overdue_repeat_daily">Täglich</string>
+    <string name="reminders_overdue_repeat_weekly">Wöchentlich</string>
+    <string name="reminders_overdue_repeat_monthly">Monatlich</string>
 
     <string name="prefs_mileage_rate_title">Kilometerpauschale</string>
     <string name="prefs_mileage_rate_summary">Standard für neue Fahrten: %1$s</string>
