@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Le téléphone et le serveur ont tous deux des données</string>
+    <string name="sync_first_message">C\'est la première synchronisation avec ce serveur et les deux ont des enregistrements. Comment les combiner ?</string>
+    <string name="sync_first_replace">Remplacer les données du téléphone</string>
+    <string name="sync_first_replace_summary">Remplacer : enregistre d\'abord une sauvegarde du téléphone, puis le téléphone reçoit les données du serveur.</string>
+    <string name="sync_first_merge">Fusionner</string>
+    <string name="sync_first_merge_summary">Fusionner : garde les deux. Les véhicules et enregistrements présents des deux côtés sont liés, pas dupliqués.</string>
+    <string name="sync_first_cancel">Annuler et désactiver la synchro</string>
+    <string name="sync_first_choose">Choisir comment démarrer la synchro</string>
+    <string name="sync_first_choose_summary">Le téléphone et le serveur ont tous deux des données.</string>
+    <string name="sync_first_backing_up">Sauvegarde du téléphone en cours…</string>
+    <string name="sync_first_backup_failed">La sauvegarde a échoué, rien n\'a été remplacé : %1$s</string>
+</resources>

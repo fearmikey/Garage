@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Telefoon en server hebben allebei gegevens</string>
+    <string name="sync_first_message">Dit is de eerste synchronisatie met deze server en beide hebben gegevens. Hoe moeten ze worden gecombineerd?</string>
+    <string name="sync_first_replace">Gegevens op deze telefoon vervangen</string>
+    <string name="sync_first_replace_summary">Vervangen: maakt eerst een back-up van deze telefoon, daarna krijgt de telefoon de gegevens van de server.</string>
+    <string name="sync_first_merge">Samenvoegen</string>
+    <string name="sync_first_merge_summary">Samenvoegen: houdt beide. Voertuigen en gegevens die aan beide kanten staan, worden gekoppeld in plaats van verdubbeld.</string>
+    <string name="sync_first_cancel">Annuleren en synchronisatie uitzetten</string>
+    <string name="sync_first_choose">Kies hoe de synchronisatie begint</string>
+    <string name="sync_first_choose_summary">Telefoon en server hebben allebei gegevens.</string>
+    <string name="sync_first_backing_up">Back-up van deze telefoon opslaan…</string>
+    <string name="sync_first_backup_failed">Back-up mislukt, er is niets vervangen: %1$s</string>
+</resources>

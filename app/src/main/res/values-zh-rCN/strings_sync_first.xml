@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">手机和服务器上都有数据</string>
+    <string name="sync_first_message">这是与此服务器的首次同步，两边都有记录。要如何合并？</string>
+    <string name="sync_first_replace">替换此手机上的数据</string>
+    <string name="sync_first_replace_summary">替换：先保存此手机的备份，然后手机获取服务器的数据。</string>
+    <string name="sync_first_merge">合并</string>
+    <string name="sync_first_merge_summary">合并：保留两边的数据。两边都有的车辆和记录会被关联，而不是重复。</string>
+    <string name="sync_first_cancel">取消并关闭同步</string>
+    <string name="sync_first_choose">选择如何开始同步</string>
+    <string name="sync_first_choose_summary">手机和服务器上都有数据。</string>
+    <string name="sync_first_backing_up">正在保存此手机的备份…</string>
+    <string name="sync_first_backup_failed">备份失败，未替换任何数据：%1$s</string>
+</resources>

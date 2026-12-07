@@ -243,4 +243,42 @@ class GarageSyncEngine(
     fun reset() {
         db().execSQL("DELETE FROM sync_state WHERE k = 'cursor'")
     }
+
+    // First sync with a server that already has data (SyncMerge)
+
+    /**
+     * "Replace this phone's data with the server's": removes every synced row with the triggers
+     * off (no tombstones, nothing to push) and forgets the cursor, so the next pull loads the
+     * server's data from the start. Device-local tables (LubeLogger delete queue) stay.
+     */
+    fun wipeForReplace() {
+        val d = db()
+        inTransaction {
+            setState("applying", "1")
+            for (t in SyncSchema.TABLES.asReversed()) d.execSQL("DELETE FROM `${t.name}`")
+            d.execSQL("DELETE FROM sync_outbox")
+            d.execSQL("DELETE FROM sync_tombstones")
+            d.execSQL("DELETE FROM sync_state WHERE k = 'cursor'")
+            d.delete("sync_state", "k = 'applying'", null)
+        }
+    }
+
+    /**
+     * Gives matched local rows the server's keys ([MergePlan.renames]) with the triggers off.
+     * Children keep pointing at their vehicle by local id, so only the `uuid` column changes.
+     */
+    fun rekey(renames: Map<Pair<String, String>, String>) {
+        if (renames.isEmpty()) return
+        val d = db()
+        inTransaction {
+            setState("applying", "1")
+            for ((key, newUuid) in renames) {
+                val (tbl, oldUuid) = key
+                if (tbl !in SyncSchema.TABLE_NAMES) continue
+                d.execSQL("UPDATE `$tbl` SET uuid = ? WHERE uuid = ?", arrayOf(newUuid, oldUuid))
+                d.delete("sync_tombstones", "tbl = ? AND uuid = ?", arrayOf(tbl, oldUuid))
+            }
+            d.delete("sync_state", "k = 'applying'", null)
+        }
+    }
 }

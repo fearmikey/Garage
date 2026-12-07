@@ -1,6 +1,8 @@
 package com.fearmikey.garage.ui.settings
 
 import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,6 +19,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.SyncProblem
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,6 +38,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.sync.ConflictEntry
 import com.fearmikey.garage.ui.components.verticalScrollbar
+import java.time.LocalDate
 import kotlin.math.abs
 
 /** Settings › Data, Backup & Sync › Garage Server sync. */
@@ -78,6 +84,23 @@ fun GarageSyncScreen(
     var username by rememberSaveable(s.username) { mutableStateOf(s.username) }
     var password by rememberSaveable { mutableStateOf("") }
     var deviceName by rememberSaveable(s.deviceName) { mutableStateOf(s.deviceName) }
+    // The first-sync question pops up once per visit; the list item below reopens it.
+    var firstSyncDialogDismissed by rememberSaveable { mutableStateOf(false) }
+    val replaceBackupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        uri?.let(viewModel::replaceWithServer)
+    }
+    val choosing = s.enabled && s.firstSyncChoicePending
+    if (choosing && !firstSyncDialogDismissed && !running && !ui.backingUp) {
+        FirstSyncDialog(
+            onReplace = {
+                firstSyncDialogDismissed = true
+                replaceBackupLauncher.launch("garage-backup-before-sync-${LocalDate.now()}.zip")
+            },
+            onMerge = { firstSyncDialogDismissed = true; viewModel.mergeWithServer() },
+            onCancel = { firstSyncDialogDismissed = true; viewModel.cancelFirstSync() },
+            onDismiss = { firstSyncDialogDismissed = true },
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -149,6 +172,7 @@ fun GarageSyncScreen(
                 item {
                     val status = when {
                         running -> stringResource(R.string.sync_status_running)
+                        s.firstSyncChoicePending -> stringResource(R.string.sync_first_choose_summary)
                         s.lastError != null -> stringResource(R.string.sync_status_failed, s.lastError)
                         s.lastSuccessAt != null -> stringResource(R.string.sync_status_ok, formatTime(context, s.lastSuccessAt))
                         else -> stringResource(R.string.sync_status_never)
@@ -168,6 +192,18 @@ fun GarageSyncScreen(
                         },
                         modifier = Modifier.fillMaxWidth().clickable(enabled = !running) { viewModel.syncNow() },
                     )
+                }
+                if (choosing || ui.backingUp) {
+                    item {
+                        ListItem(
+                            headlineContent = { Text(stringResource(R.string.sync_first_choose), color = MaterialTheme.colorScheme.primary) },
+                            supportingContent = { Text(stringResource(if (ui.backingUp) R.string.sync_first_backing_up else R.string.sync_first_choose_summary)) },
+                            leadingContent = {
+                                if (ui.backingUp) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(Icons.Filled.SyncProblem, contentDescription = null)
+                            },
+                            modifier = Modifier.fillMaxWidth().clickable(enabled = !running && !ui.backingUp) { firstSyncDialogDismissed = false },
+                        )
+                    }
                 }
                 if (ui.deletesWaiting > 0) {
                     item {
@@ -202,6 +238,29 @@ fun GarageSyncScreen(
             }
         }
     }
+}
+
+/** First sync with a server that has other data: replace (after a backup), merge, or cancel. */
+@Composable
+private fun FirstSyncDialog(onReplace: () -> Unit, onMerge: () -> Unit, onCancel: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.sync_first_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.sync_first_message))
+                Text(stringResource(R.string.sync_first_replace_summary), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.sync_first_merge_summary), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = {
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                TextButton(onClick = onReplace) { Text(stringResource(R.string.sync_first_replace)) }
+                TextButton(onClick = onMerge) { Text(stringResource(R.string.sync_first_merge)) }
+                TextButton(onClick = onCancel) { Text(stringResource(R.string.sync_first_cancel)) }
+            }
+        },
+    )
 }
 
 @Composable

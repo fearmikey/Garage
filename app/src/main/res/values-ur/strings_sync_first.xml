@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">فون اور سرور دونوں میں ڈیٹا موجود ہے</string>
+    <string name="sync_first_message">یہ اس سرور کے ساتھ پہلی ہم آہنگی ہے اور دونوں میں ریکارڈ موجود ہیں۔ انہیں کیسے ملایا جائے؟</string>
+    <string name="sync_first_replace">اس فون کا ڈیٹا بدلیں</string>
+    <string name="sync_first_replace_summary">بدلیں: پہلے اس فون کا بیک اپ محفوظ کرتا ہے، پھر فون کو سرور کا ڈیٹا ملتا ہے۔</string>
+    <string name="sync_first_merge">ملائیں</string>
+    <string name="sync_first_merge_summary">ملائیں: دونوں رکھتا ہے۔ جو گاڑیاں اور ریکارڈ دونوں طرف ہیں وہ جوڑ دیے جاتے ہیں، دہرائے نہیں جاتے۔</string>
+    <string name="sync_first_cancel">منسوخ کریں اور ہم آہنگی بند کریں</string>
+    <string name="sync_first_choose">ہم آہنگی شروع کرنے کا طریقہ منتخب کریں</string>
+    <string name="sync_first_choose_summary">فون اور سرور دونوں میں ڈیٹا موجود ہے۔</string>
+    <string name="sync_first_backing_up">اس فون کا بیک اپ محفوظ ہو رہا ہے…</string>
+    <string name="sync_first_backup_failed">بیک اپ ناکام ہوا، کچھ نہیں بدلا گیا: %1$s</string>
+</resources>
