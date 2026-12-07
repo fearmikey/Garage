@@ -114,6 +114,10 @@ class GarageSyncRepository @Inject constructor(
             preferences.recordAttempt(System.currentTimeMillis())
             val result = try {
                 cycle(s, api()!!, firstSyncChoice)
+            } catch (e: MassDeleteRefusedException) {
+                // The server's guard caught it (its rule can be stricter than ours): ask the user.
+                Log.w(TAG, "Server refused ${e.deletes} deletions until confirmed")
+                GarageSyncResult.DeletesNeedConfirmation(e.deletes)
             } catch (e: Exception) {
                 Log.w(TAG, "Sync failed", e)
                 failure(e)
@@ -195,7 +199,7 @@ class GarageSyncRepository @Inject constructor(
     private fun push(s: GarageSyncSettings, api: GarageSyncApi, outgoing: List<OutgoingRecord>) {
         uploadFiles(api, outgoing)
         for (batch in outgoing.chunked(PUSH_BATCH)) {
-            val results = api.push(UUID.randomUUID().toString(), s.deviceName, batch)
+            val results = api.push(UUID.randomUUID().toString(), s.deviceName, batch, confirmDeletes = s.allowMassDelete)
             val sent = batch.associateBy { it.entity to it.uuid }
             // The server kept another version (newer edit elsewhere) or clamped our timestamp:
             // take its version so both sides agree.

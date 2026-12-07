@@ -16,6 +16,9 @@ import java.security.MessageDigest
 /** An HTTP error from Garage Server; [code] 401/403 means the app password was rejected. */
 class SyncHttpException(val code: Int, message: String) : IOException(message)
 
+/** The server's mass-delete guard refused a push (HTTP 409 `mass_delete`); nothing in that batch was applied. */
+class MassDeleteRefusedException(val deletes: Int) : IOException("Server refused $deletes deletions until they are confirmed")
+
 data class ServerInfo(val apiVersion: Int, val minApiVersion: Int, val serverVersion: String, val serverTime: Long, val empty: Boolean)
 
 data class PushResult(val entity: String, val uuid: String, val accepted: Boolean, val record: RemoteRecord)
@@ -59,6 +62,7 @@ class GarageSyncApi(
 
     private fun call(req: Request): String = client.newCall(req).execute().use { r ->
         val body = r.body.string()
+        if (r.code == 409) massDeleteRefusal(body)?.let { throw it }
         if (!r.isSuccessful) throw SyncHttpException(r.code, body.take(200).ifBlank { "HTTP ${r.code}" })
         body
     }
@@ -73,10 +77,17 @@ class GarageSyncApi(
         )
     }
 
-    fun push(batchId: String, deviceName: String, records: List<OutgoingRecord>): List<PushResult> {
+    fun push(
+        batchId: String,
+        deviceName: String,
+        records: List<OutgoingRecord>,
+        confirmDeletes: Boolean = false,
+    ): List<PushResult> {
         val body = JsonObject().apply {
             addProperty("batchId", batchId)
             addProperty("deviceName", deviceName)
+            // The user confirmed a mass delete in the app: tell the server's guard (API v1 additive field).
+            if (confirmDeletes) addProperty("confirmDeletes", true)
             add("records", JsonArray().apply {
                 for (r in records) add(JsonObject().apply {
                     addProperty("entity", r.entity)
@@ -156,6 +167,13 @@ class GarageSyncApi(
     companion object {
         private val JSON = "application/json; charset=utf-8".toMediaType()
         private val OCTET = "application/octet-stream".toMediaType()
+
+        /** Parses a 409 body; returns the refusal when it is the server's mass-delete guard, else null. */
+        fun massDeleteRefusal(body: String): MassDeleteRefusedException? = runCatching {
+            val o = JsonParser.parseString(body).asJsonObject
+            if (o.get("error")?.asString != "mass_delete") return@runCatching null
+            MassDeleteRefusedException(o.get("deletes")?.asInt ?: 0)
+        }.getOrNull()
 
         fun sha256(f: File): String {
             val md = MessageDigest.getInstance("SHA-256")
