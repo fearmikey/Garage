@@ -2,6 +2,7 @@ package com.fearmikey.garage.data.local.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
@@ -13,7 +14,7 @@ import androidx.room.PrimaryKey
  * never dependent on a persistable URI permission from the Photo Picker, and
  * the image ships for free as part of the zip export/import.
  */
-@Entity(tableName = "vehicles")
+@Entity(tableName = "vehicles", indices = [Index("uuid")])
 data class Vehicle(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
@@ -45,6 +46,12 @@ data class Vehicle(
      */
     @ColumnInfo(defaultValue = "")
     val hiddenTabs: String = "",
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 ) {
     val isMotorcycle: Boolean
         get() = vehicleType == VehicleType.MOTORCYCLE

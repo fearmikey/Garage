@@ -1,5 +1,6 @@
 package com.fearmikey.garage.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -31,7 +32,7 @@ enum class ChargerVendorType(val displayName: String) {
             onDelete = ForeignKey.CASCADE,
         ),
     ],
-    indices = [Index("vehicleId")],
+    indices = [Index("uuid"), Index("vehicleId")],
 )
 data class ChargingRecord(
     @PrimaryKey(autoGenerate = true)
@@ -55,4 +56,10 @@ data class ChargingRecord(
     val lubeLoggerId: Int? = null,
     @androidx.room.ColumnInfo(defaultValue = "NULL")
     val lubeLoggerSyncHash: String? = null,
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 )

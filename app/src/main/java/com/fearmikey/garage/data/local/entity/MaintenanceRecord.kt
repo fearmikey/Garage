@@ -24,7 +24,7 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE,
         )
     ],
-    indices = [Index("vehicleId")],
+    indices = [Index("uuid"), Index("vehicleId")],
 )
 data class MaintenanceRecord(
     @PrimaryKey(autoGenerate = true)
@@ -80,6 +80,12 @@ data class MaintenanceRecord(
      */
     @ColumnInfo(defaultValue = "[]")
     val lubeLoggerFileLocations: List<String> = emptyList(),
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 ) {
     /** The same record detached from LubeLogger: the next sync adds it, and its files, as new. */
     fun unlinkedFromLubeLogger(): MaintenanceRecord = copy(

@@ -1,7 +1,9 @@
 package com.fearmikey.garage.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
@@ -23,6 +25,7 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE,
         ),
     ],
+    indices = [Index("uuid")],
 )
 data class VehiclePartsInfo(
     @PrimaryKey val vehicleId: Long,
@@ -45,6 +48,12 @@ data class VehiclePartsInfo(
     val wiperBladeSizeDriver: String? = null,
     val wiperBladeSizePassenger: String? = null,
     val wiperBladeSizeRear: String? = null,
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 ) {
     /** True when every field is null/blank, i.e. nothing worth showing on the Parts tab. */
     fun isEmpty(): Boolean = listOf(

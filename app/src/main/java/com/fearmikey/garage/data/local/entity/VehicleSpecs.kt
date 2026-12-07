@@ -3,6 +3,7 @@ package com.fearmikey.garage.data.local.entity
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
@@ -32,6 +33,7 @@ data class CustomSpec(
             onDelete = ForeignKey.CASCADE,
         ),
     ],
+    indices = [Index("uuid")],
 )
 data class VehicleSpecs(
     @PrimaryKey val vehicleId: Long,
@@ -58,6 +60,12 @@ data class VehicleSpecs(
     val curbWeight: String? = null,
     @ColumnInfo(defaultValue = "[]")
     val customSpecs: List<CustomSpec> = emptyList(),
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 ) {
     /** True when every field is null/blank, i.e. nothing worth showing on the Specs tab. */
     fun isEmpty(): Boolean = listOf(

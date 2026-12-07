@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.fearmikey.garage.data.local.ALL_MANUAL_MIGRATIONS
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_NAME
 import com.fearmikey.garage.data.local.GarageDatabase
+import com.fearmikey.garage.data.local.SyncDatabaseCallback
 import com.fearmikey.garage.data.local.dao.ChargingDao
 import com.fearmikey.garage.data.local.dao.CustomDocumentDao
 import com.fearmikey.garage.data.local.dao.CustomMaintenanceRuleDao
@@ -35,6 +36,7 @@ object DatabaseModule {
     fun provideGarageDatabase(@ApplicationContext context: Context): GarageDatabase =
         Room.databaseBuilder(context, GarageDatabase::class.java, GARAGE_DATABASE_NAME)
             .addMigrations(*ALL_MANUAL_MIGRATIONS)
+            .addCallback(SyncDatabaseCallback)
             .build()
 
     @Provides
