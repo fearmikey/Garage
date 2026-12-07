@@ -81,6 +81,7 @@ import com.fearmikey.garage.R
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -162,6 +163,9 @@ fun FuelScreen(
                 initial = record,
                 unitSystem = uiState.unitSystem,
                 currencySymbol = uiState.currencySymbol,
+                odometerReadings = uiState.odometerReadings,
+                tripDistanceMode = uiState.fuelTripDistanceMode,
+                onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
                 onDismiss = { editingFuelRecord = null },
                 onSave = { updated ->
                     viewModel.saveRecord(updated)
@@ -192,6 +196,9 @@ fun FuelScreen(
             defaultFuelGrade = uiState.records.maxByOrNull { it.date }?.fuelGrade,
             unitSystem = uiState.unitSystem,
             currencySymbol = uiState.currencySymbol,
+            odometerReadings = uiState.odometerReadings,
+            tripDistanceMode = uiState.fuelTripDistanceMode,
+            onTripDistanceModeChange = viewModel::setFuelTripDistanceMode,
             onDismiss = { showAddFuelSheet = false },
             onSave = { record ->
                 viewModel.saveRecord(record)
@@ -1234,11 +1241,29 @@ internal fun AddEditFuelRecordSheet(
     currencySymbol: String = "$",
     /** Grade pre-selected for a new fill-up (ignored when editing [initial]). */
     defaultFuelGrade: String? = null,
+    /** The vehicle's odometer readings; trip distance mode adds to the latest earlier one. */
+    odometerReadings: List<OdometerReading> = emptyList(),
+    /** Distance entry mode to start in (true = trip distance), i.e. the last one chosen. */
+    tripDistanceMode: Boolean = false,
+    onTripDistanceModeChange: (Boolean) -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var mileage by remember {
         mutableStateOf(
             initial?.let { UnitConverter.displayDistanceValue(it.mileage, unitSystem).toString() }.orEmpty()
+        )
+    }
+    val editingReading = initial?.let { OdometerReading(it.date, it.mileage, fuelRecordId = it.id) }
+    var isTripMode by remember { mutableStateOf(tripDistanceMode) }
+    // Editing in trip mode starts from the distance this record already covers since its base reading.
+    var tripDistance by remember {
+        mutableStateOf(
+            initial?.let { record ->
+                val base = tripBaseMileage(odometerReadings, record.date, editingReading) ?: return@let null
+                val distance = UnitConverter.displayDistanceValue(record.mileage, unitSystem) -
+                    UnitConverter.displayDistanceValue(base, unitSystem)
+                distance.takeIf { it >= 0 }?.toString()
+            }.orEmpty()
         )
     }
     var gallons by remember {
@@ -1255,9 +1280,16 @@ internal fun AddEditFuelRecordSheet(
     var date by remember { mutableLongStateOf(initial?.date ?: System.currentTimeMillis()) }
     var showDatePicker by remember { mutableStateOf(false) }
 
+    val tripBase = remember(odometerReadings, date) { tripBaseMileage(odometerReadings, date, editingReading) }
+    val tripBaseDisplay = tripBase?.let { UnitConverter.displayDistanceValue(it, unitSystem) }
+    // Trip mode needs an earlier reading; without one the sheet falls back to the odometer field.
+    val useTripDistance = isTripMode && (tripBaseDisplay != null)
+    val tripResult = tripResultDisplayOdometer(tripBaseDisplay, tripDistance)
+    val effectiveMileage = if (useTripDistance) tripResult?.toString().orEmpty() else mileage
+
     val gallonsValue = gallons.parseToDoubleOrNull()
     val totalCostValue = totalCost.parseToDoubleOrNull()
-    val canSave = canSaveFuelRecord(mileage, gallons, totalCost)
+    val canSave = canSaveFuelRecord(effectiveMileage, gallons, totalCost)
 
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
@@ -1364,21 +1396,97 @@ internal fun AddEditFuelRecordSheet(
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedTextField(
-                value = mileage,
-                onValueChange = { mileage = sanitizeMileageInput(it) },
-                label = { Text(stringResource(R.string.fuel_odometer_reading, unitSystem.distanceUnit)) },
-                singleLine = true,
-                visualTransformation = ThousandsSeparatorVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Decimal,
-                    imeAction = ImeAction.Done,
-                ),
-                keyboardActions = KeyboardActions(
-                    onDone = { focusManager.clearFocus() },
-                ),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                SegmentedButton(
+                    selected = !useTripDistance,
+                    onClick = {
+                        if (useTripDistance) {
+                            // Carry the computed reading over so switching modes doesn't lose it.
+                            tripResult?.let { mileage = it.toString() }
+                            isTripMode = false
+                            onTripDistanceModeChange(false)
+                        }
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    icon = {},
+                ) {
+                    Text(stringResource(R.string.fuel_entry_mode_odometer), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                SegmentedButton(
+                    selected = useTripDistance,
+                    onClick = {
+                        if (!useTripDistance) {
+                            val typed = mileage.parseToIntOrNull()
+                            if ((typed != null) && (tripBaseDisplay != null) && (typed >= tripBaseDisplay)) {
+                                tripDistance = (typed - tripBaseDisplay).toString()
+                            }
+                            isTripMode = true
+                            onTripDistanceModeChange(true)
+                        }
+                    },
+                    enabled = tripBaseDisplay != null,
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                    icon = {},
+                ) {
+                    Text(stringResource(R.string.fuel_entry_mode_trip), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            if (tripBaseDisplay == null) {
+                Text(
+                    stringResource(R.string.fuel_trip_needs_earlier_reading),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            if (useTripDistance) {
+                OutlinedTextField(
+                    value = tripDistance,
+                    onValueChange = { tripDistance = sanitizeMileageInput(it) },
+                    label = { Text(stringResource(R.string.fuel_trip_distance, unitSystem.distanceUnit)) },
+                    singleLine = true,
+                    visualTransformation = ThousandsSeparatorVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = { focusManager.clearFocus() },
+                    ),
+                    supportingText = {
+                        val baseText = UnitConverter.formatDistance(
+                            UnitConverter.canonicalMilesFromInput(tripBaseDisplay ?: 0, unitSystem),
+                            unitSystem,
+                        )
+                        if (tripResult != null) {
+                            val resultText = UnitConverter.formatDistance(
+                                UnitConverter.canonicalMilesFromInput(tripResult, unitSystem),
+                                unitSystem,
+                            )
+                            Text(stringResource(R.string.fuel_trip_resulting_odometer, resultText, baseText))
+                        } else {
+                            Text(stringResource(R.string.fuel_trip_last_reading, baseText))
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                OutlinedTextField(
+                    value = mileage,
+                    onValueChange = { mileage = sanitizeMileageInput(it) },
+                    label = { Text(stringResource(R.string.fuel_odometer_reading, unitSystem.distanceUnit)) },
+                    singleLine = true,
+                    visualTransformation = ThousandsSeparatorVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Decimal,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = { focusManager.clearFocus() },
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
 
             Text(stringResource(R.string.fuel_grade_title), style = MaterialTheme.typography.labelMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1441,7 +1549,7 @@ internal fun AddEditFuelRecordSheet(
 
             Button(
                 onClick = {
-                    val inputMileage = mileage.parseToIntOrNull() ?: 0
+                    val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
                     val canonicalMileage = UnitConverter.canonicalMilesFromInput(inputMileage, unitSystem)
                     val inputGallons = gallonsValue ?: 0.0
                     val canonicalGallons = UnitConverter.canonicalGallonsFromInput(inputGallons, unitSystem)

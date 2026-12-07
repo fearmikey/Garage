@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Toque ou arraste para inspecionar</string>
     <string name="trend_not_enough_data">Ainda não há dados suficientes neste período. Tente um período maior.</string>
     <string name="fuel_price_per_kwh">Preço por kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Odômetro</string>
+    <string name="fuel_entry_mode_trip">Distância</string>
+    <string name="fuel_trip_distance">Distância desde a última leitura (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">O odômetro ficará em %1$s (última leitura %2$s)</string>
+    <string name="fuel_trip_last_reading">Última leitura: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">A distância percorrida precisa de uma leitura anterior. Informe o odômetro para este registro.</string>
 </resources>

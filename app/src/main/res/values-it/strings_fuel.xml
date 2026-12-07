@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Tocca o trascina per esaminare</string>
     <string name="trend_not_enough_data">Dati insufficienti in questo periodo. Prova un intervallo più ampio.</string>
     <string name="fuel_price_per_kwh">Prezzo per kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Contachilometri</string>
+    <string name="fuel_entry_mode_trip">Distanza</string>
+    <string name="fuel_trip_distance">Distanza dall\'ultima lettura (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Il contachilometri sarà %1$s (ultima lettura %2$s)</string>
+    <string name="fuel_trip_last_reading">Ultima lettura: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">La distanza percorsa richiede una lettura precedente. Inserisci il contachilometri per questo record.</string>
 </resources>

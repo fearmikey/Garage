@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Dotknij lub przeciągnij, aby sprawdzić</string>
     <string name="trend_not_enough_data">Za mało danych w tym zakresie. Wybierz szerszy zakres.</string>
     <string name="fuel_price_per_kwh">Cena za kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Licznik</string>
+    <string name="fuel_entry_mode_trip">Dystans</string>
+    <string name="fuel_trip_distance">Dystans od ostatniego odczytu (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Stan licznika wyniesie %1$s (ostatni odczyt %2$s)</string>
+    <string name="fuel_trip_last_reading">Ostatni odczyt: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Przejechany dystans wymaga wcześniejszego odczytu licznika. Wpisz stan licznika dla tego wpisu.</string>
 </resources>

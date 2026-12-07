@@ -53,4 +53,10 @@
     <string name="trend_legend_inspect">点按或拖动以查看</string>
     <string name="trend_not_enough_data">此范围内数据不足。请尝试更大的范围。</string>
     <string name="fuel_price_per_kwh">每 kWh 价格（%1$s）</string>
+    <string name="fuel_entry_mode_odometer">里程表</string>
+    <string name="fuel_entry_mode_trip">行驶距离</string>
+    <string name="fuel_trip_distance">距上次读数的距离（%1$s）</string>
+    <string name="fuel_trip_resulting_odometer">里程表将为 %1$s（上次读数 %2$s）</string>
+    <string name="fuel_trip_last_reading">上次读数：%1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">行驶距离需要一个更早的里程表读数。请为此记录输入里程表读数。</string>
 </resources>

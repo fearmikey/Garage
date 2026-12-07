@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Zum Ansehen tippen oder ziehen</string>
     <string name="trend_not_enough_data">Noch nicht genug Daten in diesem Zeitraum. Wählen Sie einen größeren Zeitraum.</string>
     <string name="fuel_price_per_kwh">Preis pro kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Kilometerstand</string>
+    <string name="fuel_entry_mode_trip">Strecke</string>
+    <string name="fuel_trip_distance">Strecke ab dem letzten Stand (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Kilometerstand wird %1$s (letzter Stand %2$s)</string>
+    <string name="fuel_trip_last_reading">Letzter Stand: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Für die Strecke wird ein früherer Kilometerstand benötigt. Geben Sie hier den Kilometerstand ein.</string>
 </resources>

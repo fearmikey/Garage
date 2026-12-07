@@ -53,4 +53,10 @@
     <string name="trend_legend_inspect">دیکھنے کے لیے ٹیپ کریں یا گھسیٹیں</string>
     <string name="trend_not_enough_data">اس رینج میں ابھی کافی ڈیٹا نہیں۔ وسیع رینج آزمائیں۔</string>
     <string name="fuel_price_per_kwh">فی kWh قیمت (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">اوڈومیٹر</string>
+    <string name="fuel_entry_mode_trip">فاصلہ</string>
+    <string name="fuel_trip_distance">آخری ریڈنگ کے بعد فاصلہ (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">اوڈومیٹر %1$s ہو جائے گا (آخری ریڈنگ %2$s)</string>
+    <string name="fuel_trip_last_reading">آخری ریڈنگ: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">طے شدہ فاصلے کے لیے پچھلی اوڈومیٹر ریڈنگ درکار ہے۔ اس ریکارڈ کے لیے اوڈومیٹر درج کریں۔</string>
 </resources>

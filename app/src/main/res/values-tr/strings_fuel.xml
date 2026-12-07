@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">İncelemek için dokunun veya sürükleyin</string>
     <string name="trend_not_enough_data">Bu aralıkta henüz yeterli veri yok. Daha geniş bir aralık deneyin.</string>
     <string name="fuel_price_per_kwh">kWh başına fiyat (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Kilometre sayacı</string>
+    <string name="fuel_entry_mode_trip">Mesafe</string>
+    <string name="fuel_trip_distance">Son okumadan bu yana mesafe (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Kilometre %1$s olacak (son okuma %2$s)</string>
+    <string name="fuel_trip_last_reading">Son okuma: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Gidilen mesafe için önceki bir kilometre okuması gerekir. Bu kayıt için kilometre değerini girin.</string>
 </resources>

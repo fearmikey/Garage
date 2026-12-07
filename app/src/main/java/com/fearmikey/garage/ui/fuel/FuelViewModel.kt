@@ -11,10 +11,12 @@ import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
 import com.fearmikey.garage.data.fuel.FuelEconomyEntry
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.FuelRecord
+import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.Vehicle
 import com.fearmikey.garage.data.local.entity.VehicleSpecs
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
+import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.notification.WorkScheduler
@@ -54,6 +56,10 @@ data class FuelUiState(
     val averageMpge: Double? = null,
     val totalChargingSpent: Double = 0.0,
     val batteryHealth: BatteryHealthSummary = BatteryHealthSummary(),
+    /** Every odometer reading (maintenance, fuel, charging) for the fill-up sheet's trip distance mode. */
+    val odometerReadings: List<OdometerReading> = emptyList(),
+    /** Last distance entry mode chosen in the fill-up sheet (true = trip distance). */
+    val fuelTripDistanceMode: Boolean = false,
     /** False only for the placeholder state shown before the database has emitted. */
     val isLoaded: Boolean = false,
 )
@@ -64,7 +70,8 @@ class FuelViewModel @Inject constructor(
     private val fuelRepository: FuelRepository,
     private val chargingRepository: ChargingRepository,
     vehicleRepository: VehicleRepository,
-    preferencesRepository: PreferencesRepository,
+    maintenanceRepository: MaintenanceRepository,
+    private val preferencesRepository: PreferencesRepository,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
@@ -77,6 +84,8 @@ class FuelViewModel @Inject constructor(
         vehicleRepository.getVehicleSpecs(vehicleId),
         preferencesRepository.unitSystem,
         preferencesRepository.appCurrency,
+        maintenanceRepository.getRecordsForVehicle(vehicleId),
+        preferencesRepository.fuelTripDistanceMode,
     ) { array ->
         @Suppress("UNCHECKED_CAST")
         val fuelRecords = array[0] as List<FuelRecord>
@@ -86,6 +95,9 @@ class FuelViewModel @Inject constructor(
         val specs = array[3] as VehicleSpecs?
         val unitSystem = array[4] as UnitSystem
         val currency = array[5] as AppCurrency
+        @Suppress("UNCHECKED_CAST")
+        val maintenanceRecords = array[6] as List<MaintenanceRecord>
+        val fuelTripDistanceMode = array[7] as Boolean
 
         val isEvOrPhev = (specs?.isEvOrPhev() == true) || isVehicleEvByDetails(vehicle, specs)
         val isPureEv = vehicle?.isPureEv(specs) == true
@@ -113,6 +125,10 @@ class FuelViewModel @Inject constructor(
             averageMpge = ChargingCalculator.averageMpge(chargingEntries),
             totalChargingSpent = chargingRecords.sumOf { it.totalCost },
             batteryHealth = batteryHealth,
+            odometerReadings = maintenanceRecords.map { OdometerReading(it.date, it.mileage) } +
+                fuelRecords.map { OdometerReading(it.date, it.mileage, fuelRecordId = it.id) } +
+                chargingRecords.map { OdometerReading(it.date, it.mileage) },
+            fuelTripDistanceMode = fuelTripDistanceMode,
             isLoaded = true,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FuelUiState())
@@ -124,6 +140,10 @@ class FuelViewModel @Inject constructor(
             WorkScheduler.triggerImmediateReminderCheck(context)
             WorkScheduler.triggerImmediateLubeLoggerSync(context)
         }
+    }
+
+    fun setFuelTripDistanceMode(enabled: Boolean) {
+        viewModelScope.launch { preferencesRepository.setFuelTripDistanceMode(enabled) }
     }
 
     fun deleteRecord(record: FuelRecord) {
