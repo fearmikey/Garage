@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Синхронизация с Garage Server</string>
+    <string name="sync_entry_summary">Двусторонняя синхронизация с вашим собственным Garage Server</string>
+    <string name="sync_intro">Garage по-прежнему работает офлайн. При подключении изменения с этого телефона, других устройств и сайта Garage Server объединяются. Если два устройства изменили одну и ту же запись, побеждает самое новое изменение, а другая версия сохраняется в журнале конфликтов.</string>
+    <string name="sync_server_url">Адрес сервера</string>
+    <string name="sync_username">Имя пользователя</string>
+    <string name="sync_app_password">Пароль приложения</string>
+    <string name="sync_device_name">Название устройства</string>
+    <string name="sync_test">Проверить подключение</string>
+    <string name="sync_test_ok">Подключено к Garage Server</string>
+    <string name="sync_saved">Сохранено</string>
+    <string name="sync_http_warning">Используйте HTTPS, если сервер не в домашней сети и не в Tailscale.</string>
+    <string name="sync_enable">Синхронизировать автоматически</string>
+    <string name="sync_enable_summary">Каждые 15 минут и при запуске приложения</string>
+    <string name="sync_now">Синхронизировать сейчас</string>
+    <string name="sync_status_never">Ещё не синхронизировано</string>
+    <string name="sync_status_running">Синхронизация…</string>
+    <string name="sync_status_ok">Последняя синхронизация: %1$s</string>
+    <string name="sync_status_failed">Ошибка синхронизации: %1$s</string>
+    <string name="sync_pending">Ожидающих изменений: %1$d</string>
+    <string name="sync_clock_warning">Часы этого телефона расходятся с сервером на %1$d мин. Исправьте время, чтобы побеждало самое новое изменение.</string>
+    <string name="sync_deletes_confirm">Синхронизировать удаления</string>
+    <string name="sync_deletes_confirm_summary">На этом телефоне удалено много записей. Нажмите, чтобы отправить эти удаления на сервер.</string>
+    <string name="sync_conflicts">Журнал конфликтов</string>
+    <string name="sync_conflicts_load">Загрузить журнал конфликтов</string>
+    <string name="sync_conflicts_empty">Конфликтов пока нет.</string>
+    <string name="sync_conflict_kept">Сохранено: %1$s · перезаписано: %2$s</string>
+    <string name="sync_conflict_deleted">удалено</string>
+    <string name="sync_setup_first">Сначала сохраните настройки сервера.</string>
+</resources>

@@ -1,0 +1,130 @@
+package com.fearmikey.garage.ui.settings
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.fearmikey.garage.R
+import com.fearmikey.garage.data.sync.ConflictEntry
+import com.fearmikey.garage.data.sync.GarageSyncPreferences
+import com.fearmikey.garage.data.sync.GarageSyncRepository
+import com.fearmikey.garage.data.sync.GarageSyncResult
+import com.fearmikey.garage.data.sync.GarageSyncSettings
+import com.fearmikey.garage.notification.GarageSyncScheduler
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+/** Transient screen state (settings themselves come from [GarageSyncPreferences]). */
+data class GarageSyncUiState(
+    val testing: Boolean = false,
+    val message: String? = null,
+    val pendingChanges: Int = 0,
+    val conflicts: List<ConflictEntry>? = null,
+    val loadingConflicts: Boolean = false,
+    val deletesWaiting: Int = 0,
+)
+
+@HiltViewModel
+class GarageSyncViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val preferences: GarageSyncPreferences,
+    private val repository: GarageSyncRepository,
+) : ViewModel() {
+
+    val settings: StateFlow<GarageSyncSettings?> = preferences.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    val running: StateFlow<Boolean> = repository.running
+
+    private val _ui = MutableStateFlow(GarageSyncUiState())
+    val ui: StateFlow<GarageSyncUiState> = _ui.asStateFlow()
+
+    init {
+        refreshPending()
+    }
+
+    fun refreshPending() {
+        viewModelScope.launch {
+            val n = withContext(Dispatchers.IO) { repository.pendingChanges() }
+            _ui.update { it.copy(pendingChanges = n) }
+        }
+    }
+
+    fun consumeMessage() = _ui.update { it.copy(message = null) }
+
+    fun save(url: String, username: String, password: String, deviceName: String) {
+        viewModelScope.launch {
+            preferences.saveConnection(url, username, password, deviceName)
+            val s = preferences.current()
+            GarageSyncScheduler.scheduleOrCancel(context, s.enabled && s.configured)
+            _ui.update { it.copy(message = context.getString(R.string.sync_saved)) }
+        }
+    }
+
+    fun test(url: String, username: String, password: String) {
+        viewModelScope.launch {
+            _ui.update { it.copy(testing = true) }
+            val pw = password.ifEmpty { preferences.password() }
+            val r = repository.testConnection(url, username, pw)
+            _ui.update {
+                it.copy(
+                    testing = false,
+                    message = when (r) {
+                        is GarageSyncResult.Success -> context.getString(R.string.sync_test_ok)
+                        is GarageSyncResult.Failure -> r.message
+                        is GarageSyncResult.DeletesNeedConfirmation -> null
+                    },
+                )
+            }
+        }
+    }
+
+    fun setEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            val s = preferences.current()
+            if (enabled && !s.configured) {
+                _ui.update { it.copy(message = context.getString(R.string.sync_setup_first)) }
+                return@launch
+            }
+            preferences.setEnabled(enabled)
+            GarageSyncScheduler.scheduleOrCancel(context, enabled)
+            if (enabled) syncNow()
+        }
+    }
+
+    fun syncNow(confirmDeletes: Boolean = false) {
+        viewModelScope.launch {
+            if (confirmDeletes) preferences.setAllowMassDelete(true)
+            val r = repository.syncNow()
+            _ui.update {
+                it.copy(
+                    deletesWaiting = (r as? GarageSyncResult.DeletesNeedConfirmation)?.deletes ?: 0,
+                    message = (r as? GarageSyncResult.Failure)?.message,
+                )
+            }
+            refreshPending()
+            if (_ui.value.conflicts != null) loadConflicts()
+        }
+    }
+
+    fun loadConflicts() {
+        viewModelScope.launch {
+            _ui.update { it.copy(loadingConflicts = true) }
+            val list = runCatching { repository.conflicts() }
+            _ui.update {
+                it.copy(
+                    loadingConflicts = false,
+                    conflicts = list.getOrNull() ?: it.conflicts,
+                    message = list.exceptionOrNull()?.let { e -> e.message ?: e.javaClass.simpleName },
+                )
+            }
+        }
+    }
+}

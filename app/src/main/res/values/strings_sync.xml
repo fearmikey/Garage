@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server two-way sync settings -->
+    <string name="sync_entry_title">Garage Server sync</string>
+    <string name="sync_entry_summary">Two-way sync with your self-hosted Garage Server</string>
+    <string name="sync_intro">Garage keeps working offline. When you\'re connected, changes from this phone, your other devices and the Garage Server website are merged. If two devices change the same record, the newest edit wins and the other version is kept in the conflict log.</string>
+    <string name="sync_server_url">Server URL</string>
+    <string name="sync_username">Username</string>
+    <string name="sync_app_password">App password</string>
+    <string name="sync_device_name">Device name</string>
+    <string name="sync_test">Test connection</string>
+    <string name="sync_test_ok">Connected to Garage Server</string>
+    <string name="sync_saved">Saved</string>
+    <string name="sync_http_warning">Use HTTPS, unless the server is on your home network or Tailscale.</string>
+    <string name="sync_enable">Sync automatically</string>
+    <string name="sync_enable_summary">Every 15 minutes and when the app starts</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_status_never">Never synced</string>
+    <string name="sync_status_running">Syncing…</string>
+    <string name="sync_status_ok">Last sync %1$s</string>
+    <string name="sync_status_failed">Sync failed: %1$s</string>
+    <string name="sync_pending">Changes waiting: %1$d</string>
+    <string name="sync_clock_warning">This phone\'s clock differs from the server\'s by %1$d min. Fix the time so the newest edit wins.</string>
+    <string name="sync_deletes_confirm">Sync the deletions</string>
+    <string name="sync_deletes_confirm_summary">Many records were deleted on this phone. Tap to send these deletions to the server.</string>
+    <string name="sync_conflicts">Conflict log</string>
+    <string name="sync_conflicts_load">Load conflict log</string>
+    <string name="sync_conflicts_empty">No conflicts yet.</string>
+    <string name="sync_conflict_kept">%1$s kept · %2$s overwritten</string>
+    <string name="sync_conflict_deleted">deleted</string>
+    <string name="sync_setup_first">Save the server settings first.</string>
+</resources>

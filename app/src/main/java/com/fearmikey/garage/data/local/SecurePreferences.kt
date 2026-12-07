@@ -24,6 +24,7 @@ internal object SecurePreferences {
     /** Files opened through this helper; excluded from device transfer in data_extraction_rules.xml. */
     const val LUBELOGGER_CREDENTIALS = "lubelogger_credentials"
     const val CLOUD_BACKUP_SECURE_PREFS = "cloud_backup_secure_prefs"
+    const val GARAGE_SERVER_SYNC_SECURE_PREFS = "garage_server_sync_secure_prefs"
 
     fun open(context: Context, name: String): SharedPreferences =
         try {
