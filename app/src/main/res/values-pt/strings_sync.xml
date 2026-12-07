@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Sincronização com o Garage Server</string>
+    <string name="sync_entry_summary">Sincronização bidirecional com o seu Garage Server auto-hospedado</string>
+    <string name="sync_intro">O Garage continua funcionando offline. Quando você se conecta, as alterações deste telefone, dos seus outros dispositivos e do site do Garage Server são mescladas. Se dois dispositivos alterarem o mesmo registro, vence a edição mais recente e a outra versão fica no registro de conflitos.</string>
+    <string name="sync_server_url">URL do servidor</string>
+    <string name="sync_username">Usuário</string>
+    <string name="sync_app_password">Senha de aplicativo</string>
+    <string name="sync_device_name">Nome do dispositivo</string>
+    <string name="sync_test">Testar conexão</string>
+    <string name="sync_test_ok">Conectado ao Garage Server</string>
+    <string name="sync_saved">Salvo</string>
+    <string name="sync_http_warning">Use HTTPS, a menos que o servidor esteja na sua rede doméstica ou no Tailscale.</string>
+    <string name="sync_enable">Sincronizar automaticamente</string>
+    <string name="sync_enable_summary">A cada 15 minutos e ao abrir o app</string>
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="sync_status_never">Nunca sincronizado</string>
+    <string name="sync_status_running">Sincronizando…</string>
+    <string name="sync_status_ok">Última sincronização: %1$s</string>
+    <string name="sync_status_failed">Falha na sincronização: %1$s</string>
+    <string name="sync_pending">%1$d alterações pendentes</string>
+    <string name="sync_clock_warning">O relógio deste telefone está %1$d minutos diferente do servidor. Acerte a hora para que a edição mais recente vença.</string>
+    <string name="sync_deletes_confirm">Sincronizar as exclusões</string>
+    <string name="sync_deletes_confirm_summary">Muitos registros foram excluídos neste telefone. Toque para enviar essas exclusões ao servidor.</string>
+    <string name="sync_conflicts">Registro de conflitos</string>
+    <string name="sync_conflicts_load">Carregar registro de conflitos</string>
+    <string name="sync_conflicts_empty">Nenhum conflito ainda.</string>
+    <string name="sync_conflict_kept">%1$s mantido · %2$s sobrescrito</string>
+    <string name="sync_conflict_deleted">excluído</string>
+    <string name="sync_setup_first">Salve primeiro as configurações do servidor.</string>
+</resources>

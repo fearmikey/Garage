@@ -406,14 +406,25 @@
       ]
     },
     "garage_server_sync": {
-      "description": "Two-way sync with a self-hosted Garage Server (design: Garage-Server docs/SYNC-DESIGN.md). Foundation (DB v39 -> v40, MIGRATION_39_40): every synced table has uuid + updatedAt columns, filled in by SQLite triggers that SyncSchema generates (no DAO changes). Inserts/updates are queued in sync_outbox (with the base version for conflict detection); deletes, including FK cascades, write sync_tombstones. REPLACE inserts keep their uuid via sync_stash. Triggers skip while sync_state.applying = '1' (the sync engine writing server data). SyncDatabaseCallback re-creates the bookkeeping tables and triggers on create and on every open. lubelogger_pending_deletes is device-local and not synced. BackupRepository.clearAllData resets the sync tables so 'Delete all data' never wipes the server. Trigger bodies must not use INSERT OR IGNORE/REPLACE (the outer statement's conflict policy, e.g. Room's UPDATE OR ABORT, overrides it).",
+      "description": "Two-way sync with a self-hosted Garage Server (design: Garage-Server docs/SYNC-DESIGN.md). Foundation (DB v39 -> v40, MIGRATION_39_40): every synced table has uuid + updatedAt columns, filled in by SQLite triggers that SyncSchema generates (no DAO changes). Inserts/updates are queued in sync_outbox (with the base version for conflict detection); deletes, including FK cascades, write sync_tombstones. REPLACE inserts keep their uuid via sync_stash. Triggers skip while sync_state.applying = '1' (the sync engine writing server data). SyncDatabaseCallback re-creates the bookkeeping tables and triggers on create and on every open. lubelogger_pending_deletes is device-local and not synced. BackupRepository.clearAllData resets the sync tables so 'Delete all data' never wipes the server. Trigger bodies must not use INSERT OR IGNORE/REPLACE (the outer statement's conflict policy, e.g. Room's UPDATE OR ABORT, overrides it). Client: GarageSyncRepository runs one cycle (info -> upload missing files -> push outbox in batches of 500, adopting the server's version for 'stale' or clamped results -> pull /changes after the cursor stored in sync_state -> download missing files). GarageSyncEngine does the raw-SQL side (PRAGMA table_info driven, vehicleUuid <-> vehicleId, applying flag) inside Room's runInTransaction so open screens refresh. SyncWire maps rows <-> JSON and finds referenced files. GarageSyncApi = OkHttp client for /api/sync/v1 (Basic auth with an app password). GarageSyncWorker/GarageSyncScheduler: periodic 15 min + once at app start (GarageApplication). Settings > Data, Backup & Sync > Garage Server sync (GarageSyncScreen/ViewModel): URL, username, app password (SecurePreferences garage_server_sync_secure_prefs), device name, test, enable, sync now, status, clock-skew warning, mass-delete confirmation, conflict log from the server. Device id lives in the garage_server_sync DataStore (excluded from device transfer). 'Delete all data' leaves a 'cleared' flag that turns sync off instead of pulling everything back. Strings in strings_sync.xml (all locales).",
       "logic": [
         "app/src/main/java/com/fearmikey/garage/data/local/SyncSchema.kt",
-        "app/src/main/java/com/fearmikey/garage/data/local/Migrations.kt"
+        "app/src/main/java/com/fearmikey/garage/data/local/Migrations.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/GarageSyncRepository.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/GarageSyncEngine.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/SyncWire.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/GarageSyncApi.kt",
+        "app/src/main/java/com/fearmikey/garage/data/sync/GarageSyncPreferences.kt",
+        "app/src/main/java/com/fearmikey/garage/notification/GarageSyncWorker.kt"
       ],
       "tests": [
         "app/src/test/java/com/fearmikey/garage/data/local/SyncSchemaTest.kt",
-        "app/src/androidTest/java/com/fearmikey/garage/data/local/SyncMigrationTest.kt"
+        "app/src/androidTest/java/com/fearmikey/garage/data/local/SyncMigrationTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/SyncWireTest.kt"
+      ],
+      "ui": [
+        "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncScreen.kt",
+        "app/src/main/java/com/fearmikey/garage/ui/settings/GarageSyncViewModel.kt"
       ]
     }
   },

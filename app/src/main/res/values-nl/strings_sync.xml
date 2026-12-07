@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Garage Server-synchronisatie</string>
+    <string name="sync_entry_summary">Tweerichtingssynchronisatie met je eigen Garage Server</string>
+    <string name="sync_intro">Garage blijft offline werken. Zodra je verbonden bent, worden wijzigingen van deze telefoon, je andere apparaten en de Garage Server-website samengevoegd. Als twee apparaten hetzelfde record wijzigen, wint de nieuwste wijziging en komt de andere versie in het conflictlogboek.</string>
+    <string name="sync_server_url">Server-URL</string>
+    <string name="sync_username">Gebruikersnaam</string>
+    <string name="sync_app_password">App-wachtwoord</string>
+    <string name="sync_device_name">Apparaatnaam</string>
+    <string name="sync_test">Verbinding testen</string>
+    <string name="sync_test_ok">Verbonden met Garage Server</string>
+    <string name="sync_saved">Opgeslagen</string>
+    <string name="sync_http_warning">Gebruik HTTPS, tenzij de server in je thuisnetwerk of op Tailscale staat.</string>
+    <string name="sync_enable">Automatisch synchroniseren</string>
+    <string name="sync_enable_summary">Elke 15 minuten en bij het starten van de app</string>
+    <string name="sync_now">Nu synchroniseren</string>
+    <string name="sync_status_never">Nooit gesynchroniseerd</string>
+    <string name="sync_status_running">Synchroniseren…</string>
+    <string name="sync_status_ok">Laatst gesynchroniseerd: %1$s</string>
+    <string name="sync_status_failed">Synchronisatie mislukt: %1$s</string>
+    <string name="sync_pending">%1$d wijzigingen wachten</string>
+    <string name="sync_clock_warning">De klok van deze telefoon wijkt %1$d minuten af van die van de server. Zet de tijd goed zodat de nieuwste wijziging wint.</string>
+    <string name="sync_deletes_confirm">Verwijderingen synchroniseren</string>
+    <string name="sync_deletes_confirm_summary">Er zijn veel records verwijderd op deze telefoon. Tik om deze verwijderingen naar de server te sturen.</string>
+    <string name="sync_conflicts">Conflictlogboek</string>
+    <string name="sync_conflicts_load">Conflictlogboek laden</string>
+    <string name="sync_conflicts_empty">Nog geen conflicten.</string>
+    <string name="sync_conflict_kept">%1$s behouden · %2$s overschreven</string>
+    <string name="sync_conflict_deleted">verwijderd</string>
+    <string name="sync_setup_first">Sla eerst de serverinstellingen op.</string>
+</resources>

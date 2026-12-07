@@ -22,6 +22,7 @@ object Destinations {
     const val SETTINGS_REMINDERS = "settings/reminders"
     const val SETTINGS_BACKUP = "settings/backup"
     const val SETTINGS_IMPORT = "settings/import"
+    const val SETTINGS_GARAGE_SYNC = "settings/garage_sync"
     const val LUBE_LOGGER_DUPLICATES = "lubelogger_duplicates"
 
     const val VEHICLE_ID_ARG = "vehicleId"

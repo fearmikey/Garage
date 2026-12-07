@@ -55,6 +55,7 @@ fun BackupSettingsScreen(
     onBack: () -> Unit,
     onOpenDuplicates: () -> Unit = {},
     onOpenImport: () -> Unit = {},
+    onOpenGarageSync: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -219,6 +220,16 @@ fun BackupSettingsScreen(
 
             item {
                 SettingsCategoryHeader(stringResource(R.string.backup_header_integrations))
+            }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.sync_entry_title)) },
+                    supportingContent = { Text(stringResource(R.string.sync_entry_summary)) },
+                    leadingContent = { Icon(Icons.Filled.CloudSync, contentDescription = null) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenGarageSync() },
+                )
             }
             item {
                 LubeLoggerStatusItem(

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Garage Server eşitleme</string>
+    <string name="sync_entry_summary">Kendi barındırdığınız Garage Server ile iki yönlü eşitleme</string>
+    <string name="sync_intro">Garage çevrimdışı çalışmaya devam eder. Bağlandığınızda bu telefondaki, diğer cihazlarınızdaki ve Garage Server web sitesindeki değişiklikler birleştirilir. İki cihaz aynı kaydı değiştirirse en yeni düzenleme kazanır ve diğer sürüm çakışma günlüğünde saklanır.</string>
+    <string name="sync_server_url">Sunucu URL\'si</string>
+    <string name="sync_username">Kullanıcı adı</string>
+    <string name="sync_app_password">Uygulama şifresi</string>
+    <string name="sync_device_name">Cihaz adı</string>
+    <string name="sync_test">Bağlantıyı test et</string>
+    <string name="sync_test_ok">Garage Server\'a bağlanıldı</string>
+    <string name="sync_saved">Kaydedildi</string>
+    <string name="sync_http_warning">Sunucu ev ağınızda veya Tailscale\'de değilse HTTPS kullanın.</string>
+    <string name="sync_enable">Otomatik eşitle</string>
+    <string name="sync_enable_summary">15 dakikada bir ve uygulama açıldığında</string>
+    <string name="sync_now">Şimdi eşitle</string>
+    <string name="sync_status_never">Hiç eşitlenmedi</string>
+    <string name="sync_status_running">Eşitleniyor…</string>
+    <string name="sync_status_ok">Son eşitleme: %1$s</string>
+    <string name="sync_status_failed">Eşitleme başarısız: %1$s</string>
+    <string name="sync_pending">Bekleyen değişiklik: %1$d</string>
+    <string name="sync_clock_warning">Bu telefonun saati sunucudan %1$d dakika farklı. En yeni düzenlemenin kazanması için saati düzeltin.</string>
+    <string name="sync_deletes_confirm">Silmeleri eşitle</string>
+    <string name="sync_deletes_confirm_summary">Bu telefonda çok sayıda kayıt silindi. Bu silmeleri sunucuya göndermek için dokunun.</string>
+    <string name="sync_conflicts">Çakışma günlüğü</string>
+    <string name="sync_conflicts_load">Çakışma günlüğünü yükle</string>
+    <string name="sync_conflicts_empty">Henüz çakışma yok.</string>
+    <string name="sync_conflict_kept">Korunan: %1$s · üzerine yazılan: %2$s</string>
+    <string name="sync_conflict_deleted">silindi</string>
+    <string name="sync_setup_first">Önce sunucu ayarlarını kaydedin.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Synchronizace s Garage Server</string>
+    <string name="sync_entry_summary">Obousměrná synchronizace s vlastním serverem Garage Server</string>
+    <string name="sync_intro">Garage dál funguje offline. Po připojení se sloučí změny z tohoto telefonu, ostatních zařízení a webu Garage Server. Pokud dvě zařízení změní stejný záznam, vyhraje nejnovější úprava a druhá verze zůstane v protokolu konfliktů.</string>
+    <string name="sync_server_url">Adresa serveru</string>
+    <string name="sync_username">Uživatelské jméno</string>
+    <string name="sync_app_password">Heslo aplikace</string>
+    <string name="sync_device_name">Název zařízení</string>
+    <string name="sync_test">Otestovat připojení</string>
+    <string name="sync_test_ok">Připojeno ke Garage Server</string>
+    <string name="sync_saved">Uloženo</string>
+    <string name="sync_http_warning">Používejte HTTPS, pokud server není v domácí síti nebo v Tailscale.</string>
+    <string name="sync_enable">Synchronizovat automaticky</string>
+    <string name="sync_enable_summary">Každých 15 minut a při spuštění aplikace</string>
+    <string name="sync_now">Synchronizovat nyní</string>
+    <string name="sync_status_never">Zatím nesynchronizováno</string>
+    <string name="sync_status_running">Synchronizace…</string>
+    <string name="sync_status_ok">Poslední synchronizace: %1$s</string>
+    <string name="sync_status_failed">Synchronizace selhala: %1$s</string>
+    <string name="sync_pending">Čekající změny: %1$d</string>
+    <string name="sync_clock_warning">Hodiny tohoto telefonu se od serveru liší o %1$d min. Opravte čas, aby vyhrála nejnovější úprava.</string>
+    <string name="sync_deletes_confirm">Synchronizovat smazání</string>
+    <string name="sync_deletes_confirm_summary">V tomto telefonu bylo smazáno mnoho záznamů. Klepnutím odešlete tato smazání na server.</string>
+    <string name="sync_conflicts">Protokol konfliktů</string>
+    <string name="sync_conflicts_load">Načíst protokol konfliktů</string>
+    <string name="sync_conflicts_empty">Zatím žádné konflikty.</string>
+    <string name="sync_conflict_kept">Ponecháno: %1$s · přepsáno: %2$s</string>
+    <string name="sync_conflict_deleted">smazáno</string>
+    <string name="sync_setup_first">Nejdřív uložte nastavení serveru.</string>
+</resources>

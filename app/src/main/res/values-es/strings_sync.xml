@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Sincronización con Garage Server</string>
+    <string name="sync_entry_summary">Sincronización bidireccional con tu Garage Server autoalojado</string>
+    <string name="sync_intro">Garage sigue funcionando sin conexión. Cuando te conectas, se combinan los cambios de este teléfono, de tus otros dispositivos y del sitio web de Garage Server. Si dos dispositivos cambian el mismo registro, gana la edición más reciente y la otra versión se guarda en el registro de conflictos.</string>
+    <string name="sync_server_url">URL del servidor</string>
+    <string name="sync_username">Usuario</string>
+    <string name="sync_app_password">Contraseña de aplicación</string>
+    <string name="sync_device_name">Nombre del dispositivo</string>
+    <string name="sync_test">Probar conexión</string>
+    <string name="sync_test_ok">Conectado a Garage Server</string>
+    <string name="sync_saved">Guardado</string>
+    <string name="sync_http_warning">Usa HTTPS, salvo que el servidor esté en tu red doméstica o en Tailscale.</string>
+    <string name="sync_enable">Sincronizar automáticamente</string>
+    <string name="sync_enable_summary">Cada 15 minutos y al abrir la app</string>
+    <string name="sync_now">Sincronizar ahora</string>
+    <string name="sync_status_never">Nunca sincronizado</string>
+    <string name="sync_status_running">Sincronizando…</string>
+    <string name="sync_status_ok">Última sincronización: %1$s</string>
+    <string name="sync_status_failed">Error al sincronizar: %1$s</string>
+    <string name="sync_pending">%1$d cambios pendientes</string>
+    <string name="sync_clock_warning">El reloj de este teléfono difiere %1$d minutos de la hora del servidor. Corrige la hora para que gane la edición más reciente.</string>
+    <string name="sync_deletes_confirm">Sincronizar las eliminaciones</string>
+    <string name="sync_deletes_confirm_summary">Se eliminaron muchos registros en este teléfono. Toca para enviar estas eliminaciones al servidor.</string>
+    <string name="sync_conflicts">Registro de conflictos</string>
+    <string name="sync_conflicts_load">Cargar registro de conflictos</string>
+    <string name="sync_conflicts_empty">Todavía no hay conflictos.</string>
+    <string name="sync_conflict_kept">%1$s conservado · %2$s sobrescrito</string>
+    <string name="sync_conflict_deleted">eliminado</string>
+    <string name="sync_setup_first">Guarda primero la configuración del servidor.</string>
+</resources>
