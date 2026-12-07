@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebDAV backups pause while Garage Server sync is on for the same server -->
+    <string name="webdav_paused_for_sync_short">Garage Server eşitlemesi açıkken duraklatıldı</string>
+    <string name="webdav_paused_for_sync">Garage Server eşitlemesi bu sunucu için açık, yani verileriniz zaten orada. Bu sunucuya yedekleme duraklatıldı ve eşitlemeyi kapattığınızda yeniden başlar. Yerel yedeklemeler çalışmaya devam eder.</string>
+</resources>

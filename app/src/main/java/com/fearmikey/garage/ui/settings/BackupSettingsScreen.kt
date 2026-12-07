@@ -185,6 +185,16 @@ fun BackupSettingsScreen(
                 )
             }
             val webDavConfigured = uiState.webdavUrl.isNotBlank() && uiState.webdavUsername.isNotBlank()
+            if (webDavConfigured && uiState.webdavPausedForSync) {
+                item {
+                    Text(
+                        stringResource(R.string.webdav_paused_for_sync),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    )
+                }
+            }
             if (webDavConfigured) {
                 item {
                     ListItem(
@@ -202,7 +212,7 @@ fun BackupSettingsScreen(
                     )
                 }
                 item {
-                    val cloudSyncReady = uiState.cloudSyncEnabled && uiState.webdavPasswordSet
+                    val cloudSyncReady = uiState.cloudSyncEnabled && uiState.webdavPasswordSet && !uiState.webdavPausedForSync
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.backup_webdav_now)) },
                         supportingContent = { Text(stringResource(R.string.backup_webdav_now_summary)) },

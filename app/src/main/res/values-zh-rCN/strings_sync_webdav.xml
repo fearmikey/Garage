@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebDAV backups pause while Garage Server sync is on for the same server -->
+    <string name="webdav_paused_for_sync_short">Garage Server 同步开启期间已暂停</string>
+    <string name="webdav_paused_for_sync">此服务器已开启 Garage Server 同步，因此它已经有你的数据。向它的备份已暂停，关闭同步后会重新开始。本地备份继续运行。</string>
+</resources>

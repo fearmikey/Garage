@@ -3,6 +3,8 @@ package com.fearmikey.garage.data.repository
 import android.content.Context
 import com.fearmikey.garage.R
 import com.fearmikey.garage.data.local.CloudBackupPreferencesManager
+import com.fearmikey.garage.data.sync.GarageSyncPreferences
+import com.fearmikey.garage.data.sync.WebDavSyncOverlap
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -31,6 +33,8 @@ open class WebDavBackupRepository @Inject constructor(
     private val backupRepository: BackupRepository,
     private val cloudBackupPreferencesManager: CloudBackupPreferencesManager,
     baseClient: OkHttpClient,
+    /** Null only in tests that don't care about Garage Server sync. */
+    private val garageSyncPreferences: GarageSyncPreferences? = null,
 ) {
 
     // Backup zips can be large, so allow longer reads/writes than the shared default.
@@ -40,7 +44,16 @@ open class WebDavBackupRepository @Inject constructor(
         .writeTimeout(60, TimeUnit.SECONDS)
         .build()
 
+    /** WebDAV backups pause while Garage Server sync is on for the same server ([WebDavSyncOverlap]). */
+    open suspend fun pausedForGarageSync(): Boolean {
+        val sync = garageSyncPreferences?.current() ?: return false
+        return WebDavSyncOverlap.paused(sync, cloudBackupPreferencesManager.webdavUrl.first())
+    }
+
     open suspend fun syncNow(): BackupResult = withContext(Dispatchers.IO) {
+        if (pausedForGarageSync()) {
+            return@withContext BackupResult.Failure(context.getString(R.string.webdav_paused_for_sync_short), retryable = false)
+        }
         val enabled = cloudBackupPreferencesManager.cloudSyncEnabled.first()
         val url = cloudBackupPreferencesManager.webdavUrl.first()
         val username = cloudBackupPreferencesManager.webdavUsername.first()

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebDAV backups pause while Garage Server sync is on for the same server -->
+    <string name="webdav_paused_for_sync_short">Garage Server ہم آہنگی آن ہونے تک موقوف</string>
+    <string name="webdav_paused_for_sync">اس سرور کے لیے Garage Server ہم آہنگی آن ہے، اس لیے آپ کا ڈیٹا پہلے ہی اس پر موجود ہے۔ اس پر بیک اپ موقوف ہیں اور ہم آہنگی بند کرنے پر دوبارہ شروع ہو جائیں گے۔ مقامی بیک اپ چلتے رہیں گے۔</string>
+</resources>
