@@ -41,6 +41,7 @@ data class AppCurrency(
         val KRW = AppCurrency("KRW", "₩", "South Korean Won")
         val TRY = AppCurrency("TRY", "₺", "Turkish Lira")
         val PHP = AppCurrency("PHP", "₱", "Philippine Peso")
+        val IDR = AppCurrency("IDR", "Rp", "Indonesian Rupiah")
         val CZK = AppCurrency("CZK", "Kč", "Czech Koruna")
         val HUF = AppCurrency("HUF", "Ft", "Hungarian Forint")
         val ILS = AppCurrency("ILS", "₪", "Israeli Shekel")
@@ -51,7 +52,7 @@ data class AppCurrency(
         val SUPPORTED_CURRENCIES = listOf(
             USD, EUR, GBP, CAD, AUD, JPY, CNY, INR, PKR, CHF, BRL, MXN,
             SEK, NOK, DKK, PLN, NZD, SGD, HKD, ZAR, KRW, TRY,
-            PHP, CZK, HUF, ILS, THB, AED, SAR
+            PHP, IDR, CZK, HUF, ILS, THB, AED, SAR
         )
 
         fun fromCode(code: String?): AppCurrency {
