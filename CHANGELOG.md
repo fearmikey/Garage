@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Added
+
+* **Indonesian Rupiah:** IDR (Rp) is now in the currency picker.
+
 ## [1.5.1] - 2026-11-30
 
 ### Fixed
