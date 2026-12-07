@@ -1,5 +1,6 @@
 package com.fearmikey.garage.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -19,7 +20,7 @@ enum class TripCategory {
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("vehicleId")]
+    indices = [Index("uuid"), Index("vehicleId")]
 )
 data class TripRecord(
     @PrimaryKey(autoGenerate = true)
@@ -35,5 +36,11 @@ data class TripRecord(
     val tollExpense: Double,
     val parkingExpense: Double,
     val notes: String,
-    val isReimbursed: Boolean
+    val isReimbursed: Boolean,
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 )

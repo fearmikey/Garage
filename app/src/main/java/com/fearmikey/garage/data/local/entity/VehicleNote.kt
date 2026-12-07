@@ -20,7 +20,7 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("vehicleId")]
+    indices = [Index("uuid"), Index("vehicleId")]
 )
 data class VehicleNote(
     @PrimaryKey(autoGenerate = true)
@@ -34,4 +34,10 @@ data class VehicleNote(
     val lubeLoggerId: Int? = null,
     @ColumnInfo(defaultValue = "NULL")
     val lubeLoggerSyncHash: String? = null,
+    /** Sync key shared with Garage Server (see SyncSchema); filled in by database triggers. */
+    @ColumnInfo(defaultValue = "")
+    val uuid: String = "",
+    /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
+    @ColumnInfo(defaultValue = "0")
+    val updatedAt: Long = 0,
 )

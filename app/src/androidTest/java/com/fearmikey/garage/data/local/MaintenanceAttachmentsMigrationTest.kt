@@ -78,7 +78,8 @@ class MaintenanceAttachmentsMigrationTest {
 
     private fun SupportSQLiteDatabase.longFor(sql: String): Long = query(sql).use { it.moveToFirst(); it.getLong(0) }
 
-    private companion object {
+    internal companion object {
+        /** Also used by SyncMigrationTest to start from a real pre-sync database. */
         val V38_SCHEMA = listOf(
             "CREATE TABLE IF NOT EXISTS `vehicles` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `vin` TEXT NOT NULL, `year` INTEGER, `make` TEXT NOT NULL, `model` TEXT NOT NULL, `trim` TEXT NOT NULL, `imageUri` TEXT, `drivetrain` TEXT NOT NULL DEFAULT 'UNKNOWN', `imageOffsetY` REAL NOT NULL DEFAULT 0.0, `imageUri2` TEXT, `imageOffsetY2` REAL NOT NULL DEFAULT 0.0, `imageUri3` TEXT, `imageOffsetY3` REAL NOT NULL DEFAULT 0.0, `purchasedNew` INTEGER NOT NULL DEFAULT 0, `initialMileage` REAL, `themeColor` INTEGER, `vehicleType` TEXT NOT NULL DEFAULT 'CAR', `hiddenTabs` TEXT NOT NULL DEFAULT '')",
             "CREATE TABLE IF NOT EXISTS `maintenance_records` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `vehicleId` INTEGER NOT NULL, `date` INTEGER NOT NULL, `mileage` REAL NOT NULL, `description` TEXT NOT NULL, `cost` REAL NOT NULL, `category` TEXT NOT NULL, `taskName` TEXT, `receiptUri` TEXT, `isDeferred` INTEGER NOT NULL DEFAULT 0, `deferredMiles` REAL, `deferredMonths` INTEGER, `lubeLoggerId` INTEGER DEFAULT NULL, `lubeLoggerSyncHash` TEXT DEFAULT NULL, `lubeLoggerRecordType` TEXT DEFAULT NULL, FOREIGN KEY(`vehicleId`) REFERENCES `vehicles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",

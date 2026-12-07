@@ -1,5 +1,6 @@
 package com.fearmikey.garage.data.local
 
+import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
@@ -45,8 +46,33 @@ val MIGRATION_38_39: Migration = object : Migration(38, 39) {
     }
 }
 
+/**
+ * Garage Server sync (see [SyncSchema]): adds and backfills `uuid`/`updatedAt` on every synced
+ * table and creates the outbox/tombstone tables and the triggers that maintain them.
+ */
+val MIGRATION_39_40: Migration = object : Migration(39, 40) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        SyncSchema.migration39To40().forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
-val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39)
+val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40)
+
+/**
+ * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every
+ * open (idempotent), so a database restored from a backup always has the current triggers.
+ * Register on every [GarageDatabase] builder next to [ALL_MANUAL_MIGRATIONS].
+ */
+object SyncDatabaseCallback : RoomDatabase.Callback() {
+    override fun onCreate(db: SupportSQLiteDatabase) {
+        SyncSchema.setup().forEach(db::execSQL)
+    }
+
+    override fun onOpen(db: SupportSQLiteDatabase) {
+        SyncSchema.setup().forEach(db::execSQL)
+    }
+}
 
 /**
  * The v39 `attachments` value for a pre-v39 `receiptUri`, or null when the record had no receipt
