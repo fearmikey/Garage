@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Sincronizzazione Garage Server</string>
+    <string name="sync_entry_summary">Sincronizzazione bidirezionale con il tuo Garage Server self-hosted</string>
+    <string name="sync_intro">Garage continua a funzionare offline. Quando sei connesso, le modifiche da questo telefono, dagli altri dispositivi e dal sito di Garage Server vengono unite. Se due dispositivi modificano lo stesso record, vince la modifica più recente e l\'altra versione resta nel registro dei conflitti.</string>
+    <string name="sync_server_url">URL del server</string>
+    <string name="sync_username">Nome utente</string>
+    <string name="sync_app_password">Password app</string>
+    <string name="sync_device_name">Nome dispositivo</string>
+    <string name="sync_test">Prova connessione</string>
+    <string name="sync_test_ok">Connesso a Garage Server</string>
+    <string name="sync_saved">Salvato</string>
+    <string name="sync_http_warning">Usa HTTPS, a meno che il server non sia nella tua rete di casa o su Tailscale.</string>
+    <string name="sync_enable">Sincronizza automaticamente</string>
+    <string name="sync_enable_summary">Ogni 15 minuti e all\'avvio dell\'app</string>
+    <string name="sync_now">Sincronizza ora</string>
+    <string name="sync_status_never">Mai sincronizzato</string>
+    <string name="sync_status_running">Sincronizzazione…</string>
+    <string name="sync_status_ok">Ultima sincronizzazione: %1$s</string>
+    <string name="sync_status_failed">Sincronizzazione non riuscita: %1$s</string>
+    <string name="sync_pending">%1$d modifiche in attesa</string>
+    <string name="sync_clock_warning">L\'orologio di questo telefono differisce di %1$d minuti da quello del server. Correggi l\'ora perché vinca la modifica più recente.</string>
+    <string name="sync_deletes_confirm">Sincronizza le eliminazioni</string>
+    <string name="sync_deletes_confirm_summary">Su questo telefono sono stati eliminati molti record. Tocca per inviare queste eliminazioni al server.</string>
+    <string name="sync_conflicts">Registro dei conflitti</string>
+    <string name="sync_conflicts_load">Carica registro dei conflitti</string>
+    <string name="sync_conflicts_empty">Nessun conflitto finora.</string>
+    <string name="sync_conflict_kept">%1$s mantenuto · %2$s sovrascritto</string>
+    <string name="sync_conflict_deleted">eliminato</string>
+    <string name="sync_setup_first">Salva prima le impostazioni del server.</string>
+</resources>

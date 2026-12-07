@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Garage Server ہم آہنگی</string>
+    <string name="sync_entry_summary">اپنے خود میزبان Garage Server کے ساتھ دو طرفہ ہم آہنگی</string>
+    <string name="sync_intro">Garage آف لائن کام کرتا رہتا ہے۔ جڑنے پر اس فون، آپ کے دوسرے آلات اور Garage Server ویب سائٹ کی تبدیلیاں ملا دی جاتی ہیں۔ اگر دو آلات ایک ہی ریکارڈ بدلیں تو سب سے نئی ترمیم جیتتی ہے اور دوسرا ورژن تنازعات کے لاگ میں محفوظ رہتا ہے۔</string>
+    <string name="sync_server_url">سرور URL</string>
+    <string name="sync_username">صارف نام</string>
+    <string name="sync_app_password">ایپ پاس ورڈ</string>
+    <string name="sync_device_name">آلے کا نام</string>
+    <string name="sync_test">کنکشن جانچیں</string>
+    <string name="sync_test_ok">Garage Server سے منسلک</string>
+    <string name="sync_saved">محفوظ ہو گیا</string>
+    <string name="sync_http_warning">HTTPS استعمال کریں، جب تک سرور آپ کے گھریلو نیٹ ورک یا Tailscale پر نہ ہو۔</string>
+    <string name="sync_enable">خودکار ہم آہنگی</string>
+    <string name="sync_enable_summary">ہر 15 منٹ اور ایپ شروع ہونے پر</string>
+    <string name="sync_now">ابھی ہم آہنگ کریں</string>
+    <string name="sync_status_never">کبھی ہم آہنگ نہیں ہوا</string>
+    <string name="sync_status_running">ہم آہنگ ہو رہا ہے…</string>
+    <string name="sync_status_ok">آخری ہم آہنگی: %1$s</string>
+    <string name="sync_status_failed">ہم آہنگی ناکام: %1$s</string>
+    <string name="sync_pending">%1$d تبدیلیاں منتظر</string>
+    <string name="sync_clock_warning">اس فون کی گھڑی سرور سے %1$d منٹ مختلف ہے۔ وقت درست کریں تاکہ سب سے نئی ترمیم جیتے۔</string>
+    <string name="sync_deletes_confirm">حذف شدہ ریکارڈ ہم آہنگ کریں</string>
+    <string name="sync_deletes_confirm_summary">اس فون پر بہت سے ریکارڈ حذف کیے گئے۔ یہ حذف سرور پر بھیجنے کے لیے تھپتھپائیں۔</string>
+    <string name="sync_conflicts">تنازعات کا لاگ</string>
+    <string name="sync_conflicts_load">تنازعات کا لاگ لوڈ کریں</string>
+    <string name="sync_conflicts_empty">ابھی تک کوئی تنازع نہیں۔</string>
+    <string name="sync_conflict_kept">%1$s برقرار · %2$s اوور رائٹ</string>
+    <string name="sync_conflict_deleted">حذف شدہ</string>
+    <string name="sync_setup_first">پہلے سرور کی ترتیبات محفوظ کریں۔</string>
+</resources>

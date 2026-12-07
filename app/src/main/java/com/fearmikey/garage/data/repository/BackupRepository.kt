@@ -318,6 +318,8 @@ class BackupRepository @Inject constructor(
                 execSQL("DELETE FROM sync_outbox WHERE 1")
                 execSQL("DELETE FROM sync_tombstones WHERE 1")
                 execSQL("DELETE FROM sync_state WHERE 1")
+                // Tells Garage Server sync to switch itself off instead of pulling everything back.
+                execSQL("INSERT INTO sync_state (k, v) VALUES ('cleared', '1')")
             }
             imageStorageManager.imagesDir.listFiles()?.forEach { file ->
                 file.delete()

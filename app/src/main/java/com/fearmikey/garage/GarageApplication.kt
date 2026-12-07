@@ -5,8 +5,10 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.fearmikey.garage.data.local.CloudBackupPreferencesManager
 import com.fearmikey.garage.data.repository.AutoBackupManager
+import com.fearmikey.garage.data.sync.GarageSyncPreferences
 import com.fearmikey.garage.di.ApplicationScope
 import com.fearmikey.garage.notification.CloudBackupScheduler
+import com.fearmikey.garage.notification.GarageSyncScheduler
 import com.fearmikey.garage.notification.WorkScheduler
 import com.fearmikey.garage.ui.util.AppLanguage
 import dagger.hilt.android.HiltAndroidApp
@@ -35,6 +37,9 @@ class GarageApplication : Application(), Configuration.Provider {
     lateinit var autoBackupManager: AutoBackupManager
 
     @Inject
+    lateinit var garageSyncPreferences: GarageSyncPreferences
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
@@ -54,6 +59,10 @@ class GarageApplication : Application(), Configuration.Provider {
         applicationScope.launch {
             val cloudSyncEnabled = cloudBackupPreferencesManager.cloudSyncEnabled.first()
             CloudBackupScheduler.scheduleOrCancel(this@GarageApplication, enabled = cloudSyncEnabled)
+            val garageSync = garageSyncPreferences.current()
+            val syncOn = garageSync.enabled && garageSync.configured
+            GarageSyncScheduler.scheduleOrCancel(this@GarageApplication, enabled = syncOn)
+            if (syncOn) GarageSyncScheduler.syncSoon(this@GarageApplication)
         }
     }
 

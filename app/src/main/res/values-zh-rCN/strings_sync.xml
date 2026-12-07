@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Garage Server 同步</string>
+    <string name="sync_entry_summary">与你自托管的 Garage Server 双向同步</string>
+    <string name="sync_intro">Garage 仍可离线使用。联网后，此手机、你的其他设备和 Garage Server 网站上的更改会合并。如果两台设备修改了同一条记录，以最新的修改为准，另一个版本会保存在冲突日志中。</string>
+    <string name="sync_server_url">服务器地址</string>
+    <string name="sync_username">用户名</string>
+    <string name="sync_app_password">应用密码</string>
+    <string name="sync_device_name">设备名称</string>
+    <string name="sync_test">测试连接</string>
+    <string name="sync_test_ok">已连接到 Garage Server</string>
+    <string name="sync_saved">已保存</string>
+    <string name="sync_http_warning">请使用 HTTPS，除非服务器在你的家庭网络或 Tailscale 中。</string>
+    <string name="sync_enable">自动同步</string>
+    <string name="sync_enable_summary">每 15 分钟一次，以及应用启动时</string>
+    <string name="sync_now">立即同步</string>
+    <string name="sync_status_never">从未同步</string>
+    <string name="sync_status_running">正在同步…</string>
+    <string name="sync_status_ok">上次同步：%1$s</string>
+    <string name="sync_status_failed">同步失败：%1$s</string>
+    <string name="sync_pending">%1$d 项更改待同步</string>
+    <string name="sync_clock_warning">此手机的时钟与服务器相差 %1$d 分钟。请校准时间，以便最新的修改生效。</string>
+    <string name="sync_deletes_confirm">同步删除</string>
+    <string name="sync_deletes_confirm_summary">此手机上删除了大量记录。点按以将这些删除发送到服务器。</string>
+    <string name="sync_conflicts">冲突日志</string>
+    <string name="sync_conflicts_load">加载冲突日志</string>
+    <string name="sync_conflicts_empty">暂无冲突。</string>
+    <string name="sync_conflict_kept">保留：%1$s · 覆盖：%2$s</string>
+    <string name="sync_conflict_deleted">已删除</string>
+    <string name="sync_setup_first">请先保存服务器设置。</string>
+</resources>

@@ -32,6 +32,7 @@ import com.fearmikey.garage.ui.maintenance.export.MaintenanceExportScreen
 import com.fearmikey.garage.ui.knowledge.VehicleKnowledgeScreen
 import com.fearmikey.garage.ui.settings.AppearanceSettingsScreen
 import com.fearmikey.garage.ui.settings.BackupSettingsScreen
+import com.fearmikey.garage.ui.settings.GarageSyncScreen
 import com.fearmikey.garage.ui.settings.importer.DataImportScreen
 import com.fearmikey.garage.ui.settings.LubeLoggerDuplicatesScreen
 import com.fearmikey.garage.ui.settings.RemindersSettingsScreen
@@ -239,6 +240,12 @@ fun GarageNavHost(
                     onBack = { navController.popBackStack() },
                     onOpenDuplicates = { navController.navigate(Destinations.LUBE_LOGGER_DUPLICATES) },
                     onOpenImport = { navController.navigate(Destinations.SETTINGS_IMPORT) },
+                    onOpenGarageSync = { navController.navigate(Destinations.SETTINGS_GARAGE_SYNC) },
+                )
+            }
+            composable(Destinations.SETTINGS_GARAGE_SYNC) {
+                GarageSyncScreen(
+                    onBack = { navController.popBackStack() },
                 )
             }
             composable(Destinations.SETTINGS_IMPORT) {

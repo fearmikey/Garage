@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_entry_title">Synchronizacja z Garage Server</string>
+    <string name="sync_entry_summary">Dwukierunkowa synchronizacja z własnym serwerem Garage Server</string>
+    <string name="sync_intro">Garage nadal działa offline. Po połączeniu zmiany z tego telefonu, innych urządzeń i strony Garage Server są scalane. Jeśli dwa urządzenia zmienią ten sam wpis, wygrywa najnowsza zmiana, a druga wersja trafia do dziennika konfliktów.</string>
+    <string name="sync_server_url">Adres serwera</string>
+    <string name="sync_username">Nazwa użytkownika</string>
+    <string name="sync_app_password">Hasło aplikacji</string>
+    <string name="sync_device_name">Nazwa urządzenia</string>
+    <string name="sync_test">Testuj połączenie</string>
+    <string name="sync_test_ok">Połączono z Garage Server</string>
+    <string name="sync_saved">Zapisano</string>
+    <string name="sync_http_warning">Używaj HTTPS, chyba że serwer jest w sieci domowej lub w Tailscale.</string>
+    <string name="sync_enable">Synchronizuj automatycznie</string>
+    <string name="sync_enable_summary">Co 15 minut i przy uruchomieniu aplikacji</string>
+    <string name="sync_now">Synchronizuj teraz</string>
+    <string name="sync_status_never">Nigdy nie synchronizowano</string>
+    <string name="sync_status_running">Synchronizacja…</string>
+    <string name="sync_status_ok">Ostatnia synchronizacja: %1$s</string>
+    <string name="sync_status_failed">Synchronizacja nie powiodła się: %1$s</string>
+    <string name="sync_pending">Oczekujące zmiany: %1$d</string>
+    <string name="sync_clock_warning">Zegar tego telefonu różni się od zegara serwera o %1$d min. Popraw czas, aby wygrywała najnowsza zmiana.</string>
+    <string name="sync_deletes_confirm">Synchronizuj usunięcia</string>
+    <string name="sync_deletes_confirm_summary">Na tym telefonie usunięto wiele wpisów. Dotknij, aby wysłać te usunięcia na serwer.</string>
+    <string name="sync_conflicts">Dziennik konfliktów</string>
+    <string name="sync_conflicts_load">Wczytaj dziennik konfliktów</string>
+    <string name="sync_conflicts_empty">Brak konfliktów.</string>
+    <string name="sync_conflict_kept">Zachowano: %1$s · nadpisano: %2$s</string>
+    <string name="sync_conflict_deleted">usunięto</string>
+    <string name="sync_setup_first">Najpierw zapisz ustawienia serwera.</string>
+</resources>
