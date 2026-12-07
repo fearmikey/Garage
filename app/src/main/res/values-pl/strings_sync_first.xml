@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Telefon i serwer mają już dane</string>
+    <string name="sync_first_message">To pierwsza synchronizacja z tym serwerem, a oba mają wpisy. Jak je połączyć?</string>
+    <string name="sync_first_replace">Zastąp dane w telefonie</string>
+    <string name="sync_first_replace_summary">Zastąp: najpierw zapisuje kopię zapasową telefonu, potem telefon dostaje dane z serwera.</string>
+    <string name="sync_first_merge">Scal</string>
+    <string name="sync_first_merge_summary">Scal: zachowuje oba. Pojazdy i wpisy, które są po obu stronach, zostaną połączone, bez duplikatów.</string>
+    <string name="sync_first_cancel">Anuluj i wyłącz synchronizację</string>
+    <string name="sync_first_choose">Wybierz, jak zacząć synchronizację</string>
+    <string name="sync_first_choose_summary">Telefon i serwer mają już dane.</string>
+    <string name="sync_first_backing_up">Zapisywanie kopii zapasowej telefonu…</string>
+    <string name="sync_first_backup_failed">Kopia zapasowa nie powiodła się, nic nie zastąpiono: %1$s</string>
+</resources>

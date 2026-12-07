@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Hem telefonda hem sunucuda veri var</string>
+    <string name="sync_first_message">Bu sunucuyla ilk eşitleme ve ikisinde de kayıt var. Nasıl birleştirilsin?</string>
+    <string name="sync_first_replace">Telefondaki verileri değiştir</string>
+    <string name="sync_first_replace_summary">Değiştir: önce telefonun yedeğini kaydeder, sonra telefon sunucunun verilerini alır.</string>
+    <string name="sync_first_merge">Birleştir</string>
+    <string name="sync_first_merge_summary">Birleştir: ikisini de tutar. İki tarafta da olan araçlar ve kayıtlar çoğaltılmaz, birbirine bağlanır.</string>
+    <string name="sync_first_cancel">İptal et ve eşitlemeyi kapat</string>
+    <string name="sync_first_choose">Eşitlemenin nasıl başlayacağını seçin</string>
+    <string name="sync_first_choose_summary">Hem telefonda hem sunucuda veri var.</string>
+    <string name="sync_first_backing_up">Telefonun yedeği kaydediliyor…</string>
+    <string name="sync_first_backup_failed">Yedekleme başarısız oldu, hiçbir şey değiştirilmedi: %1$s</string>
+</resources>

@@ -30,6 +30,21 @@ sealed interface GarageSyncResult {
 
     /** Many deletions are queued (e.g. a bad restore): waits for the user to confirm in settings. */
     data class DeletesNeedConfirmation(val deletes: Int) : GarageSyncResult
+
+    /**
+     * First sync, and both this phone and the server have different data: waits for the user to
+     * pick [FirstSyncChoice] in settings. Nothing was changed on either side.
+     */
+    data class FirstSyncChoiceNeeded(val serverRecords: Int) : GarageSyncResult
+}
+
+/** How the first sync combines this phone's data with a server that already has data. */
+enum class FirstSyncChoice {
+    /** Delete this phone's synced data and download the server's (after a local backup). */
+    REPLACE,
+
+    /** Keep both; records that are the same on both sides are linked instead of duplicated. */
+    MERGE,
 }
 
 /**
@@ -71,10 +86,23 @@ class GarageSyncRepository @Inject constructor(
 
     suspend fun conflicts(): List<ConflictEntry> = withContext(Dispatchers.IO) { api()?.conflicts().orEmpty() }
 
-    suspend fun syncNow(): GarageSyncResult = withContext(Dispatchers.IO) {
+    /** Forgets the server cursor (the server address changed): the next sync is a first sync. */
+    fun resetCursor() = engine.reset()
+
+    /** True when this phone never finished a sync with the configured server. */
+    fun neverSynced(): Boolean = engine.cursor() == null
+
+    /**
+     * @param firstSyncChoice the user's answer to [GarageSyncResult.FirstSyncChoiceNeeded]; only
+     *   used when this is the first sync and both sides have data.
+     * @param background a scheduled run: while the first-sync question waits for the user it
+     *   returns at once instead of downloading the server's records again just to ask again.
+     */
+    suspend fun syncNow(firstSyncChoice: FirstSyncChoice? = null, background: Boolean = false): GarageSyncResult = withContext(Dispatchers.IO) {
         mutex.withLock {
             val s = preferences.current()
             if (!s.enabled || !s.configured) return@withLock GarageSyncResult.Failure("Garage Server sync is not set up.", retryable = false)
+            if (background && s.firstSyncChoicePending && engine.cursor() == null) return@withLock GarageSyncResult.FirstSyncChoiceNeeded(0)
             if (engine.consumeClearedFlag()) {
                 // "Delete all data" wiped this phone; syncing now would pull everything back.
                 preferences.setEnabled(false)
@@ -85,7 +113,11 @@ class GarageSyncRepository @Inject constructor(
             _running.value = true
             preferences.recordAttempt(System.currentTimeMillis())
             val result = try {
-                cycle(s, api()!!)
+                cycle(s, api()!!, firstSyncChoice)
+            } catch (e: MassDeleteRefusedException) {
+                // The server's guard caught it (its rule can be stricter than ours): ask the user.
+                Log.w(TAG, "Server refused ${e.deletes} deletions until confirmed")
+                GarageSyncResult.DeletesNeedConfirmation(e.deletes)
             } catch (e: Exception) {
                 Log.w(TAG, "Sync failed", e)
                 failure(e)
@@ -97,36 +129,53 @@ class GarageSyncRepository @Inject constructor(
                 is GarageSyncResult.DeletesNeedConfirmation -> preferences.recordFailure(
                     "${result.deletes} deletions are waiting. Confirm them in Garage Server sync settings.",
                 )
+                is GarageSyncResult.FirstSyncChoiceNeeded -> preferences.recordFailure(
+                    "This phone and the server both have data. Choose how to combine them in Garage Server sync settings.",
+                )
                 is GarageSyncResult.Success -> Unit
             }
+            preferences.setFirstSyncChoicePending(result is GarageSyncResult.FirstSyncChoiceNeeded)
             result
         }
     }
 
-    private suspend fun cycle(s: GarageSyncSettings, api: GarageSyncApi): GarageSyncResult {
+    private suspend fun cycle(s: GarageSyncSettings, api: GarageSyncApi, choice: FirstSyncChoice?): GarageSyncResult {
         val info = api.info()
         compatibilityProblem(info)?.let { return GarageSyncResult.Failure(it, retryable = false) }
         val skew = info.serverTime - System.currentTimeMillis()
-        val firstSync = engine.cursor() == null
+        var firstSync = engine.cursor() == null
+        var pushedCount = 0
+
+        // 0. First sync, and both sides have data: ask (docs/SYNC-DESIGN.md section 8).
+        if (firstSync && !info.empty && !engine.isEmpty()) {
+            val server = pullAll(api)
+            val local = engine.collectAll().map { it.toMerge() }
+            val serverMerge = server.records.map { it.toMerge() }
+            when {
+                // Only tombstones on the server: nothing to combine, push as usual.
+                serverMerge.none { !it.deleted } -> Unit
+                choice == FirstSyncChoice.REPLACE -> engine.wipeForReplace()
+                // A phone restored from a synced phone's backup: same keys, merge without asking.
+                choice == FirstSyncChoice.MERGE || SyncMerge.allKnown(local, serverMerge) -> {
+                    pushedCount = merge(s, api, server)
+                    firstSync = false
+                }
+                else -> return GarageSyncResult.FirstSyncChoiceNeeded(serverMerge.count { !it.deleted })
+            }
+        }
 
         // 1. Push.
-        val outboxTop = engine.maxOutboxSeq()
-        val outgoing = if (firstSync) engine.collectAll() else engine.collectOutbox()
-        val deletes = outgoing.count { it.deletedAt != null }
-        if (!s.allowMassDelete && deletes >= MASS_DELETE_MIN && deletes > engine.liveRowCount()) {
-            return GarageSyncResult.DeletesNeedConfirmation(deletes)
+        if (firstSync || engine.pendingCount() > 0) {
+            val outboxTop = engine.maxOutboxSeq()
+            val outgoing = if (firstSync) engine.collectAll() else engine.collectOutbox()
+            val deletes = outgoing.count { it.deletedAt != null }
+            if (!s.allowMassDelete && deletes >= MASS_DELETE_MIN && deletes > engine.liveRowCount()) {
+                return GarageSyncResult.DeletesNeedConfirmation(deletes)
+            }
+            push(s, api, outgoing)
+            if (firstSync) engine.clearOutboxUpTo(outboxTop)
+            pushedCount += outgoing.size
         }
-        uploadFiles(api, outgoing)
-        for (batch in outgoing.chunked(PUSH_BATCH)) {
-            val results = api.push(UUID.randomUUID().toString(), s.deviceName, batch)
-            val sent = batch.associateBy { it.entity to it.uuid }
-            // The server kept another version (newer edit elsewhere) or clamped our timestamp:
-            // take its version so both sides agree.
-            val adopt = results.filter { r -> !r.accepted || sent[r.entity to r.uuid]?.updatedAt != r.record.updatedAt }.map { it.record }
-            if (adopt.isNotEmpty()) downloadFiles(api, engine.apply(adopt, force = true).files)
-            engine.markPushed(batch)
-        }
-        if (firstSync) engine.clearOutboxUpTo(outboxTop)
         if (s.allowMassDelete) preferences.setAllowMassDelete(false)
 
         // 2. Pull.
@@ -144,8 +193,63 @@ class GarageSyncRepository @Inject constructor(
         engine.setCursor(cursor)
         downloadFiles(api, files)
         preferences.recordSuccess(System.currentTimeMillis(), skew)
-        return GarageSyncResult.Success(outgoing.size, pulled)
+        return GarageSyncResult.Success(pushedCount, pulled)
     }
+
+    private fun push(s: GarageSyncSettings, api: GarageSyncApi, outgoing: List<OutgoingRecord>) {
+        uploadFiles(api, outgoing)
+        for (batch in outgoing.chunked(PUSH_BATCH)) {
+            val results = api.push(UUID.randomUUID().toString(), s.deviceName, batch, confirmDeletes = s.allowMassDelete)
+            val sent = batch.associateBy { it.entity to it.uuid }
+            // The server kept another version (newer edit elsewhere) or clamped our timestamp:
+            // take its version so both sides agree.
+            val adopt = results.filter { r -> !r.accepted || sent[r.entity to r.uuid]?.updatedAt != r.record.updatedAt }.map { it.record }
+            if (adopt.isNotEmpty()) downloadFiles(api, engine.apply(adopt, force = true).files)
+            engine.markPushed(batch)
+        }
+    }
+
+    private class ServerSnapshot(val records: List<RemoteRecord>, val lastSeq: Long)
+
+    /** Every record on the server (live and tombstones), newest version of each. */
+    private fun pullAll(api: GarageSyncApi): ServerSnapshot {
+        val byKey = LinkedHashMap<Pair<String, String>, RemoteRecord>()
+        var cursor = 0L
+        while (true) {
+            val page = api.changes(cursor)
+            for (r in page.records) byKey[r.entity to r.uuid] = r
+            cursor = page.next
+            if (!page.more) break
+        }
+        return ServerSnapshot(byKey.values.toList(), cursor)
+    }
+
+    /**
+     * "Merge": links local rows to the server records they match ([SyncMerge]), applies the
+     * server's data except where the local version is newer, then pushes what the server lacks.
+     * Returns the number of records pushed.
+     */
+    private fun merge(s: GarageSyncSettings, api: GarageSyncApi, server: ServerSnapshot): Int {
+        val outboxTop = engine.maxOutboxSeq()
+        val plan = SyncMerge.plan(engine.collectAll().map { it.toMerge() }, server.records.map { it.toMerge() })
+        Log.i(TAG, "First-sync merge: ${plan.matches.size} matched, ${plan.renames.size} re-keyed, ${server.records.size} on the server")
+        engine.rekey(plan.renames)
+
+        val incoming = server.records.filter { plan.match(it.entity, it.uuid)?.winner != MergeWinner.LOCAL }
+        downloadFiles(api, engine.apply(incoming, force = true).files)
+
+        val outgoing = SyncMerge.outgoing(engine.collectAll(), server.records, plan)
+        // Photos of matched records too: the server may lack this phone's copy of a shared file.
+        uploadFiles(api, engine.collectAll())
+        push(s, api, outgoing)
+        engine.clearOutboxUpTo(outboxTop)
+        engine.setCursor(server.lastSeq)
+        return outgoing.size
+    }
+
+    private fun OutgoingRecord.toMerge() = MergeRecord(entity, uuid, updatedAt, deletedAt != null, fields)
+
+    private fun RemoteRecord.toMerge() = MergeRecord(entity, uuid, deletedAt ?: updatedAt, deletedAt != null, fields)
 
     private fun uploadFiles(api: GarageSyncApi, outgoing: List<OutgoingRecord>) {
         val names = outgoing.filter { it.deletedAt == null }.flatMap { SyncWire.referencedFiles(it.fields) }.toSet()

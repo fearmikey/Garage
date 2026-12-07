@@ -1,10 +1,14 @@
 package com.fearmikey.garage.ui.settings
 
 import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.R
+import com.fearmikey.garage.data.repository.BackupRepository
+import com.fearmikey.garage.data.repository.BackupResult
 import com.fearmikey.garage.data.sync.ConflictEntry
+import com.fearmikey.garage.data.sync.FirstSyncChoice
 import com.fearmikey.garage.data.sync.GarageSyncPreferences
 import com.fearmikey.garage.data.sync.GarageSyncRepository
 import com.fearmikey.garage.data.sync.GarageSyncResult
@@ -31,6 +35,8 @@ data class GarageSyncUiState(
     val conflicts: List<ConflictEntry>? = null,
     val loadingConflicts: Boolean = false,
     val deletesWaiting: Int = 0,
+    /** Writing the local backup before "Replace this phone's data". */
+    val backingUp: Boolean = false,
 )
 
 @HiltViewModel
@@ -38,6 +44,7 @@ class GarageSyncViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val preferences: GarageSyncPreferences,
     private val repository: GarageSyncRepository,
+    private val backupRepository: BackupRepository,
 ) : ViewModel() {
 
     val settings: StateFlow<GarageSyncSettings?> = preferences.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -61,7 +68,10 @@ class GarageSyncViewModel @Inject constructor(
 
     fun save(url: String, username: String, password: String, deviceName: String) {
         viewModelScope.launch {
-            preferences.saveConnection(url, username, password, deviceName)
+            // A different server: its first sync asks again instead of pulling from the old cursor.
+            if (preferences.saveConnection(url, username, password, deviceName)) {
+                withContext(Dispatchers.IO) { repository.resetCursor() }
+            }
             val s = preferences.current()
             GarageSyncScheduler.scheduleOrCancel(context, s.enabled && s.configured)
             _ui.update { it.copy(message = context.getString(R.string.sync_saved)) }
@@ -79,7 +89,7 @@ class GarageSyncViewModel @Inject constructor(
                     message = when (r) {
                         is GarageSyncResult.Success -> context.getString(R.string.sync_test_ok)
                         is GarageSyncResult.Failure -> r.message
-                        is GarageSyncResult.DeletesNeedConfirmation -> null
+                        is GarageSyncResult.DeletesNeedConfirmation, is GarageSyncResult.FirstSyncChoiceNeeded -> null
                     },
                 )
             }
@@ -99,10 +109,10 @@ class GarageSyncViewModel @Inject constructor(
         }
     }
 
-    fun syncNow(confirmDeletes: Boolean = false) {
+    fun syncNow(confirmDeletes: Boolean = false, firstSyncChoice: FirstSyncChoice? = null) {
         viewModelScope.launch {
             if (confirmDeletes) preferences.setAllowMassDelete(true)
-            val r = repository.syncNow()
+            val r = repository.syncNow(firstSyncChoice)
             _ui.update {
                 it.copy(
                     deletesWaiting = (r as? GarageSyncResult.DeletesNeedConfirmation)?.deletes ?: 0,
@@ -113,6 +123,26 @@ class GarageSyncViewModel @Inject constructor(
             if (_ui.value.conflicts != null) loadConflicts()
         }
     }
+
+    /** First sync, "Replace": writes a backup ZIP to [backupUri] first and only replaces if that worked. */
+    fun replaceWithServer(backupUri: Uri) {
+        viewModelScope.launch {
+            _ui.update { it.copy(backingUp = true) }
+            val backup = backupRepository.exportBackup(backupUri)
+            _ui.update { it.copy(backingUp = false) }
+            if (backup is BackupResult.Failure) {
+                _ui.update { it.copy(message = context.getString(R.string.sync_first_backup_failed, backup.message)) }
+                return@launch
+            }
+            syncNow(firstSyncChoice = FirstSyncChoice.REPLACE)
+        }
+    }
+
+    /** First sync, "Merge": keeps both sides and links records that are the same. */
+    fun mergeWithServer() = syncNow(firstSyncChoice = FirstSyncChoice.MERGE)
+
+    /** First sync, "Cancel": turns sync off, nothing changes on either side. */
+    fun cancelFirstSync() = setEnabled(false)
 
     fun loadConflicts() {
         viewModelScope.launch {

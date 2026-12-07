@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Il telefono e il server hanno entrambi dati</string>
+    <string name="sync_first_message">È la prima sincronizzazione con questo server ed entrambi hanno dei record. Come combinarli?</string>
+    <string name="sync_first_replace">Sostituisci i dati del telefono</string>
+    <string name="sync_first_replace_summary">Sostituisci: salva prima un backup del telefono, poi il telefono riceve i dati del server.</string>
+    <string name="sync_first_merge">Unisci</string>
+    <string name="sync_first_merge_summary">Unisci: mantiene entrambi. Veicoli e record presenti su entrambi vengono collegati, non duplicati.</string>
+    <string name="sync_first_cancel">Annulla e disattiva la sincronizzazione</string>
+    <string name="sync_first_choose">Scegli come iniziare la sincronizzazione</string>
+    <string name="sync_first_choose_summary">Il telefono e il server hanno entrambi dati.</string>
+    <string name="sync_first_backing_up">Salvataggio del backup del telefono…</string>
+    <string name="sync_first_backup_failed">Backup non riuscito, non è stato sostituito nulla: %1$s</string>
+</resources>

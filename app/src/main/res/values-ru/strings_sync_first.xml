@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">И на телефоне, и на сервере есть данные</string>
+    <string name="sync_first_message">Это первая синхронизация с этим сервером, и на обоих есть записи. Как их объединить?</string>
+    <string name="sync_first_replace">Заменить данные на телефоне</string>
+    <string name="sync_first_replace_summary">Заменить: сначала сохраняет резервную копию телефона, затем телефон получает данные с сервера.</string>
+    <string name="sync_first_merge">Объединить</string>
+    <string name="sync_first_merge_summary">Объединить: сохраняет оба набора. Автомобили и записи, которые есть на обеих сторонах, связываются, а не дублируются.</string>
+    <string name="sync_first_cancel">Отмена и выключить синхронизацию</string>
+    <string name="sync_first_choose">Выберите, как начать синхронизацию</string>
+    <string name="sync_first_choose_summary">И на телефоне, и на сервере есть данные.</string>
+    <string name="sync_first_backing_up">Сохранение резервной копии телефона…</string>
+    <string name="sync_first_backup_failed">Не удалось создать резервную копию, ничего не заменено: %1$s</string>
+</resources>

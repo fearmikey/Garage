@@ -19,7 +19,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Runs Garage Server two-way sync in the background (see [GarageSyncScheduler]). Failures a retry
- * can't fix (not set up, password rejected, incompatible server, deletions awaiting confirmation)
+ * can't fix (not set up, password rejected, incompatible server, deletions awaiting confirmation,
+ * the first-sync replace/merge question)
  * wait for the next period instead of retrying.
  */
 @HiltWorker
@@ -29,10 +30,11 @@ class GarageSyncWorker @AssistedInject constructor(
     private val repository: GarageSyncRepository,
 ) : CoroutineWorker(appContext, workerParams) {
 
-    override suspend fun doWork(): Result = when (val r = repository.syncNow()) {
+    override suspend fun doWork(): Result = when (val r = repository.syncNow(background = true)) {
         is GarageSyncResult.Success -> Result.success()
         is GarageSyncResult.Failure -> if (r.retryable && runAttemptCount < 3) Result.retry() else Result.failure()
         is GarageSyncResult.DeletesNeedConfirmation -> Result.failure()
+        is GarageSyncResult.FirstSyncChoiceNeeded -> Result.failure()
     }
 
     companion object {

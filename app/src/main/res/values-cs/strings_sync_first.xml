@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <string name="sync_first_title">Telefon i server už obsahují data</string>
+    <string name="sync_first_message">Toto je první synchronizace s tímto serverem a oba mají záznamy. Jak je spojit?</string>
+    <string name="sync_first_replace">Nahradit data v telefonu</string>
+    <string name="sync_first_replace_summary">Nahradit: nejdřív uloží zálohu telefonu, potom telefon převezme data ze serveru.</string>
+    <string name="sync_first_merge">Sloučit</string>
+    <string name="sync_first_merge_summary">Sloučit: ponechá obojí. Vozidla a záznamy, které jsou na obou stranách, se propojí, nezdvojí se.</string>
+    <string name="sync_first_cancel">Zrušit a vypnout synchronizaci</string>
+    <string name="sync_first_choose">Vyberte, jak začít synchronizovat</string>
+    <string name="sync_first_choose_summary">Telefon i server už obsahují data.</string>
+    <string name="sync_first_backing_up">Ukládání zálohy telefonu…</string>
+    <string name="sync_first_backup_failed">Záloha selhala, nic nebylo nahrazeno: %1$s</string>
+</resources>

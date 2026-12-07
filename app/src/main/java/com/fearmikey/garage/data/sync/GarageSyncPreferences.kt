@@ -29,6 +29,8 @@ data class GarageSyncSettings(
     val lastError: String? = null,
     val clockSkewMs: Long = 0,
     val allowMassDelete: Boolean = false,
+    /** The last sync stopped at the first-sync question (replace or merge). */
+    val firstSyncChoicePending: Boolean = false,
 ) {
     val configured: Boolean get() = serverUrl.isNotBlank() && username.isNotBlank()
 }
@@ -56,6 +58,7 @@ open class GarageSyncPreferences @Inject constructor(
             lastError = p[LAST_ERROR],
             clockSkewMs = p[CLOCK_SKEW] ?: 0,
             allowMassDelete = p[ALLOW_MASS_DELETE] ?: false,
+            firstSyncChoicePending = p[FIRST_SYNC_CHOICE] ?: false,
         )
     }
 
@@ -63,21 +66,28 @@ open class GarageSyncPreferences @Inject constructor(
 
     open fun password(): String = secure.getString(PASSWORD, null).orEmpty()
 
-    open suspend fun saveConnection(url: String, username: String, password: String, deviceName: String) {
+    /** Returns true when the server address changed (the next sync is a first sync with it). */
+    open suspend fun saveConnection(url: String, username: String, password: String, deviceName: String): Boolean {
         val old = current()
+        val serverChanged = old.serverUrl.trim().trimEnd('/') != url.trim().trimEnd('/')
         store.edit { p ->
             p[URL] = url.trim()
             p[USERNAME] = username.trim()
             p[DEVICE_NAME] = deviceName.trim().ifBlank { defaultDeviceName() }
-            if (old.serverUrl.trim().trimEnd('/') != url.trim().trimEnd('/')) {
-                p.remove(LAST_SUCCESS); p.remove(LAST_ERROR)
+            if (serverChanged) {
+                p.remove(LAST_SUCCESS); p.remove(LAST_ERROR); p.remove(FIRST_SYNC_CHOICE)
             }
         }
         if (password.isNotEmpty()) secure.edit().putString(PASSWORD, password).apply()
+        return serverChanged && old.serverUrl.isNotBlank()
     }
 
     open suspend fun setEnabled(enabled: Boolean) {
-        store.edit { it[ENABLED] = enabled }
+        store.edit { it[ENABLED] = enabled; if (!enabled) it.remove(FIRST_SYNC_CHOICE) }
+    }
+
+    open suspend fun setFirstSyncChoicePending(pending: Boolean) {
+        store.edit { if (pending) it[FIRST_SYNC_CHOICE] = true else it.remove(FIRST_SYNC_CHOICE) }
     }
 
     open suspend fun setAllowMassDelete(allow: Boolean) {
@@ -115,6 +125,7 @@ open class GarageSyncPreferences @Inject constructor(
         private val LAST_ERROR = stringPreferencesKey("last_error")
         private val CLOCK_SKEW = longPreferencesKey("clock_skew_ms")
         private val ALLOW_MASS_DELETE = booleanPreferencesKey("allow_mass_delete")
+        private val FIRST_SYNC_CHOICE = booleanPreferencesKey("first_sync_choice_pending")
         private const val PASSWORD = "app_password"
 
         fun defaultDeviceName(): String = listOf(Build.MANUFACTURER, Build.MODEL)
