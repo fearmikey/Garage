@@ -4,7 +4,9 @@ import android.util.Log
 import com.fearmikey.garage.BuildConfig
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_VERSION
 import com.fearmikey.garage.data.local.GarageDatabase
+import com.fearmikey.garage.data.repository.AppearanceRepository
 import com.fearmikey.garage.data.repository.ImageStorageManager
+import com.fearmikey.garage.ui.theme.AppearanceExport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -58,10 +60,14 @@ class GarageSyncRepository @Inject constructor(
     private val preferences: GarageSyncPreferences,
     private val imageStorageManager: ImageStorageManager,
     private val baseClient: OkHttpClient,
+    private val appearanceRepository: AppearanceRepository,
 ) {
     private val mutex = Mutex()
     private val _running = MutableStateFlow(false)
     val running: StateFlow<Boolean> = _running.asStateFlow()
+
+    /** Fingerprint of the appearance the server last accepted (per process: a resend after a restart is cheap). */
+    @Volatile private var sentAppearance: String? = null
 
     private val engine = GarageSyncEngine({ database.openHelper.writableDatabase }, { block -> database.runInTransaction(Runnable { block() }) })
 
@@ -194,6 +200,7 @@ class GarageSyncRepository @Inject constructor(
         }
         engine.setCursor(cursor)
         downloadFiles(api, files)
+        if (FEATURE_APPEARANCE in info.features) sendAppearance(api)
         preferences.recordSuccess(System.currentTimeMillis(), skew)
         return GarageSyncResult.Success(pushedCount, pulled)
     }
@@ -294,9 +301,24 @@ class GarageSyncRepository @Inject constructor(
         else -> GarageSyncResult.Failure(e.message ?: e.javaClass.simpleName, retryable = true)
     }
 
+    /** The app's current colors for the server's web pages. Optional: a failure never fails the sync. */
+    private suspend fun sendAppearance(api: GarageSyncApi) {
+        try {
+            val input = appearanceRepository.current()
+            val fingerprint = AppearanceExport.fingerprint(input)
+            if (fingerprint == sentAppearance) return
+            api.putAppearance(AppearanceExport.toJson(input, BuildConfig.VERSION_NAME, System.currentTimeMillis()))
+            sentAppearance = fingerprint
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            Log.w(TAG, "Could not send the appearance", e)
+        }
+    }
+
     companion object {
         private const val TAG = "GarageSync"
         const val CLIENT_API_VERSION = 1
+        const val FEATURE_APPEARANCE = "appearance"
         private const val PUSH_BATCH = 500
         private const val MASS_DELETE_MIN = 20
     }

@@ -19,7 +19,15 @@ class SyncHttpException(val code: Int, message: String) : IOException(message)
 /** The server's mass-delete guard refused a push (HTTP 409 `mass_delete`); nothing in that batch was applied. */
 class MassDeleteRefusedException(val deletes: Int) : IOException("Server refused $deletes deletions until they are confirmed")
 
-data class ServerInfo(val apiVersion: Int, val minApiVersion: Int, val serverVersion: String, val serverTime: Long, val empty: Boolean)
+data class ServerInfo(
+    val apiVersion: Int,
+    val minApiVersion: Int,
+    val serverVersion: String,
+    val serverTime: Long,
+    val empty: Boolean,
+    /** Optional capabilities added within v1 (e.g. "appearance"); older servers send none. */
+    val features: Set<String> = emptySet(),
+)
 
 data class PushResult(val entity: String, val uuid: String, val accepted: Boolean, val record: RemoteRecord)
 
@@ -74,6 +82,7 @@ class GarageSyncApi(
         return ServerInfo(
             o.get("apiVersion").asInt, o.get("minApiVersion").asInt, o.get("serverVersion")?.asString.orEmpty(),
             o.get("serverTime").asLong, o.get("empty")?.asBoolean ?: false,
+            o.get("features")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { f -> f.takeIf { it.isJsonPrimitive }?.asString }?.toSet().orEmpty(),
         )
     }
 
@@ -124,6 +133,11 @@ class GarageSyncApi(
                 },
             )
         }
+
+    /** Sends the app's colors (appearance.json) so the server's web pages can match; needs the "appearance" feature. */
+    fun putAppearance(json: String) {
+        call(request("/appearance").put(json.toRequestBody(JSON)).build())
+    }
 
     /** Names (of [files]: name to SHA-256) the server doesn't have yet. */
     fun missingFiles(files: Map<String, String>): Set<String> {
