@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.net.Uri
+import android.util.Log
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.fearmikey.garage.R
@@ -11,6 +12,7 @@ import com.fearmikey.garage.data.local.CloudBackupPreferencesManager
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_NAME
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_VERSION
 import com.fearmikey.garage.data.local.GarageDatabase
+import com.fearmikey.garage.ui.theme.AppearanceExport
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,6 +53,8 @@ class BackupRepository @Inject constructor(
     private val database: GarageDatabase,
     private val imageStorageManager: ImageStorageManager,
     private val cloudBackupPreferencesManager: CloudBackupPreferencesManager,
+    /** Optional so tests can build the repository without preferences; null leaves appearance.json out. */
+    private val appearanceRepository: AppearanceRepository? = null,
 ) {
 
     /** Exports the current database + images into a zip written to [destinationUri] (from SAF `CreateDocument`). */
@@ -140,9 +144,13 @@ class BackupRepository @Inject constructor(
     /**
      * Snapshots the database and zips it + images into [outputStream]. Shared by
      * [exportBackup], [exportBackupToFile] and [exportBackupToLocalFolder] so the zip layout
-     * never drifts between entry points.
+     * never drifts between entry points. `appearance.json` (the app's colors, for Garage Server)
+     * sits next to garage.db; restoring ignores it.
      */
-    private fun writeBackupZip(outputStream: OutputStream) {
+    private suspend fun writeBackupZip(outputStream: OutputStream) {
+        val appearance = appearanceRepository?.let { repo ->
+            runCatching { repo.currentJson() }.onFailure { Log.w(TAG, "Could not export the appearance", it) }.getOrNull()
+        }
         // Copying the live .db/-wal files while the app (auto backup, LubeLogger sync, the UI)
         // keeps writing can capture them at different moments and produce a corrupt backup.
         // VACUUM INTO writes a single, self-contained, transactionally consistent copy instead.
@@ -154,6 +162,11 @@ class BackupRepository @Inject constructor(
 
             ZipOutputStream(outputStream.buffered()).use { zip ->
                 addFileToZip(zip, snapshot, GARAGE_DATABASE_NAME)
+                if (appearance != null) {
+                    zip.putNextEntry(ZipEntry(AppearanceExport.FILE_NAME))
+                    zip.write(appearance.toByteArray(Charsets.UTF_8))
+                    zip.closeEntry()
+                }
                 addDirectoryToZip(zip, imageStorageManager.imagesDir, IMAGES_ZIP_PREFIX)
             }
         } finally {
@@ -365,5 +378,6 @@ class BackupRepository @Inject constructor(
         const val STAGING_DIR_NAME = "restore_staging"
         const val ROLLBACK_DIR_NAME = "restore_rollback"
         const val SNAPSHOT_DIR_NAME = "backup_snapshot"
+        private const val TAG = "BackupRepository"
     }
 }
