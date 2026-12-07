@@ -53,4 +53,10 @@
     <string name="trend_legend_inspect">Klepnutím nebo tažením zobrazíte detaily</string>
     <string name="trend_not_enough_data">V tomto rozsahu zatím není dostatek dat. Zkuste širší rozsah.</string>
     <string name="fuel_price_per_kwh">Cena za kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Tachometr</string>
+    <string name="fuel_entry_mode_trip">Vzdálenost</string>
+    <string name="fuel_trip_distance">Vzdálenost od posledního stavu (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Stav tachometru bude %1$s (poslední stav %2$s)</string>
+    <string name="fuel_trip_last_reading">Poslední stav: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Ujetá vzdálenost vyžaduje dřívější stav tachometru. Zadejte stav tachometru pro tento záznam.</string>
 </resources>

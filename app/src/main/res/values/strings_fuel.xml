@@ -53,4 +53,10 @@
     <string name="trend_legend_inspect">Tap or drag to inspect</string>
     <string name="trend_not_enough_data">Not enough data in this range yet. Try a wider range.</string>
     <string name="fuel_price_per_kwh">Price per kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Odometer</string>
+    <string name="fuel_entry_mode_trip">Trip distance</string>
+    <string name="fuel_trip_distance">Distance since last reading (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Odometer will be %1$s (last reading %2$s)</string>
+    <string name="fuel_trip_last_reading">Last reading: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Trip distance needs an earlier odometer reading. Enter the odometer for this one.</string>
 </resources>

@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Tik of sleep om te bekijken</string>
     <string name="trend_not_enough_data">Nog niet genoeg gegevens in deze periode. Probeer een langere periode.</string>
     <string name="fuel_price_per_kwh">Prijs per kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Kilometerstand</string>
+    <string name="fuel_entry_mode_trip">Afstand</string>
+    <string name="fuel_trip_distance">Afstand sinds laatste stand (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Kilometerstand wordt %1$s (laatste stand %2$s)</string>
+    <string name="fuel_trip_last_reading">Laatste stand: %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">Afgelegde afstand vereist een eerdere kilometerstand. Vul hier de kilometerstand in.</string>
 </resources>

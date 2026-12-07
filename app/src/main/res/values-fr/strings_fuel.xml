@@ -51,4 +51,10 @@
     <string name="trend_legend_inspect">Touchez ou faites glisser pour inspecter</string>
     <string name="trend_not_enough_data">Pas encore assez de données sur cette période. Essayez une période plus longue.</string>
     <string name="fuel_price_per_kwh">Prix par kWh (%1$s)</string>
+    <string name="fuel_entry_mode_odometer">Compteur</string>
+    <string name="fuel_entry_mode_trip">Distance</string>
+    <string name="fuel_trip_distance">Distance depuis le dernier relevé (%1$s)</string>
+    <string name="fuel_trip_resulting_odometer">Le compteur sera à %1$s (dernier relevé %2$s)</string>
+    <string name="fuel_trip_last_reading">Dernier relevé : %1$s</string>
+    <string name="fuel_trip_needs_earlier_reading">La distance parcourue nécessite un relevé antérieur. Saisissez le compteur pour cet enregistrement.</string>
 </resources>

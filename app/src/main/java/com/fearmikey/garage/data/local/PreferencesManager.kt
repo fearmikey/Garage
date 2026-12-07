@@ -50,6 +50,8 @@ class PreferencesManager(private val context: Context) {
         val OVERDUE_REMIND_FREQUENCY_KEY = stringPreferencesKey("overdue_remind_frequency")
         val SHOW_FUEL_TREND_GRAPH_KEY = booleanPreferencesKey("show_fuel_trend_graph")
         val SHOW_FLEET_OVERVIEW_KEY = booleanPreferencesKey("show_fleet_overview")
+        /** True when the fill-up sheet was last used in "Trip distance" mode instead of "Odometer". */
+        val FUEL_TRIP_DISTANCE_MODE_KEY = booleanPreferencesKey("fuel_trip_distance_mode")
 
         // Active Trip State
         val ACTIVE_TRIP_DISTANCE_KEY = doublePreferencesKey("active_trip_distance")
@@ -169,6 +171,11 @@ class PreferencesManager(private val context: Context) {
     val showFuelTrendGraph: Flow<Boolean> = context.dataStore.data
         .map { preferences ->
             preferences[SHOW_FUEL_TREND_GRAPH_KEY] ?: true
+        }
+
+    val fuelTripDistanceMode: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[FUEL_TRIP_DISTANCE_MODE_KEY] ?: false
         }
 
     val showFleetOverview: Flow<Boolean> = context.dataStore.data
@@ -371,6 +378,12 @@ class PreferencesManager(private val context: Context) {
     suspend fun setShowFuelTrendGraph(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[SHOW_FUEL_TREND_GRAPH_KEY] = enabled
+        }
+    }
+
+    suspend fun setFuelTripDistanceMode(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[FUEL_TRIP_DISTANCE_MODE_KEY] = enabled
         }
     }
 
