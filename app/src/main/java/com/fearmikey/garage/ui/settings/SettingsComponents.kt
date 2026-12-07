@@ -744,6 +744,7 @@ fun WebDavStatusItem(
     val (statusText, iconColor) = when {
         !configured -> stringResource(R.string.sync_not_configured) to MaterialTheme.colorScheme.onSurfaceVariant
         !syncEnabled -> stringResource(R.string.sync_disabled_configured) to MaterialTheme.colorScheme.onSurfaceVariant
+        uiState.webdavPausedForSync -> stringResource(R.string.webdav_paused_for_sync_short) to MaterialTheme.colorScheme.onSurfaceVariant
         uiState.isSyncing -> stringResource(R.string.sync_syncing) to MaterialTheme.colorScheme.primary
         uiState.lastSyncError != null -> stringResource(
             R.string.sync_failed_at,
@@ -762,14 +763,14 @@ fun WebDavStatusItem(
                 if (configured && uiState.webdavUrl.isNotBlank()) {
                     Text(uiState.webdavUrl, style = MaterialTheme.typography.bodySmall)
                 }
-                if (configured && syncEnabled && uiState.lastSyncError != null) {
+                if (configured && syncEnabled && !uiState.webdavPausedForSync && uiState.lastSyncError != null) {
                     Text(uiState.lastSyncError, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
             }
         },
         leadingContent = {
             when {
-                !configured || !syncEnabled -> Icon(Icons.Filled.CloudOff, contentDescription = stringResource(R.string.webdav_disabled_cd), tint = iconColor)
+                !configured || !syncEnabled || uiState.webdavPausedForSync -> Icon(Icons.Filled.CloudOff, contentDescription = stringResource(R.string.webdav_disabled_cd), tint = iconColor)
                 uiState.isSyncing -> {
                     val syncingCd = stringResource(R.string.sync_syncing)
                     CircularProgressIndicator(

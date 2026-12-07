@@ -34,6 +34,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -68,6 +69,8 @@ data class SettingsUiState(
     val webdavUrl: String = "",
     val webdavUsername: String = "",
     val webdavPasswordSet: Boolean = false,
+    /** WebDAV backups are paused because Garage Server sync is on for the same server. */
+    val webdavPausedForSync: Boolean = false,
     val lubeLoggerConfigured: Boolean = false,
     val lubeLoggerSyncEnabled: Boolean = true,
     val lubeLoggerServerUrl: String = "",
@@ -102,6 +105,8 @@ class SettingsViewModel @Inject constructor(
     private val reminderNotifier: ReminderNotifier,
     private val obdConnectionManager: ObdConnectionManager,
     private val lubeLoggerCredentialsManager: com.fearmikey.garage.data.remote.lubelogger.LubeLoggerCredentialsManager,
+    /** Null only in tests that don't care about Garage Server sync. */
+    private val garageSyncPreferences: com.fearmikey.garage.data.sync.GarageSyncPreferences? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -240,6 +245,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             cloudBackupPreferencesManager.webdavUrl.collect { url ->
                 _uiState.update { it.copy(webdavUrl = url) }
+            }
+        }
+        garageSyncPreferences?.let { syncPrefs ->
+            viewModelScope.launch {
+                combine(syncPrefs.settings, cloudBackupPreferencesManager.webdavUrl) { sync, url ->
+                    com.fearmikey.garage.data.sync.WebDavSyncOverlap.paused(sync, url)
+                }.collect { paused -> _uiState.update { it.copy(webdavPausedForSync = paused) } }
             }
         }
         viewModelScope.launch {

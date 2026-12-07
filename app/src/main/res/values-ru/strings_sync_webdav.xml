@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebDAV backups pause while Garage Server sync is on for the same server -->
+    <string name="webdav_paused_for_sync_short">Приостановлено, пока включена синхронизация с Garage Server</string>
+    <string name="webdav_paused_for_sync">Синхронизация с Garage Server включена для этого сервера, поэтому ваши данные уже на нём. Резервные копии на него приостановлены и возобновятся, когда вы выключите синхронизацию. Локальные резервные копии продолжают работать.</string>
+</resources>
