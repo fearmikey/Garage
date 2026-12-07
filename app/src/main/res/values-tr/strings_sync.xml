@@ -12,7 +12,7 @@
     <string name="sync_saved">Kaydedildi</string>
     <string name="sync_http_warning">Sunucu ev ağınızda veya Tailscale\'de değilse HTTPS kullanın.</string>
     <string name="sync_enable">Otomatik eşitle</string>
-    <string name="sync_enable_summary">15 dakikada bir ve uygulama açıldığında</string>
+    <string name="sync_enable_summary">Her değişiklikten kısa süre sonra, 15 dakikada bir ve uygulama açıldığında</string>
     <string name="sync_now">Şimdi eşitle</string>
     <string name="sync_status_never">Hiç eşitlenmedi</string>
     <string name="sync_status_running">Eşitleniyor…</string>

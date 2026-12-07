@@ -13,7 +13,7 @@
     <string name="sync_saved">Saved</string>
     <string name="sync_http_warning">Use HTTPS, unless the server is on your home network or Tailscale.</string>
     <string name="sync_enable">Sync automatically</string>
-    <string name="sync_enable_summary">Every 15 minutes and when the app starts</string>
+    <string name="sync_enable_summary">Shortly after each change, every 15 minutes and when the app starts</string>
     <string name="sync_now">Sync now</string>
     <string name="sync_status_never">Never synced</string>
     <string name="sync_status_running">Syncing…</string>

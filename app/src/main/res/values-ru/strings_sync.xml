@@ -12,7 +12,7 @@
     <string name="sync_saved">Сохранено</string>
     <string name="sync_http_warning">Используйте HTTPS, если сервер не в домашней сети и не в Tailscale.</string>
     <string name="sync_enable">Синхронизировать автоматически</string>
-    <string name="sync_enable_summary">Каждые 15 минут и при запуске приложения</string>
+    <string name="sync_enable_summary">Вскоре после каждого изменения, каждые 15 минут и при запуске приложения</string>
     <string name="sync_now">Синхронизировать сейчас</string>
     <string name="sync_status_never">Ещё не синхронизировано</string>
     <string name="sync_status_running">Синхронизация…</string>

@@ -119,6 +119,9 @@ class GarageSyncEngine(
         }.sortedBy { SyncWire.tableOrder(it.entity) }
     }
 
+    fun outboxSignature(): OutboxSignature =
+        db().query("SELECT COUNT(*), COALESCE(MAX(seq), 0) FROM sync_outbox").use { it.moveToFirst(); OutboxSignature(it.getInt(0), it.getLong(1)) }
+
     fun maxOutboxSeq(): Long = db().query("SELECT COALESCE(MAX(seq), 0) FROM sync_outbox").use { it.moveToFirst(); it.getLong(0) }
 
     /** After a full first push: everything queued up to [seq] is on the server now. */
