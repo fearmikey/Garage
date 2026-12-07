@@ -67,6 +67,8 @@ class GarageSyncRepository @Inject constructor(
 
     fun pendingChanges(): Int = engine.pendingCount()
 
+    fun outboxSignature(): OutboxSignature = engine.outboxSignature()
+
     suspend fun api(): GarageSyncApi? {
         val s = preferences.current()
         if (!s.configured) return null

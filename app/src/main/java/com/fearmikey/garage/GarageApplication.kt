@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.fearmikey.garage.data.local.CloudBackupPreferencesManager
 import com.fearmikey.garage.data.repository.AutoBackupManager
+import com.fearmikey.garage.data.sync.GarageSyncEditTrigger
 import com.fearmikey.garage.data.sync.GarageSyncPreferences
 import com.fearmikey.garage.di.ApplicationScope
 import com.fearmikey.garage.notification.CloudBackupScheduler
@@ -40,6 +41,9 @@ class GarageApplication : Application(), Configuration.Provider {
     lateinit var garageSyncPreferences: GarageSyncPreferences
 
     @Inject
+    lateinit var garageSyncEditTrigger: GarageSyncEditTrigger
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
@@ -64,6 +68,8 @@ class GarageApplication : Application(), Configuration.Provider {
             GarageSyncScheduler.scheduleOrCancel(this@GarageApplication, enabled = syncOn)
             if (syncOn) GarageSyncScheduler.syncSoon(this@GarageApplication)
         }
+        // Sync shortly after each edit (checks the setting itself, so it's always watching).
+        garageSyncEditTrigger.start()
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {

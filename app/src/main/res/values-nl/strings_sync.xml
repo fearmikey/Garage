@@ -12,7 +12,7 @@
     <string name="sync_saved">Opgeslagen</string>
     <string name="sync_http_warning">Gebruik HTTPS, tenzij de server in je thuisnetwerk of op Tailscale staat.</string>
     <string name="sync_enable">Automatisch synchroniseren</string>
-    <string name="sync_enable_summary">Elke 15 minuten en bij het starten van de app</string>
+    <string name="sync_enable_summary">Kort na elke wijziging, elke 15 minuten en bij het starten van de app</string>
     <string name="sync_now">Nu synchroniseren</string>
     <string name="sync_status_never">Nooit gesynchroniseerd</string>
     <string name="sync_status_running">Synchroniseren…</string>

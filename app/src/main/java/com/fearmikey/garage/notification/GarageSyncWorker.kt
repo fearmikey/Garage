@@ -9,6 +9,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.fearmikey.garage.data.sync.GarageSyncRepository
@@ -40,10 +41,14 @@ class GarageSyncWorker @AssistedInject constructor(
     companion object {
         const val PERIODIC_WORK_NAME = "garage-server-sync"
         const val ONE_TIME_WORK_NAME = "garage-server-sync-now"
+        const val EDIT_WORK_NAME = "garage-server-sync-edit"
     }
 }
 
-/** Schedules Garage Server sync: every 15 minutes (WorkManager's minimum) on any network, plus on demand. */
+/**
+ * Schedules Garage Server sync: every 15 minutes (WorkManager's minimum) on any network, at app
+ * start, shortly after each edit ([com.fearmikey.garage.data.sync.GarageSyncEditTrigger]) and on demand.
+ */
 object GarageSyncScheduler {
     private val constraints = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
@@ -55,6 +60,7 @@ object GarageSyncScheduler {
         } else {
             wm.cancelUniqueWork(GarageSyncWorker.PERIODIC_WORK_NAME)
             wm.cancelUniqueWork(GarageSyncWorker.ONE_TIME_WORK_NAME)
+            wm.cancelUniqueWork(GarageSyncWorker.EDIT_WORK_NAME)
         }
     }
 
@@ -62,5 +68,22 @@ object GarageSyncScheduler {
     fun syncSoon(context: Context) {
         val request = OneTimeWorkRequestBuilder<GarageSyncWorker>().setConstraints(constraints).build()
         WorkManager.getInstance(context).enqueueUniqueWork(GarageSyncWorker.ONE_TIME_WORK_NAME, ExistingWorkPolicy.KEEP, request)
+    }
+
+    /** Seconds between the last edit and the sync it triggers. */
+    const val EDIT_DELAY_SECONDS = 45L
+
+    /** States of the after-edit work currently queued (blocking: call off the main thread). */
+    fun editWorkStates(context: Context): List<WorkInfo.State> =
+        runCatching { WorkManager.getInstance(context).getWorkInfosForUniqueWork(GarageSyncWorker.EDIT_WORK_NAME).get().map { it.state } }
+            .getOrDefault(emptyList())
+
+    /** A sync [EDIT_DELAY_SECONDS] after an edit; [policy] from EditSyncPolicy.workPolicy. */
+    fun syncAfterEdit(context: Context, policy: ExistingWorkPolicy) {
+        val request = OneTimeWorkRequestBuilder<GarageSyncWorker>()
+            .setConstraints(constraints)
+            .setInitialDelay(EDIT_DELAY_SECONDS, TimeUnit.SECONDS)
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork(GarageSyncWorker.EDIT_WORK_NAME, policy, request)
     }
 }

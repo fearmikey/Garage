@@ -12,7 +12,7 @@
     <string name="sync_saved">Uloženo</string>
     <string name="sync_http_warning">Používejte HTTPS, pokud server není v domácí síti nebo v Tailscale.</string>
     <string name="sync_enable">Synchronizovat automaticky</string>
-    <string name="sync_enable_summary">Každých 15 minut a při spuštění aplikace</string>
+    <string name="sync_enable_summary">Krátce po každé změně, každých 15 minut a při spuštění aplikace</string>
     <string name="sync_now">Synchronizovat nyní</string>
     <string name="sync_status_never">Zatím nesynchronizováno</string>
     <string name="sync_status_running">Synchronizace…</string>

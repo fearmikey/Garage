@@ -12,7 +12,7 @@
     <string name="sync_saved">已保存</string>
     <string name="sync_http_warning">请使用 HTTPS，除非服务器在你的家庭网络或 Tailscale 中。</string>
     <string name="sync_enable">自动同步</string>
-    <string name="sync_enable_summary">每 15 分钟一次，以及应用启动时</string>
+    <string name="sync_enable_summary">每次更改后不久、每 15 分钟一次，以及应用启动时</string>
     <string name="sync_now">立即同步</string>
     <string name="sync_status_never">从未同步</string>
     <string name="sync_status_running">正在同步…</string>
