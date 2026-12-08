@@ -54,4 +54,18 @@
     <string name="maint_notes_markdown_hint">Markdown pris en charge</string>
     <string name="maint_notes_show_more">Afficher plus</string>
     <string name="maint_notes_show_less">Afficher moins</string>
+    <string name="maint_task_add_custom">Ajouter une tâche personnalisée…</string>
+    <string name="maint_task_add_custom_title">Ajouter une tâche personnalisée</string>
+    <string name="maint_task_name_label">Nom de la tâche</string>
+    <string name="maint_task_add_custom_hint">Enregistrée sous %1$s pour tous vos véhicules.</string>
+    <string name="maint_task_add">Ajouter</string>
+    <string name="custom_tasks_title">Tâches personnalisées</string>
+    <string name="custom_tasks_summary">Renommer ou supprimer les tâches que vous avez ajoutées</string>
+    <string name="custom_tasks_empty">Aucune tâche personnalisée. Ajoutez-en une depuis la liste Tâche précise lorsque vous enregistrez un entretien.</string>
+    <string name="custom_tasks_note">Renommer ou supprimer une tâche ne modifie pas les entretiens déjà enregistrés.</string>
+    <string name="custom_tasks_rename_title">Renommer la tâche</string>
+    <string name="custom_tasks_rename">Renommer</string>
+    <string name="custom_tasks_delete_title">Supprimer la tâche personnalisée ?</string>
+    <string name="custom_tasks_delete_message">« %1$s » sera retirée de la liste des tâches. Les entretiens qui l\'utilisent gardent ce nom.</string>
+    <string name="custom_tasks_name_taken">Cette catégorie a déjà une tâche portant ce nom.</string>
 </resources>

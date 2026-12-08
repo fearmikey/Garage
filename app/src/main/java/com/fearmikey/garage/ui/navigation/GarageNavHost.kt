@@ -36,6 +36,7 @@ import com.fearmikey.garage.ui.settings.GarageSyncScreen
 import com.fearmikey.garage.ui.settings.importer.DataImportScreen
 import com.fearmikey.garage.ui.settings.LubeLoggerDuplicatesScreen
 import com.fearmikey.garage.ui.settings.RemindersSettingsScreen
+import com.fearmikey.garage.ui.maintenance.CustomTasksScreen
 import com.fearmikey.garage.ui.settings.SettingsScreen
 import com.fearmikey.garage.ui.settings.UserPreferencesSettingsScreen
 import com.fearmikey.garage.ui.startup.StartupScreen
@@ -216,6 +217,7 @@ fun GarageNavHost(
                     onOpenUserPreferences = { navController.navigate(Destinations.SETTINGS_USER_PREFERENCES) },
                     onOpenAppearance = { navController.navigate(Destinations.SETTINGS_APPEARANCE) },
                     onOpenReminders = { navController.navigate(Destinations.SETTINGS_REMINDERS) },
+                    onOpenCustomTasks = { navController.navigate(Destinations.SETTINGS_CUSTOM_TASKS) },
                     onOpenBackup = { navController.navigate(Destinations.SETTINGS_BACKUP) },
                     onOpenStartup = { navController.navigate(Destinations.STARTUP) },
                 )
@@ -227,6 +229,11 @@ fun GarageNavHost(
             }
             composable(Destinations.SETTINGS_APPEARANCE) {
                 AppearanceSettingsScreen(
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Destinations.SETTINGS_CUSTOM_TASKS) {
+                CustomTasksScreen(
                     onBack = { navController.popBackStack() },
                 )
             }

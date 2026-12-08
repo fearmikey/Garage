@@ -52,4 +52,18 @@
     <string name="maint_notes_markdown_hint">Markdown wird unterstützt</string>
     <string name="maint_notes_show_more">Mehr anzeigen</string>
     <string name="maint_notes_show_less">Weniger anzeigen</string>
+    <string name="maint_task_add_custom">Eigene Aufgabe hinzufügen…</string>
+    <string name="maint_task_add_custom_title">Eigene Aufgabe hinzufügen</string>
+    <string name="maint_task_name_label">Name der Aufgabe</string>
+    <string name="maint_task_add_custom_hint">Wird unter %1$s für alle Ihre Fahrzeuge gespeichert.</string>
+    <string name="maint_task_add">Hinzufügen</string>
+    <string name="custom_tasks_title">Eigene Aufgaben</string>
+    <string name="custom_tasks_summary">Von Ihnen hinzugefügte Aufgaben umbenennen oder löschen</string>
+    <string name="custom_tasks_empty">Noch keine eigenen Aufgaben. Fügen Sie eine über die Liste „Konkrete Arbeit“ hinzu, wenn Sie einen Service erfassen.</string>
+    <string name="custom_tasks_note">Umbenennen oder Löschen ändert bereits gespeicherte Serviceeinträge nicht.</string>
+    <string name="custom_tasks_rename_title">Aufgabe umbenennen</string>
+    <string name="custom_tasks_rename">Umbenennen</string>
+    <string name="custom_tasks_delete_title">Eigene Aufgabe löschen?</string>
+    <string name="custom_tasks_delete_message">„%1$s“ wird aus der Aufgabenliste entfernt. Serviceeinträge, die sie verwenden, behalten den Namen.</string>
+    <string name="custom_tasks_name_taken">Diese Kategorie hat bereits eine Aufgabe mit diesem Namen.</string>
 </resources>

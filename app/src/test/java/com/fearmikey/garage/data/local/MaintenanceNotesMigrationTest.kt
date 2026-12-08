@@ -31,7 +31,7 @@ class MaintenanceNotesMigrationTest {
         db = DriverManager.getConnection("jdbc:sqlite:${dbFile.path}")
         exec("PRAGMA foreign_keys = ON")
         createStatements(schema(40)).forEach(::exec)
-        SyncSchema.setup().forEach(::exec)
+        SyncSchema.setup(40).forEach(::exec)
         exec("INSERT INTO vehicles (id, vin, make, model, trim) VALUES (1, '', 'Honda', 'Civic', '')")
         exec(
             "INSERT INTO maintenance_records (id, vehicleId, date, mileage, description, cost, category, taskName) " +

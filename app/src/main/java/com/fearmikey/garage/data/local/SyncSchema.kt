@@ -37,7 +37,14 @@ object SyncSchema {
      * @param match SQL that finds this row by its local primary/natural key, written against `NEW`
      *   (rewritten to `OLD` where needed).
      */
-    data class Table(val name: String, val key: Key, val match: String, val hasVehicle: Boolean = true)
+    /**
+     * @param since the schema version that added the table, so older migrations (39 -> 40) and
+     *   tests on older schemas only touch the tables that exist at that point.
+     */
+    data class Table(val name: String, val key: Key, val match: String, val hasVehicle: Boolean = true, val since: Int = 40)
+
+    /** Custom task names (issue #75, v42): global, no vehicle link. */
+    const val CUSTOM_TASKS = "custom_tasks"
 
     private const val BY_ID = "id = NEW.id"
     private const val BY_VEHICLE = "vehicleId = NEW.vehicleId"
@@ -60,7 +67,13 @@ object SyncSchema {
         Table("vehicle_parts_info", Key.Vehicle, BY_VEHICLE),
         Table("vehicle_registration_insurance", Key.Vehicle, BY_VEHICLE),
         Table("recall_campaign_states", Key.VehiclePlus("campaignNumber"), "vehicleId = NEW.vehicleId AND campaignNumber = NEW.campaignNumber"),
+        Table(CUSTOM_TASKS, Key.Random, BY_ID, hasVehicle = false, since = 42),
     )
+
+    fun table(name: String): Table = TABLES.first { it.name == name }
+
+    /** The synced tables of schema [version]. */
+    fun tablesAt(version: Int): List<Table> = TABLES.filter { it.since <= version }
 
     val TABLE_NAMES: Set<String> = TABLES.map { it.name }.toSet()
 
@@ -93,8 +106,8 @@ object SyncSchema {
         is Key.VehiclePlus -> "((SELECT uuid FROM vehicles WHERE id = $row.vehicleId) || '/' || $row.${k.column})"
     }
 
-    /** Statements creating (or re-creating) the four triggers of every synced table. */
-    fun triggers(): List<String> = TABLES.flatMap { triggers(it) }
+    /** Statements creating (or re-creating) the four triggers of every synced table (of schema [version]). */
+    fun triggers(version: Int = Int.MAX_VALUE): List<String> = tablesAt(version).flatMap { triggers(it) }
 
     fun triggers(t: Table): List<String> {
         val n = t.name
@@ -143,8 +156,11 @@ object SyncSchema {
         )
     }
 
-    /** Everything a v40 database needs beyond Room's own tables (idempotent; run on create and open). */
-    fun setup(): List<String> = BOOKKEEPING + triggers()
+    /**
+     * Everything the database needs beyond Room's own tables (idempotent; run on create and open).
+     * [version] limits the triggers to the tables of an older schema (migrations, tests).
+     */
+    fun setup(version: Int = Int.MAX_VALUE): List<String> = BOOKKEEPING + triggers(version)
 
     /**
      * The 39 -> 40 migration: adds and backfills `uuid`/`updatedAt` on every synced table, then
@@ -152,7 +168,7 @@ object SyncSchema {
      * first sync pushes every row anyway.
      */
     fun migration39To40(): List<String> = buildList {
-        for (t in TABLES) {
+        for (t in tablesAt(40)) {
             add("ALTER TABLE `${t.name}` ADD COLUMN `uuid` TEXT NOT NULL DEFAULT ''")
             add("ALTER TABLE `${t.name}` ADD COLUMN `updatedAt` INTEGER NOT NULL DEFAULT 0")
             val key = when (val k = t.key) {
@@ -163,6 +179,6 @@ object SyncSchema {
             add("UPDATE `${t.name}` SET uuid = $key, updatedAt = $NOW_MS")
             add("CREATE INDEX IF NOT EXISTS `index_${t.name}_uuid` ON `${t.name}` (`uuid`)")
         }
-        addAll(setup())
+        addAll(setup(40))
     }
 }

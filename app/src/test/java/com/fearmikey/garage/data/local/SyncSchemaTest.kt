@@ -155,8 +155,8 @@ class SyncSchemaTest {
     @Test
     fun setupIsIdempotentAndClearsAStaleApplyingFlag() {
         exec("INSERT INTO sync_state (k, v) VALUES ('applying', '1')")
-        SyncSchema.setup().forEach(::exec)
-        SyncSchema.setup().forEach(::exec)
+        SyncSchema.setup(40).forEach(::exec)
+        SyncSchema.setup(40).forEach(::exec)
         exec("UPDATE vehicles SET make = 'Acura' WHERE id = 1")
         assertEquals(1L, long("SELECT COUNT(*) FROM sync_outbox"))
     }

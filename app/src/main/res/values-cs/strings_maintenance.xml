@@ -61,4 +61,18 @@
     <string name="maint_notes_markdown_hint">Podporuje Markdown</string>
     <string name="maint_notes_show_more">Zobrazit více</string>
     <string name="maint_notes_show_less">Zobrazit méně</string>
+    <string name="maint_task_add_custom">Přidat vlastní úkon…</string>
+    <string name="maint_task_add_custom_title">Přidat vlastní úkon</string>
+    <string name="maint_task_name_label">Název úkonu</string>
+    <string name="maint_task_add_custom_hint">Uloží se do kategorie %1$s pro všechna vaše vozidla.</string>
+    <string name="maint_task_add">Přidat</string>
+    <string name="custom_tasks_title">Vlastní úkony</string>
+    <string name="custom_tasks_summary">Přejmenujte nebo smažte úkony, které jste přidali</string>
+    <string name="custom_tasks_empty">Zatím nemáte žádné vlastní úkony. Přidejte je ze seznamu Konkrétní úkon při zápisu servisu.</string>
+    <string name="custom_tasks_note">Přejmenování nebo smazání úkonu nezmění již uložené servisní záznamy.</string>
+    <string name="custom_tasks_rename_title">Přejmenovat úkon</string>
+    <string name="custom_tasks_rename">Přejmenovat</string>
+    <string name="custom_tasks_delete_title">Smazat vlastní úkon?</string>
+    <string name="custom_tasks_delete_message">„%1$s“ bude odebrán ze seznamu úkonů. Servisní záznamy, které ho používají, si název ponechají.</string>
+    <string name="custom_tasks_name_taken">Tato kategorie už má úkon s tímto názvem.</string>
 </resources>

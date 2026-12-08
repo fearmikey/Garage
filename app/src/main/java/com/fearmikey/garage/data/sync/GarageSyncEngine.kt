@@ -78,35 +78,44 @@ class GarageSyncEngine(
     fun pendingDeletes(): Int =
         db().query("SELECT COUNT(*) FROM sync_outbox o JOIN sync_tombstones t ON t.tbl = o.tbl AND t.uuid = o.uuid").use { it.moveToFirst(); it.getInt(0) }
 
-    fun liveRowCount(): Int = SyncSchema.TABLES.sumOf { t -> db().query("SELECT COUNT(*) FROM `${t.name}`").use { it.moveToFirst(); it.getInt(0) } }
+    /** Live rows in the synced tables, except [excluded] (tables the server doesn't take yet). */
+    fun liveRowCount(excluded: Set<String> = emptySet()): Int =
+        SyncSchema.TABLES.filter { it.name !in excluded }.sumOf { t -> db().query("SELECT COUNT(*) FROM `${t.name}`").use { it.moveToFirst(); it.getInt(0) } }
 
     /** True when the device has nothing at all (fresh install). */
-    fun isEmpty(): Boolean = liveRowCount() == 0
+    fun isEmpty(excluded: Set<String> = emptySet()): Boolean = liveRowCount(excluded) == 0
 
     // Push
 
-    /** Everything this device has: rows plus tombstones (the first sync with a server). */
-    fun collectAll(): List<OutgoingRecord> = buildList {
+    /**
+     * Everything this device has: rows plus tombstones (the first sync with a server). [excluded]
+     * tables (ones the server doesn't support yet, see [GarageSyncRepository]) are left out.
+     */
+    fun collectAll(excluded: Set<String> = emptySet()): List<OutgoingRecord> = buildList {
         val vehicleUuids = vehicleUuidsById()
         for (t in SyncSchema.TABLES) {
+            if (t.name in excluded) continue
             db().query("SELECT * FROM `${t.name}`").use { c ->
                 while (c.moveToNext()) add(outgoing(t.name, c, vehicleUuids, base = 0, outboxSeq = null))
             }
         }
         db().query("SELECT tbl, uuid, deletedAt FROM sync_tombstones").use { c ->
-            while (c.moveToNext()) add(tombstone(c.getString(0), c.getString(1), c.getLong(2), 0, null))
+            while (c.moveToNext()) {
+                if (c.getString(0) in excluded) continue
+                add(tombstone(c.getString(0), c.getString(1), c.getLong(2), 0, null))
+            }
         }
     }.sortedBy { SyncWire.tableOrder(it.entity) }
 
-    /** The rows changed since the last push. */
-    fun collectOutbox(): List<OutgoingRecord> {
+    /** The rows changed since the last push. [excluded] tables stay queued for a later server. */
+    fun collectOutbox(excluded: Set<String> = emptySet()): List<OutgoingRecord> {
         val vehicleUuids = vehicleUuidsById()
         val entries = db().query("SELECT tbl, uuid, base, seq FROM sync_outbox ORDER BY seq").use { c ->
             buildList { while (c.moveToNext()) add(listOf(c.getString(0), c.getString(1), c.getLong(2), c.getLong(3))) }
         }
         return entries.mapNotNull { (tbl, uuid, base, seq) ->
             tbl as String; uuid as String; base as Long; seq as Long
-            if (tbl !in SyncSchema.TABLE_NAMES) return@mapNotNull null
+            if (tbl !in SyncSchema.TABLE_NAMES || tbl in excluded) return@mapNotNull null
             db().query("SELECT * FROM `$tbl` WHERE uuid = ?", arrayOf(uuid)).use { c ->
                 if (c.moveToFirst()) return@mapNotNull outgoing(tbl, c, vehicleUuids, base, seq)
             }
@@ -124,9 +133,17 @@ class GarageSyncEngine(
 
     fun maxOutboxSeq(): Long = db().query("SELECT COALESCE(MAX(seq), 0) FROM sync_outbox").use { it.moveToFirst(); it.getLong(0) }
 
-    /** After a full first push: everything queued up to [seq] is on the server now. */
-    fun clearOutboxUpTo(seq: Long) {
-        db().delete("sync_outbox", "seq <= ?", arrayOf<Any>(seq))
+    /**
+     * After a full first push: everything queued up to [seq] is on the server now, except the
+     * [excluded] tables, which weren't sent and stay queued.
+     */
+    fun clearOutboxUpTo(seq: Long, excluded: Set<String> = emptySet()) {
+        if (excluded.isEmpty()) {
+            db().delete("sync_outbox", "seq <= ?", arrayOf<Any>(seq))
+        } else {
+            val marks = excluded.joinToString { "?" }
+            db().delete("sync_outbox", "seq <= ? AND tbl NOT IN ($marks)", (listOf<Any>(seq) + excluded).toTypedArray())
+        }
         db().execSQL("DELETE FROM sync_tombstones WHERE NOT EXISTS (SELECT 1 FROM sync_outbox o WHERE o.tbl = sync_tombstones.tbl AND o.uuid = sync_tombstones.uuid)")
     }
 

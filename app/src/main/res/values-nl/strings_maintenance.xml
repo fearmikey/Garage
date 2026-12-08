@@ -52,4 +52,18 @@
     <string name="maint_notes_markdown_hint">Markdown wordt ondersteund</string>
     <string name="maint_notes_show_more">Meer tonen</string>
     <string name="maint_notes_show_less">Minder tonen</string>
+    <string name="maint_task_add_custom">Eigen taak toevoegen…</string>
+    <string name="maint_task_add_custom_title">Eigen taak toevoegen</string>
+    <string name="maint_task_name_label">Naam van de taak</string>
+    <string name="maint_task_add_custom_hint">Opgeslagen onder %1$s voor al je voertuigen.</string>
+    <string name="maint_task_add">Toevoegen</string>
+    <string name="custom_tasks_title">Eigen taken</string>
+    <string name="custom_tasks_summary">Taken die je hebt toegevoegd hernoemen of verwijderen</string>
+    <string name="custom_tasks_empty">Nog geen eigen taken. Voeg er een toe via de lijst Specifieke taak wanneer je onderhoud registreert.</string>
+    <string name="custom_tasks_note">Een taak hernoemen of verwijderen verandert al opgeslagen onderhoudsrecords niet.</string>
+    <string name="custom_tasks_rename_title">Taak hernoemen</string>
+    <string name="custom_tasks_rename">Hernoemen</string>
+    <string name="custom_tasks_delete_title">Eigen taak verwijderen?</string>
+    <string name="custom_tasks_delete_message">‘%1$s’ wordt uit de takenlijst verwijderd. Onderhoudsrecords die de taak gebruiken behouden de naam.</string>
+    <string name="custom_tasks_name_taken">Deze categorie heeft al een taak met deze naam.</string>
 </resources>

@@ -70,6 +70,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.fearmikey.garage.R
 import com.fearmikey.garage.ui.util.label
+import com.fearmikey.garage.data.schedule.CustomTaskNames
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalContext
@@ -348,8 +350,11 @@ internal fun AddEditMaintenanceRecordSheet(
     currencySymbol: String = "$",
     receiptFileProvider: (String) -> File? = { null },
     vehicleType: VehicleType = VehicleType.CAR,
+    customTasksViewModel: CustomTasksViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val customTasks by customTasksViewModel.tasks.collectAsStateWithLifecycle()
+    var showAddTaskDialog by remember { mutableStateOf(value = false) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var description by remember { mutableStateOf(initial?.description.orEmpty()) }
     var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }
@@ -399,14 +404,9 @@ internal fun AddEditMaintenanceRecordSheet(
     // "Coolant flush" both under Fluids. Picking one of these (rather than "Other / custom")
     // is what lets MaintenanceScheduleEngine track each task's due date independently instead
     // of conflating every task in the same category.
-    val taskOptions = remember(category, vehicleType) {
-        MaintenanceScheduleRules.rules
-            .asSequence()
-            .filter { it.category == category && it.appliesTo(vehicleType) }
-            .map { it.taskName }
-            .distinctBy { it.lowercase() }
-            .sorted()
-            .toList()
+    // Built-in tasks first, then the user's custom tasks for the category (issue #75).
+    val taskOptions = remember(category, vehicleType, customTasks, initial?.taskName) {
+        CustomTaskNames.options(category, vehicleType, customTasks, current = initial?.taskName).map { it.name }
     }
     // Display names for the options (task names are stored in English, see formatTaskName).
     val localContext = LocalContext.current
@@ -441,6 +441,26 @@ internal fun AddEditMaintenanceRecordSheet(
         ) {
             DatePicker(state = datePickerState)
         }
+    }
+
+    val currentCategory = category
+    if (showAddTaskDialog && currentCategory != null) {
+        AddCustomTaskDialog(
+            categoryLabel = currentCategory.label(),
+            onDismiss = { showAddTaskDialog = false },
+            onConfirm = { typed ->
+                customTasksViewModel.add(currentCategory, typed)?.let { name ->
+                    val previous = taskName
+                    taskName = name
+                    isDeferred = false // custom tasks are never deferrable
+                    // Fill the description like picking a built-in task does, unless the user typed their own.
+                    val known = description.isBlank() || description.equals(previous, ignoreCase = true) ||
+                        taskOptions.any { it.equals(description, ignoreCase = true) || localizedTaskOptions[it].equals(description, ignoreCase = true) }
+                    if (known) description = name
+                }
+                showAddTaskDialog = false
+            },
+        )
     }
 
     val focusManager = LocalFocusManager.current
@@ -518,7 +538,8 @@ internal fun AddEditMaintenanceRecordSheet(
                 }
             }
 
-            if (taskOptions.isNotEmpty()) {
+            // Shown for every category, so a custom task can be added even where no built-in task exists.
+            if (category != null) {
                 ExposedDropdownMenuBox(
                     expanded = taskMenuExpanded,
                     onExpandedChange = { taskMenuExpanded = it },
@@ -576,6 +597,15 @@ internal fun AddEditMaintenanceRecordSheet(
                                 },
                             )
                         }
+                        HorizontalDivider()
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.maint_task_add_custom)) },
+                            leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                            onClick = {
+                                taskMenuExpanded = false
+                                showAddTaskDialog = true
+                            },
+                        )
                     }
                 }
             }

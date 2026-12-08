@@ -52,4 +52,18 @@
     <string name="maint_notes_markdown_hint">Markdown desteklenir</string>
     <string name="maint_notes_show_more">Daha fazla göster</string>
     <string name="maint_notes_show_less">Daha az göster</string>
+    <string name="maint_task_add_custom">Özel görev ekle…</string>
+    <string name="maint_task_add_custom_title">Özel görev ekle</string>
+    <string name="maint_task_name_label">Görev adı</string>
+    <string name="maint_task_add_custom_hint">Tüm araçlarınız için %1$s altında kaydedilir.</string>
+    <string name="maint_task_add">Ekle</string>
+    <string name="custom_tasks_title">Özel görevler</string>
+    <string name="custom_tasks_summary">Eklediğiniz görevleri yeniden adlandırın veya silin</string>
+    <string name="custom_tasks_empty">Henüz özel görev yok. Bakım kaydederken Belirli işlem listesinden bir tane ekleyin.</string>
+    <string name="custom_tasks_note">Bir görevi yeniden adlandırmak veya silmek, kaydettiğiniz bakım kayıtlarını değiştirmez.</string>
+    <string name="custom_tasks_rename_title">Görevi yeniden adlandır</string>
+    <string name="custom_tasks_rename">Yeniden adlandır</string>
+    <string name="custom_tasks_delete_title">Özel görev silinsin mi?</string>
+    <string name="custom_tasks_delete_message">“%1$s” görev listesinden kaldırılacak. Bu görevi kullanan bakım kayıtları adı korur.</string>
+    <string name="custom_tasks_name_taken">Bu kategoride bu adla bir görev zaten var.</string>
 </resources>

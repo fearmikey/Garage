@@ -57,4 +57,18 @@
     <string name="maint_notes_markdown_hint">Markdown کی سہولت موجود ہے</string>
     <string name="maint_notes_show_more">مزید دکھائیں</string>
     <string name="maint_notes_show_less">کم دکھائیں</string>
+    <string name="maint_task_add_custom">اپنا کام شامل کریں…</string>
+    <string name="maint_task_add_custom_title">اپنا کام شامل کریں</string>
+    <string name="maint_task_name_label">کام کا نام</string>
+    <string name="maint_task_add_custom_hint">آپ کی تمام گاڑیوں کے لیے %1$s کے تحت محفوظ ہوگا۔</string>
+    <string name="maint_task_add">شامل کریں</string>
+    <string name="custom_tasks_title">اپنے کام</string>
+    <string name="custom_tasks_summary">آپ کے شامل کردہ کاموں کا نام بدلیں یا انہیں حذف کریں</string>
+    <string name="custom_tasks_empty">ابھی کوئی اپنا کام نہیں ہے۔ سروس درج کرتے وقت مخصوص کام کی فہرست سے شامل کریں۔</string>
+    <string name="custom_tasks_note">کسی کام کا نام بدلنے یا اسے حذف کرنے سے آپ کے محفوظ شدہ سروس ریکارڈ تبدیل نہیں ہوتے۔</string>
+    <string name="custom_tasks_rename_title">کام کا نام بدلیں</string>
+    <string name="custom_tasks_rename">نام بدلیں</string>
+    <string name="custom_tasks_delete_title">اپنا کام حذف کریں؟</string>
+    <string name="custom_tasks_delete_message">“%1$s” کاموں کی فہرست سے ہٹا دیا جائے گا۔ جن سروس ریکارڈز میں یہ استعمال ہوا ہے ان میں نام برقرار رہے گا۔</string>
+    <string name="custom_tasks_name_taken">اس زمرے میں اس نام کا کام پہلے سے موجود ہے۔</string>
 </resources>

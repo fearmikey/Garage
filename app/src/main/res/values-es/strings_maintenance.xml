@@ -54,4 +54,18 @@
     <string name="maint_notes_markdown_hint">Admite Markdown</string>
     <string name="maint_notes_show_more">Mostrar más</string>
     <string name="maint_notes_show_less">Mostrar menos</string>
+    <string name="maint_task_add_custom">Añadir tarea personalizada…</string>
+    <string name="maint_task_add_custom_title">Añadir tarea personalizada</string>
+    <string name="maint_task_name_label">Nombre de la tarea</string>
+    <string name="maint_task_add_custom_hint">Se guarda en %1$s para todos tus vehículos.</string>
+    <string name="maint_task_add">Añadir</string>
+    <string name="custom_tasks_title">Tareas personalizadas</string>
+    <string name="custom_tasks_summary">Cambia el nombre o elimina las tareas que añadiste</string>
+    <string name="custom_tasks_empty">Aún no hay tareas personalizadas. Añade una desde la lista Tarea concreta al registrar un mantenimiento.</string>
+    <string name="custom_tasks_note">Cambiar el nombre o eliminar una tarea no modifica los registros que ya guardaste.</string>
+    <string name="custom_tasks_rename_title">Cambiar nombre de la tarea</string>
+    <string name="custom_tasks_rename">Cambiar nombre</string>
+    <string name="custom_tasks_delete_title">¿Eliminar tarea personalizada?</string>
+    <string name="custom_tasks_delete_message">«%1$s» se quitará de la lista de tareas. Los registros que la usan conservan el nombre.</string>
+    <string name="custom_tasks_name_taken">Esta categoría ya tiene una tarea con este nombre.</string>
 </resources>

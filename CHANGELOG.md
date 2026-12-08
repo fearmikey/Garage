@@ -4,6 +4,7 @@
 
 * **Indonesian Rupiah:** IDR (Rp) is now in the currency picker.
 * **Settings Sync with Garage Server:** Settings that mean the same on the phone and on Garage Server sync both ways: units, currency, theme, cost totals (mods, purchase price), mileage reimbursement rate, maintenance and document reminder windows, default hidden tabs, dashboard cards and the default vehicle. The newest change wins per setting. Turn it off with "Sync settings" in Garage Server sync settings. Servers without settings support are skipped.
+* **Custom Service Tasks:** The Specific task list of a service record has "Add custom task…", so tasks like "Manual transmission flush" stay in their category's list for every vehicle, next to the built-in tasks. Rename or delete them in Settings › Custom tasks; saved records keep the name they were logged with. They're in backups and sync with Garage Server versions that support them (DB v41 → v42).
 
 ## [1.5.1] - 2026-11-30
 

@@ -59,7 +59,9 @@ data class MergePlan(
  *   description) + cost, and the other tables by their natural fields (title, part, component...);
  *   records linked to the same LubeLogger record always match;
  * - 1:1 tables (specs, registration, parts) and natural-key tables (ignored rules, recalls) take
- *   the key derived from the server vehicle, so they line up with the server's copy by themselves.
+ *   the key derived from the server vehicle, so they line up with the server's copy by themselves;
+ * - tables without a vehicle (custom task names) match across the whole server: custom tasks by
+ *   category + name, case-insensitively.
  *
  * Each server record matches at most one local row (first come, in local order).
  */
@@ -130,9 +132,10 @@ object SyncMerge {
                     continue
                 }
                 if (key != l.uuid) renames[table.name to l.uuid] = key
-                if (table.key != SyncSchema.Key.Random || serverVehicle == null) continue
+                val global = !table.hasVehicle
+                if (table.key != SyncSchema.Key.Random || (!global && serverVehicle == null)) continue
                 val s = serverLive[table.name].orEmpty().firstOrNull { s ->
-                    (s.entity to s.uuid) !in used && s.fields.str(VEHICLE_UUID) == serverVehicle && sameRecord(table.name, l.fields, s.fields)
+                    (s.entity to s.uuid) !in used && (global || s.fields.str(VEHICLE_UUID) == serverVehicle) && sameRecord(table.name, l.fields, s.fields)
                 } ?: continue
                 link(l, s)
             }
@@ -242,6 +245,7 @@ object SyncMerge {
             "custom_maintenance_rules" -> sameText(a, b, "taskName")
             "torque_specs" -> sameText(a, b, "component")
             "vehicle_notes" -> sameText(a, b, "title") && norm(a.str("content")) == norm(b.str("content"))
+            SyncSchema.CUSTOM_TASKS -> sameText(a, b, "name") && a.str("category") == b.str("category")
             // A table this version doesn't know: only identical content counts.
             else -> sameContent(a, b)
         }

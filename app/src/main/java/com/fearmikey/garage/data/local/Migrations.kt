@@ -71,8 +71,29 @@ val MIGRATION_40_41: Migration = object : Migration(40, 41) {
     }
 }
 
+/**
+ * Statements of [MIGRATION_41_42]: the `custom_tasks` table exactly as Room exports it in v42,
+ * its uuid index and its sync triggers. Kept separate so JVM tests can run them on desktop SQLite.
+ */
+internal val MIGRATION_41_42_STATEMENTS: List<String> = listOf(
+    "CREATE TABLE IF NOT EXISTS `custom_tasks` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+        "`category` TEXT NOT NULL, `createdAt` INTEGER NOT NULL DEFAULT 0, `uuid` TEXT NOT NULL DEFAULT '', " +
+        "`updatedAt` INTEGER NOT NULL DEFAULT 0)",
+    "CREATE INDEX IF NOT EXISTS `index_custom_tasks_uuid` ON `custom_tasks` (`uuid`)",
+) + SyncSchema.triggers(SyncSchema.table(SyncSchema.CUSTOM_TASKS))
+
+/**
+ * Custom task names (issue #75): a global list of task names per maintenance category, synced
+ * with Garage Server. Starts empty; databases restored from older backups get it on migration.
+ */
+val MIGRATION_41_42: Migration = object : Migration(41, 42) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_41_42_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
-val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41)
+val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42)
 
 /**
  * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every

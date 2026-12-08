@@ -94,6 +94,10 @@ object DatabaseModule {
         database.supplyDao()
 
     @Provides
+    fun provideCustomTaskDao(database: GarageDatabase): com.fearmikey.garage.data.local.dao.CustomTaskDao =
+        database.customTaskDao()
+
+    @Provides
     fun provideLubeLoggerPendingDeleteDao(database: GarageDatabase): com.fearmikey.garage.data.local.dao.LubeLoggerPendingDeleteDao =
         database.lubeLoggerPendingDeleteDao()
 }
