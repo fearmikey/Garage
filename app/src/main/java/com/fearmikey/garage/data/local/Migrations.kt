@@ -4,6 +4,8 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
+import com.fearmikey.garage.data.local.entity.MaintenanceCategory
+import com.fearmikey.garage.data.schedule.MaintenanceCategoryClassifier
 
 /**
  * Hand-written migrations, for schema changes Room's auto-migrations can't express. Every
@@ -116,9 +118,43 @@ val MIGRATION_42_43: Migration = object : Migration(42, 43) {
     }
 }
 
+/** Maintenance records [MIGRATION_43_44] may re-file: Other, with no built-in task chosen. */
+internal const val REFILE_OTHER_SELECT_SQL =
+    "SELECT `id`, `description` FROM `maintenance_records` " +
+        "WHERE `category` = 'OTHER' AND (`taskName` IS NULL OR trim(`taskName`) = '')"
+
+/** Sets the category (arg 1) of one record (arg 2), only if it is still Other. */
+internal const val REFILE_OTHER_UPDATE_SQL =
+    "UPDATE `maintenance_records` SET `category` = ? WHERE `id` = ? AND `category` = 'OTHER'"
+
+/**
+ * New categories for the (id, description) rows of [REFILE_OTHER_SELECT_SQL]: those whose description
+ * names a specific part or system. Unmatched rows stay Other and are left out.
+ */
+internal fun refiledOtherCategories(rows: List<Pair<Long, String>>): List<Pair<Long, MaintenanceCategory>> =
+    rows.mapNotNull { (id, description) -> MaintenanceCategoryClassifier.classify(description)?.let { id to it } }
+
+/**
+ * Data only, no schema change (issue #73): one-time re-file of Other maintenance records that have
+ * no task, by the keywords in their description (records synced from LubeLogger all arrived as
+ * Other). Running as a migration makes it happen exactly once per database; categories set by hand
+ * afterwards are never touched again. The update triggers (see [SyncSchema]) stamp `updatedAt`,
+ * and the changed fingerprint makes the next LubeLogger sync push the new category.
+ */
+val MIGRATION_43_44: Migration = object : Migration(43, 44) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        val rows = db.query(REFILE_OTHER_SELECT_SQL).use { cursor ->
+            buildList { while (cursor.moveToNext()) add(cursor.getLong(0) to cursor.getString(1).orEmpty()) }
+        }
+        for ((id, category) in refiledOtherCategories(rows)) {
+            db.execSQL(REFILE_OTHER_UPDATE_SQL, arrayOf<Any>(category.name, id))
+        }
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
 val ALL_MANUAL_MIGRATIONS: Array<Migration> =
-    arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43)
+    arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43, MIGRATION_43_44)
 
 /**
  * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every

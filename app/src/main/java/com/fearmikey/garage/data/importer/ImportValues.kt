@@ -1,6 +1,7 @@
 package com.fearmikey.garage.data.importer
 
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
+import com.fearmikey.garage.data.schedule.MaintenanceCategoryClassifier
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
@@ -105,48 +106,13 @@ object ImportValues {
     fun spritmonitorCostTypeName(raw: String): String =
         raw.trim().toIntOrNull()?.let { spritmonitorCostTypes[it] } ?: raw.trim()
 
-    private val maintenanceKeywords: List<Pair<String, MaintenanceCategory>> = listOf(
-        "oil" to MaintenanceCategory.FLUIDS,
-        "öl" to MaintenanceCategory.FLUIDS,
-        "fluid" to MaintenanceCategory.FLUIDS,
-        "tire" to MaintenanceCategory.TIRES,
-        "tyre" to MaintenanceCategory.TIRES,
-        "reifen" to MaintenanceCategory.TIRES,
-        "brake" to MaintenanceCategory.BRAKES,
-        "bremse" to MaintenanceCategory.BRAKES,
-        "battery" to MaintenanceCategory.BATTERY,
-        "batterie" to MaintenanceCategory.BATTERY,
-        "filter" to MaintenanceCategory.FILTERS,
-        "inspection" to MaintenanceCategory.INSPECTION,
-        "supervisory" to MaintenanceCategory.INSPECTION,
-        "mot" to MaintenanceCategory.INSPECTION,
-        "tüv" to MaintenanceCategory.INSPECTION,
-        "tuv" to MaintenanceCategory.INSPECTION,
-        "repair" to MaintenanceCategory.REPAIR,
-        "reparatur" to MaintenanceCategory.REPAIR,
-        "spare part" to MaintenanceCategory.REPAIR,
-        "ersatzteil" to MaintenanceCategory.REPAIR,
-        "maintenance" to MaintenanceCategory.OTHER,
-        "wartung" to MaintenanceCategory.OTHER,
-        "service" to MaintenanceCategory.OTHER,
-        "tuning" to MaintenanceCategory.OTHER,
-        "accessor" to MaintenanceCategory.OTHER,
-        "zubehör" to MaintenanceCategory.OTHER,
-    )
-
     /**
      * Classifies a cost type name from another app. Returns the maintenance category and whether the entry is
      * maintenance at all; unknown types and running costs (insurance, tax, parking...) are not maintenance.
+     * Uses the keyword table shared with the LubeLogger sync ([MaintenanceCategoryClassifier]).
      */
-    fun classifyCost(typeName: String): Pair<MaintenanceCategory, Boolean> {
-        val name = typeName.trim().lowercase()
-        val words = name.split(Regex("[^\\p{L}]+")).filter { it.isNotEmpty() }
-        for ((keyword, category) in maintenanceKeywords) {
-            val match = if (keyword.length <= 3) keyword in words else name.contains(keyword)
-            if (match) return category to true
-        }
-        return MaintenanceCategory.OTHER to false
-    }
+    fun classifyCost(typeName: String): Pair<MaintenanceCategory, Boolean> =
+        MaintenanceCategoryClassifier.match(typeName)?.let { it to true } ?: (MaintenanceCategory.OTHER to false)
 
     /** Spritmonitor fuel sort codes mapped to a stored fuel grade (FuelGrade name or free text). */
     fun spritmonitorFuelGrade(code: Int?): String? = when (code) {
