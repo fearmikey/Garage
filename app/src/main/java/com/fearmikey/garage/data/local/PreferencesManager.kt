@@ -6,14 +6,19 @@ import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.MutablePreferences
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.fearmikey.garage.data.repository.OverdueRemindFrequency
+import com.fearmikey.garage.data.sync.SettingsSync
 import com.fearmikey.garage.obd.ObdAdapterConfig
 import com.fearmikey.garage.obd.ObdAdapterType
 import com.fearmikey.garage.ui.util.AppCurrency
 import com.fearmikey.garage.ui.util.UnitSystem
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "garage_preferences")
@@ -71,7 +76,108 @@ class PreferencesManager(private val context: Context) {
         const val DEFAULT_DOCUMENT_EXPIRATION_DAYS_WINDOW = 30
         /** IRS 2026 standard business mileage rate ($/mi), used until the user sets their own. */
         const val DEFAULT_MILEAGE_REIMBURSEMENT_RATE = 0.725
+
+        /**
+         * Garage Server settings sync, per shared setting: when the user last changed it on this phone
+         * (phone clock, ms; only the setters below write it) ...
+         */
+        fun settingsStampKey(syncKey: String) = longPreferencesKey("settings_sync_updated_at_$syncKey")
+
+        /**
+         * ... or the server's `updatedAt` of the value adopted from Garage Server (server clock,
+         * [applySyncedSettings]). At most one of the two is set. Like the settings themselves, both
+         * live only in this DataStore: backups (database + images) and restores never touch them,
+         * and Android backup is off.
+         */
+        fun settingsServerStampKey(syncKey: String) = longPreferencesKey("settings_sync_server_at_$syncKey")
+
+        /** The newest local change to any shared setting; the edit trigger watches it. */
+        val SETTINGS_LOCAL_CHANGE_KEY = longPreferencesKey("settings_sync_local_change_at")
+
+        private class Shared<T>(val key: Preferences.Key<T>, val default: T?)
+
+        /** DataStore key and default behind each [SettingsSync] key. */
+        private val SHARED: Map<String, Shared<*>> = mapOf(
+            SettingsSync.UNITS to Shared(UNITS_KEY, "imperial"),
+            SettingsSync.CURRENCY to Shared(CURRENCY_KEY, "USD"),
+            SettingsSync.THEME to Shared(THEME_KEY, "system"),
+            SettingsSync.INCLUDE_MODS to Shared(INCLUDE_MODS_IN_COST_KEY, false),
+            SettingsSync.INCLUDE_PURCHASE to Shared(INCLUDE_PURCHASE_IN_COST_KEY, false),
+            SettingsSync.MILEAGE_RATE to Shared(MILEAGE_REIMBURSEMENT_RATE_KEY, DEFAULT_MILEAGE_REIMBURSEMENT_RATE),
+            SettingsSync.MAINTENANCE_MILEAGE to Shared(MAINTENANCE_MILEAGE_WINDOW_KEY, DEFAULT_MAINTENANCE_MILEAGE_WINDOW),
+            SettingsSync.MAINTENANCE_DAYS to Shared(MAINTENANCE_DAYS_WINDOW_KEY, DEFAULT_MAINTENANCE_DAYS_WINDOW),
+            SettingsSync.DOCUMENT_DAYS to Shared(DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY, DEFAULT_DOCUMENT_EXPIRATION_DAYS_WINDOW),
+            SettingsSync.HIDDEN_TABS to Shared(DEFAULT_HIDDEN_TABS_KEY, ""),
+            SettingsSync.FUEL_TREND to Shared(SHOW_FUEL_TREND_GRAPH_KEY, true),
+            SettingsSync.FLEET_OVERVIEW to Shared(SHOW_FLEET_OVERVIEW_KEY, false),
+            SettingsSync.DEFAULT_VEHICLE to Shared(DEFAULT_VEHICLE_ID_KEY, null),
+        )
     }
+
+    /**
+     * A shared setting as stored: [raw] with the default applied (null only for no default vehicle),
+     * [editedAt] (phone clock) / [serverAt] (server clock), 0 when not set.
+     */
+    data class SharedSetting(val raw: Any?, val editedAt: Long, val serverAt: Long)
+
+    /** A value from Garage Server: written only if the edit stamp is still [expectedEditedAt] (no local edit meanwhile). */
+    data class SyncedSettingWrite(
+        val syncKey: String,
+        val writeValue: Boolean,
+        val raw: Any?,
+        val serverAt: Long,
+        val expectedEditedAt: Long,
+    )
+
+    /**
+     * Sets a shared setting from the UI and stamps it when the effective value changes (picking the
+     * value that is already in use, e.g. the default during onboarding, doesn't count as a change).
+     * The stamp always moves forward, so it beats a server time adopted earlier.
+     */
+    private fun <T> MutablePreferences.setShared(syncKey: String, key: Preferences.Key<T>, value: T?, default: T?) {
+        val changed = (this[key] ?: default) != value
+        if (value == null) remove(key) else this[key] = value
+        if (changed) {
+            val stampKey = settingsStampKey(syncKey)
+            val now = SettingsSync.nextStamp(this[stampKey] ?: 0L, System.currentTimeMillis())
+            this[stampKey] = now
+            remove(settingsServerStampKey(syncKey))
+            this[SETTINGS_LOCAL_CHANGE_KEY] = now
+        }
+    }
+
+    /** Every shared setting with its stamps. */
+    suspend fun readSharedSettings(): Map<String, SharedSetting> {
+        val p = context.dataStore.data.first()
+        return SHARED.mapValues { (syncKey, shared) ->
+            SharedSetting(p[shared.key] ?: shared.default, p[settingsStampKey(syncKey)] ?: 0L, p[settingsServerStampKey(syncKey)] ?: 0L)
+        }
+    }
+
+    /** Writes values adopted from Garage Server with the server's stamps (never "now"); doesn't count as a local change. */
+    suspend fun applySyncedSettings(writes: List<SyncedSettingWrite>) {
+        if (writes.isEmpty()) return
+        context.dataStore.edit { p ->
+            for (w in writes) {
+                val shared = SHARED[w.syncKey] ?: continue
+                val stampKey = settingsStampKey(w.syncKey)
+                if ((p[stampKey] ?: 0L) != w.expectedEditedAt) continue
+                if (w.writeValue) {
+                    @Suppress("UNCHECKED_CAST")
+                    val key = shared.key as Preferences.Key<Any>
+                    if (w.raw == null) p.remove(key) else p[key] = w.raw
+                }
+                p.remove(stampKey)
+                val serverKey = settingsServerStampKey(w.syncKey)
+                if (w.serverAt > 0) p[serverKey] = w.serverAt else p.remove(serverKey)
+            }
+        }
+    }
+
+    /** Changes whenever the user changes a shared setting (not when sync writes one). */
+    val sharedSettingsLocalChange: Flow<Long> = context.dataStore.data
+        .map { it[SETTINGS_LOCAL_CHANGE_KEY] ?: 0L }
+        .distinctUntilChanged()
 
     val unitsType: Flow<String> = context.dataStore.data
         .map { preferences ->
@@ -282,21 +388,15 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setUnitsType(units: String) {
-        context.dataStore.edit { preferences ->
-            preferences[UNITS_KEY] = units
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.UNITS, UNITS_KEY, units, "imperial") }
     }
 
     suspend fun setCurrencyCode(currencyCode: String) {
-        context.dataStore.edit { preferences ->
-            preferences[CURRENCY_KEY] = currencyCode
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.CURRENCY, CURRENCY_KEY, currencyCode, "USD") }
     }
 
     suspend fun setThemeType(theme: String) {
-        context.dataStore.edit { preferences ->
-            preferences[THEME_KEY] = theme
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.THEME, THEME_KEY, theme, "system") }
     }
 
     suspend fun setAmoledDark(enabled: Boolean) {
@@ -330,25 +430,15 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setDefaultVehicleId(vehicleId: Long?) {
-        context.dataStore.edit { preferences ->
-            if (vehicleId != null) {
-                preferences[DEFAULT_VEHICLE_ID_KEY] = vehicleId
-            } else {
-                preferences.remove(DEFAULT_VEHICLE_ID_KEY)
-            }
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.DEFAULT_VEHICLE, DEFAULT_VEHICLE_ID_KEY, vehicleId, null) }
     }
 
     suspend fun setMaintenanceMileageWindow(miles: Int) {
-        context.dataStore.edit { preferences ->
-            preferences[MAINTENANCE_MILEAGE_WINDOW_KEY] = miles
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.MAINTENANCE_MILEAGE, MAINTENANCE_MILEAGE_WINDOW_KEY, miles, DEFAULT_MAINTENANCE_MILEAGE_WINDOW) }
     }
 
     suspend fun setMaintenanceDaysWindow(days: Int) {
-        context.dataStore.edit { preferences ->
-            preferences[MAINTENANCE_DAYS_WINDOW_KEY] = days
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.MAINTENANCE_DAYS, MAINTENANCE_DAYS_WINDOW_KEY, days, DEFAULT_MAINTENANCE_DAYS_WINDOW) }
     }
 
     suspend fun setModsGridView(isGrid: Boolean) {
@@ -358,15 +448,11 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setIncludeModsInCost(includeMods: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[INCLUDE_MODS_IN_COST_KEY] = includeMods
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.INCLUDE_MODS, INCLUDE_MODS_IN_COST_KEY, includeMods, false) }
     }
 
     suspend fun setIncludePurchaseInCost(include: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[INCLUDE_PURCHASE_IN_COST_KEY] = include
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.INCLUDE_PURCHASE, INCLUDE_PURCHASE_IN_COST_KEY, include, false) }
     }
 
     suspend fun setAffiliateLinksEnabled(enabled: Boolean) {
@@ -376,9 +462,7 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setShowFuelTrendGraph(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[SHOW_FUEL_TREND_GRAPH_KEY] = enabled
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.FUEL_TREND, SHOW_FUEL_TREND_GRAPH_KEY, enabled, true) }
     }
 
     suspend fun setFuelTripDistanceMode(enabled: Boolean) {
@@ -388,9 +472,7 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setShowFleetOverview(enabled: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[SHOW_FLEET_OVERVIEW_KEY] = enabled
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.FLEET_OVERVIEW, SHOW_FLEET_OVERVIEW_KEY, enabled, false) }
     }
 
     suspend fun setDocumentExpirationRemindersEnabled(enabled: Boolean) {
@@ -400,9 +482,7 @@ class PreferencesManager(private val context: Context) {
     }
 
     suspend fun setDocumentExpirationDaysWindow(days: Int) {
-        context.dataStore.edit { preferences ->
-            preferences[DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY] = days
-        }
+        context.dataStore.edit { it.setShared(SettingsSync.DOCUMENT_DAYS, DOCUMENT_EXPIRATION_DAYS_WINDOW_KEY, days, DEFAULT_DOCUMENT_EXPIRATION_DAYS_WINDOW) }
     }
 
     suspend fun setOverdueRemindFrequency(frequency: OverdueRemindFrequency) {
@@ -457,11 +537,11 @@ class PreferencesManager(private val context: Context) {
         .map { preferences -> preferences[ACTIVE_TRIP_VEHICLE_ID_KEY] }
 
     suspend fun setMileageReimbursementRate(rate: Double) {
-        context.dataStore.edit { preferences -> preferences[MILEAGE_REIMBURSEMENT_RATE_KEY] = rate }
+        context.dataStore.edit { it.setShared(SettingsSync.MILEAGE_RATE, MILEAGE_REIMBURSEMENT_RATE_KEY, rate, DEFAULT_MILEAGE_REIMBURSEMENT_RATE) }
     }
 
     suspend fun setDefaultHiddenTabs(raw: String) {
-        context.dataStore.edit { preferences -> preferences[DEFAULT_HIDDEN_TABS_KEY] = raw }
+        context.dataStore.edit { it.setShared(SettingsSync.HIDDEN_TABS, DEFAULT_HIDDEN_TABS_KEY, raw, "") }
     }
 
     suspend fun setActiveTripDistance(distance: Double) {

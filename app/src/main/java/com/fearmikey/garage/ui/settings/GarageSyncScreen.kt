@@ -168,6 +168,21 @@ fun GarageSyncScreen(
                     modifier = Modifier.fillMaxWidth().clickable { viewModel.setEnabled(!s.enabled) },
                 )
             }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.sync_settings)) },
+                    supportingContent = {
+                        Column {
+                            Text(stringResource(R.string.sync_settings_summary))
+                            if (s.syncSettings && s.serverSupportsSettings == false) {
+                                Text(stringResource(R.string.sync_settings_unsupported), color = MaterialTheme.colorScheme.tertiary)
+                            }
+                        }
+                    },
+                    trailingContent = { Switch(checked = s.syncSettings, onCheckedChange = viewModel::setSyncSettings) },
+                    modifier = Modifier.fillMaxWidth().clickable { viewModel.setSyncSettings(!s.syncSettings) },
+                )
+            }
             if (s.enabled) {
                 item {
                     val status = when {

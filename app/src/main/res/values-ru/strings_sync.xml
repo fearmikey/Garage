@@ -13,6 +13,9 @@
     <string name="sync_http_warning">Используйте HTTPS, если сервер не в домашней сети и не в Tailscale.</string>
     <string name="sync_enable">Синхронизировать автоматически</string>
     <string name="sync_enable_summary">Вскоре после каждого изменения, каждые 15 минут и при запуске приложения</string>
+    <string name="sync_settings">Синхронизировать настройки</string>
+    <string name="sync_settings_summary">Единицы, валюта, тема, итоги расходов, ставка компенсации, окна напоминаний, скрытые вкладки, карточки панели и автомобиль по умолчанию</string>
+    <string name="sync_settings_unsupported">Этот сервер пока не синхронизирует настройки. Обновите Garage Server.</string>
     <string name="sync_now">Синхронизировать сейчас</string>
     <string name="sync_status_never">Ещё не синхронизировано</string>
     <string name="sync_status_running">Синхронизация…</string>

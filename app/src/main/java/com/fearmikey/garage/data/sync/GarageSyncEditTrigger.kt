@@ -6,6 +6,7 @@ import androidx.room.InvalidationTracker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.WorkInfo
 import com.fearmikey.garage.data.local.GarageDatabase
+import com.fearmikey.garage.data.local.PreferencesManager
 import com.fearmikey.garage.data.local.SyncSchema
 import com.fearmikey.garage.notification.GarageSyncScheduler
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,6 +16,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -28,6 +30,10 @@ import javax.inject.Singleton
  * The sync's own writes (applying server data) invalidate the same tables but never add to the
  * outbox, so they don't schedule anything; a sync that keeps failing doesn't either, because its
  * outbox doesn't change.
+ *
+ * Shared settings (units, currency, ...) aren't in the database: a change the user makes to one
+ * (PreferencesManager.SETTINGS_LOCAL_CHANGE_KEY, which settings sync itself never writes) schedules
+ * the same debounced sync when settings sync is on.
  */
 @Singleton
 class GarageSyncEditTrigger @Inject constructor(
@@ -35,6 +41,7 @@ class GarageSyncEditTrigger @Inject constructor(
     private val database: GarageDatabase,
     private val preferences: GarageSyncPreferences,
     private val repository: GarageSyncRepository,
+    private val preferencesManager: PreferencesManager,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
@@ -62,6 +69,16 @@ class GarageSyncEditTrigger @Inject constructor(
             // collectLatest + one-slot buffer: a burst of writes is checked once.
             changes.collectLatest { check() }
         }
+        scope.launch {
+            // drop(1): the value at start isn't a change.
+            preferencesManager.sharedSettingsLocalChange.drop(1).collectLatest { checkSettings() }
+        }
+    }
+
+    private suspend fun checkSettings() {
+        if (!EditSyncPolicy.shouldSyncSettings(preferences.current())) return
+        val policy = EditSyncPolicy.workPolicy(GarageSyncScheduler.editWorkStates(context)) ?: return
+        GarageSyncScheduler.syncAfterEdit(context, policy)
     }
 
     private suspend fun check() {
@@ -91,6 +108,10 @@ object EditSyncPolicy {
     /** Schedule when there are unpushed changes that weren't there at the last scheduling. */
     fun shouldSchedule(now: OutboxSignature, lastScheduled: OutboxSignature?): Boolean =
         now.count > 0 && now != lastScheduled
+
+    /** A shared setting changed: sync when sync and settings sync are on, unless the server is known not to support it. */
+    fun shouldSyncSettings(s: GarageSyncSettings): Boolean =
+        s.enabled && s.configured && s.syncSettings && s.serverSupportsSettings != false
 
     /**
      * How to enqueue the after-edit sync given the states of the work already queued under its

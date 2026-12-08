@@ -37,4 +37,15 @@ class EditSyncPolicyTest {
         assertNull(EditSyncPolicy.workPolicy(listOf(State.RUNNING, State.BLOCKED)))
         assertNull(EditSyncPolicy.workPolicy(listOf(State.RUNNING, State.ENQUEUED)))
     }
+
+    @Test
+    fun aSettingChangeSyncsOnlyWhenSettingsSyncIsOn() {
+        val on = GarageSyncSettings(enabled = true, serverUrl = "https://g.lan", username = "mike")
+        assertTrue(EditSyncPolicy.shouldSyncSettings(on))
+        assertTrue(EditSyncPolicy.shouldSyncSettings(on.copy(serverSupportsSettings = true)))
+        assertFalse(EditSyncPolicy.shouldSyncSettings(on.copy(serverSupportsSettings = false)))
+        assertFalse(EditSyncPolicy.shouldSyncSettings(on.copy(syncSettings = false)))
+        assertFalse(EditSyncPolicy.shouldSyncSettings(on.copy(enabled = false)))
+        assertFalse(EditSyncPolicy.shouldSyncSettings(on.copy(username = "")))
+    }
 }
