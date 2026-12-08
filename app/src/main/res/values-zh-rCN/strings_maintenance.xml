@@ -52,4 +52,7 @@
     <string name="template_interval_or">%1$s 或 %2$s</string>
     <string name="template_every">每 %1$s</string>
     <string name="template_apply">应用“%1$s”预设</string>
+    <string name="maint_notes_markdown_hint">支持 Markdown</string>
+    <string name="maint_notes_show_more">显示更多</string>
+    <string name="maint_notes_show_less">收起</string>
 </resources>

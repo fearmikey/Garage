@@ -35,6 +35,11 @@ suspend fun <LocalT, RemoteT> syncLubeLoggerRecords(
     onDeletesSkipped: (Int, Int) -> Unit = { _, _ -> },
     /** Called after a local record is successfully created on the remote server. */
     onRemoteAdded: suspend (LocalT, Int) -> Unit = { _, _ -> },
+    /**
+     * Applied to the Garage record before it overwrites a server record that changed too (or has
+     * no sync history), to keep server-only data such as notes the Garage copy doesn't have yet.
+     */
+    mergeBeforeOverwrite: (LocalT, RemoteT) -> LocalT = { local, _ -> local },
 ) {
     // 1. Process pending deletes. The server list was fetched before these ran, so drop those
     //    records from it; otherwise they'd be pulled back into Garage as "new".
@@ -96,14 +101,16 @@ suspend fun <LocalT, RemoteT> syncLubeLoggerRecords(
                 }
             } else if (localChanged && localFingerprint != remoteFingerprint) {
                 // Both changed -> Garage wins
-                if (updateRemote(toDto(localRecord, remoteRecord))) {
-                    updateLocal(withSyncState(localRecord, remoteId, localFingerprint))
+                val merged = mergeBeforeOverwrite(localRecord, remoteRecord)
+                if (updateRemote(toDto(merged, remoteRecord))) {
+                    updateLocal(withSyncState(merged, remoteId, getLocalFingerprint(merged)))
                 }
             } else if (storedHash == null && localFingerprint != remoteFingerprint) {
                 // Linked before fingerprints existed and the two sides differ: no history to tell
                 // which side changed, so Garage wins (also rewrites legacy-format server records).
-                if (updateRemote(toDto(localRecord, remoteRecord))) {
-                    updateLocal(withSyncState(localRecord, remoteId, localFingerprint))
+                val merged = mergeBeforeOverwrite(localRecord, remoteRecord)
+                if (updateRemote(toDto(merged, remoteRecord))) {
+                    updateLocal(withSyncState(merged, remoteId, getLocalFingerprint(merged)))
                 }
             } else if (storedHash != localFingerprint || storedHash != remoteFingerprint) {
                 // First sync with identical data, or both sides converged -> just record the hash

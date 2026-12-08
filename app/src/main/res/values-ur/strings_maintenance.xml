@@ -54,4 +54,7 @@
     <string name="template_interval_or">%1$s یا %2$s</string>
     <string name="template_every">ہر %1$s</string>
     <string name="template_apply">%1$s پری سیٹ لاگو کریں</string>
+    <string name="maint_notes_markdown_hint">Markdown کی سہولت موجود ہے</string>
+    <string name="maint_notes_show_more">مزید دکھائیں</string>
+    <string name="maint_notes_show_less">کم دکھائیں</string>
 </resources>

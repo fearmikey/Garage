@@ -54,4 +54,7 @@
     <string name="template_interval_or">%1$s or %2$s</string>
     <string name="template_every">Every %1$s</string>
     <string name="template_apply">Apply %1$s Preset</string>
+    <string name="maint_notes_markdown_hint">Markdown supported</string>
+    <string name="maint_notes_show_more">Show more</string>
+    <string name="maint_notes_show_less">Show less</string>
 </resources>

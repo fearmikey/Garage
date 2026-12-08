@@ -56,8 +56,23 @@ val MIGRATION_39_40: Migration = object : Migration(39, 40) {
     }
 }
 
+/** Statements of [MIGRATION_40_41], kept separate so JVM tests can run them on desktop SQLite. */
+internal val MIGRATION_40_41_STATEMENTS: List<String> = listOf(
+    "ALTER TABLE `maintenance_records` ADD COLUMN `notes` TEXT NOT NULL DEFAULT ''",
+)
+
+/**
+ * maintenance_records gets a Markdown `notes` column (issue #72). Existing rows, and databases
+ * restored from older backups, get an empty note.
+ */
+val MIGRATION_40_41: Migration = object : Migration(40, 41) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_40_41_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
-val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40)
+val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41)
 
 /**
  * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every

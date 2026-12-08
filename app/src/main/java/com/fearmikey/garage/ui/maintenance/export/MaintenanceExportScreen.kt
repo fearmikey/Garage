@@ -84,12 +84,16 @@ import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.labelRes
 import com.fearmikey.garage.ui.util.localizedTaskName
+import com.fearmikey.garage.ui.util.markdownToPlainText
 import com.fearmikey.garage.ui.util.taskNameRes
 import com.fearmikey.garage.ui.util.toDisplayDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+
+/** Longest maintenance note the PDF report prints (plain text, characters). */
+private const val PDF_NOTES_MAX_LENGTH = 400
 
 private data class FuelEntryItem(
     val date: Long,
@@ -658,7 +662,10 @@ suspend fun generatePdf(
         }
         // Receipts and other files stay in the app; the report notes how many back each entry.
         val attachmentCount = record.attachments.size
-        return if (attachmentCount == 0) text else "$text · ${plural(R.plurals.pdf_attachments, attachmentCount, attachmentCount)}"
+        val withAttachments = if (attachmentCount == 0) text else "$text · ${plural(R.plurals.pdf_attachments, attachmentCount, attachmentCount)}"
+        // Markdown notes as plain text on their own line, capped so one entry can't outgrow a page.
+        val notes = markdownToPlainText(record.notes, maxLength = PDF_NOTES_MAX_LENGTH)
+        return if (notes.isEmpty()) withAttachments else "$withAttachments\n$notes"
     }
     val noSummary = str(R.string.pdf_no_summary)
     fun odometerHeader(): String = if (unitSystem == UnitSystem.METRIC) {

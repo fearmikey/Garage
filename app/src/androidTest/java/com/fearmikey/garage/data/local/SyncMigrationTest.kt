@@ -51,7 +51,7 @@ class SyncMigrationTest {
             .build()
         try {
             val db = room.openHelper.writableDatabase
-            assertEquals(40, db.version)
+            assertEquals(GARAGE_DATABASE_VERSION, db.version)
             val civic = room.vehicleDao().getVehicleByIdOnce(1)!!
             assertEquals(36, civic.uuid.length)
             assertEquals(civic.uuid, db.str("SELECT uuid FROM vehicle_specs WHERE vehicleId = 1"))

@@ -49,4 +49,7 @@
     <string name="template_interval_or">%1$s of %2$s</string>
     <string name="template_every">Elke %1$s</string>
     <string name="template_apply">Sjabloon ‘%1$s’ toepassen</string>
+    <string name="maint_notes_markdown_hint">Markdown wordt ondersteund</string>
+    <string name="maint_notes_show_more">Meer tonen</string>
+    <string name="maint_notes_show_less">Minder tonen</string>
 </resources>

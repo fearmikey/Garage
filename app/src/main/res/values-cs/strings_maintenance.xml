@@ -58,4 +58,7 @@
     <string name="template_interval_or">%1$s nebo %2$s</string>
     <string name="template_every">Každých %1$s</string>
     <string name="template_apply">Použít předvolbu %1$s</string>
+    <string name="maint_notes_markdown_hint">Podporuje Markdown</string>
+    <string name="maint_notes_show_more">Zobrazit více</string>
+    <string name="maint_notes_show_less">Zobrazit méně</string>
 </resources>

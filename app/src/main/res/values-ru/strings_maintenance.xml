@@ -53,4 +53,7 @@
     <string name="template_interval_or">%1$s или %2$s</string>
     <string name="template_every">Каждые %1$s</string>
     <string name="template_apply">Применить шаблон «%1$s»</string>
+    <string name="maint_notes_markdown_hint">Поддерживается Markdown</string>
+    <string name="maint_notes_show_more">Показать больше</string>
+    <string name="maint_notes_show_less">Показать меньше</string>
 </resources>

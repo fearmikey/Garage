@@ -315,6 +315,11 @@ private fun MaintenanceRecordRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
+                if (record.notes.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    MaintenanceRecordNotes(notes = record.notes)
+                }
+
                 if (record.attachments.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(6.dp))
                     MaintenanceAttachmentChips(attachments = record.attachments, fileProvider = receiptFileProvider)
@@ -347,6 +352,7 @@ internal fun AddEditMaintenanceRecordSheet(
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var description by remember { mutableStateOf(initial?.description.orEmpty()) }
+    var notes by remember { mutableStateOf(initial?.notes.orEmpty()) }
     var mileage by remember {
         mutableStateOf(
             if ((initial != null) && (initial.id != 0L)) {
@@ -585,6 +591,7 @@ internal fun AddEditMaintenanceRecordSheet(
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
+            MaintenanceNotesField(value = notes, onValueChange = { notes = it })
             OutlinedTextField(
                 value = mileage,
                 onValueChange = { mileage = sanitizeMileageInput(it) },
@@ -714,6 +721,7 @@ internal fun AddEditMaintenanceRecordSheet(
                             cost = cost.parseToDoubleOrNull() ?: 0.0,
                             category = category!!,
                             taskName = taskName,
+                            notes = notes.trimEnd(),
                             attachments = keptAttachments,
                             isDeferred = isDeferred,
                             deferredMiles = deferredMiles.parseToIntOrNull()?.let { UnitConverter.canonicalMilesFromInput(it, unitSystem) },

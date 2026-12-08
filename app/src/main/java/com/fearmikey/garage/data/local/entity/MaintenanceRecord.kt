@@ -48,6 +48,12 @@ data class MaintenanceRecord(
      */
     val taskName: String? = null,
     /**
+     * Free-form notes in Markdown (issue #72), stored raw and rendered in the timeline. Synced with
+     * the notes of the matching LubeLogger service/repair record. Added in schema v41.
+     */
+    @ColumnInfo(defaultValue = "")
+    val notes: String = "",
+    /**
      * Attached receipts, invoices and other files (images, PDFs, or any file type synced from
      * LubeLogger). Replaced the single `receiptUri` column in schema v39; the migration turned an
      * existing receipt into the first attachment (see Migrations.kt).

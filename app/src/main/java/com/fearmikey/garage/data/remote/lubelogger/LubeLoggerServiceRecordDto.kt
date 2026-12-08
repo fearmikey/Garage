@@ -6,8 +6,8 @@ import com.google.gson.annotations.SerializedName
 /**
  * LubeLogger's update endpoints overwrite *every* field: notes, tags, extra fields and attached
  * files that aren't sent are cleared. Updates are therefore built on top of the server copy
- * (see [toLubeLoggerDto]'s `remote` parameter) so [notes], [tags], [files] and the user's own
- * extra fields survive a Garage edit.
+ * (see [toLubeLoggerDto]'s `remote` parameter) so [tags], [files] and the user's own extra fields
+ * survive a Garage edit. [notes] sync both ways with MaintenanceRecord.notes (raw Markdown).
  */
 data class LubeLoggerServiceRecordDto(
     @SerializedName("id") val id: Int? = null,

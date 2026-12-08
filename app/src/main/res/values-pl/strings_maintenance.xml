@@ -53,4 +53,7 @@
     <string name="template_interval_or">%1$s lub %2$s</string>
     <string name="template_every">Co %1$s</string>
     <string name="template_apply">Zastosuj szablon „%1$s”</string>
+    <string name="maint_notes_markdown_hint">Obsługuje Markdown</string>
+    <string name="maint_notes_show_more">Pokaż więcej</string>
+    <string name="maint_notes_show_less">Pokaż mniej</string>
 </resources>
