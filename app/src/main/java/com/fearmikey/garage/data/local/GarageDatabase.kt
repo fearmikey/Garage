@@ -9,6 +9,7 @@ import androidx.room.migration.AutoMigrationSpec
 import com.fearmikey.garage.data.local.dao.ChargingDao
 import com.fearmikey.garage.data.local.dao.CustomDocumentDao
 import com.fearmikey.garage.data.local.dao.CustomMaintenanceRuleDao
+import com.fearmikey.garage.data.local.dao.CustomTaskDao
 import com.fearmikey.garage.data.local.dao.FuelDao
 import com.fearmikey.garage.data.local.dao.IgnoredMaintenanceRuleDao
 import com.fearmikey.garage.data.local.dao.LubeLoggerPendingDeleteDao
@@ -25,6 +26,7 @@ import com.fearmikey.garage.data.local.dao.VehicleSpecsDao
 import com.fearmikey.garage.data.local.entity.ChargingRecord
 import com.fearmikey.garage.data.local.entity.CustomDocument
 import com.fearmikey.garage.data.local.entity.CustomMaintenanceRule
+import com.fearmikey.garage.data.local.entity.CustomTask
 import com.fearmikey.garage.data.local.entity.FuelRecord
 import com.fearmikey.garage.data.local.entity.IgnoredMaintenanceRule
 import com.fearmikey.garage.data.local.entity.LubeLoggerPendingDelete
@@ -47,7 +49,7 @@ const val GARAGE_DATABASE_NAME = "garage.db"
  * The current Room schema version, kept as a standalone constant so it can be
  * compared against a backup's on-disk schema version before restoring it.
  */
-const val GARAGE_DATABASE_VERSION = 41
+const val GARAGE_DATABASE_VERSION = 42
 
 @DeleteTable.Entries(value = [DeleteTable(tableName = "reminders")])
 class DeleteRemindersTableSpec : AutoMigrationSpec
@@ -58,7 +60,7 @@ class DeleteRemindersTableSpec : AutoMigrationSpec
         VehiclePartsInfo::class, CustomMaintenanceRule::class, ModificationRecord::class, VehicleRegistrationInsurance::class,
         ChargingRecord::class, IgnoredMaintenanceRule::class, RecallCampaignState::class, LubeLoggerPendingDelete::class,
         TorqueSpec::class, VehicleNote::class, TripRecord::class, CustomDocument::class,
-        SupplyRecord::class,
+        SupplyRecord::class, CustomTask::class,
     ],
     version = GARAGE_DATABASE_VERSION,
     exportSchema = true,
@@ -133,6 +135,7 @@ class DeleteRemindersTableSpec : AutoMigrationSpec
         // becomes the attachments list. Builders must add ALL_MANUAL_MIGRATIONS.
         // 39 -> 40 is manual (MIGRATION_39_40): uuid/updatedAt + sync triggers (SyncSchema).
         // 40 -> 41 is manual (MIGRATION_40_41): maintenance_records.notes (Markdown, default '').
+        // 41 -> 42 is manual (MIGRATION_41_42): custom_tasks table (issue #75) + its sync triggers.
     ],
 )
 @TypeConverters(Converters::class)
@@ -153,4 +156,5 @@ abstract class GarageDatabase : RoomDatabase() {
     abstract fun tripDao(): TripDao
     abstract fun customDocumentDao(): CustomDocumentDao
     abstract fun supplyDao(): SupplyDao
+    abstract fun customTaskDao(): CustomTaskDao
 }

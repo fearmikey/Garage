@@ -4,6 +4,7 @@ import android.util.Log
 import com.fearmikey.garage.BuildConfig
 import com.fearmikey.garage.data.local.GARAGE_DATABASE_VERSION
 import com.fearmikey.garage.data.local.GarageDatabase
+import com.fearmikey.garage.data.local.SyncSchema
 import com.fearmikey.garage.data.repository.AppearanceRepository
 import com.fearmikey.garage.data.repository.ImageStorageManager
 import com.fearmikey.garage.ui.theme.AppearanceExport
@@ -152,13 +153,15 @@ class GarageSyncRepository @Inject constructor(
         val info = api.info()
         compatibilityProblem(info)?.let { return GarageSyncResult.Failure(it, retryable = false) }
         val skew = info.serverTime - System.currentTimeMillis()
+        // Tables the server can't take yet stay queued here until it lists their feature.
+        val excluded = unsupportedTables(info.features)
         var firstSync = engine.cursor() == null
         var pushedCount = 0
 
         // 0. First sync, and both sides have data: ask (docs/SYNC-DESIGN.md section 8).
-        if (firstSync && !info.empty && !engine.isEmpty()) {
+        if (firstSync && !info.empty && !engine.isEmpty(excluded)) {
             val server = pullAll(api)
-            val local = engine.collectAll().map { it.toMerge() }
+            val local = engine.collectAll(excluded).map { it.toMerge() }
             val serverMerge = server.records.map { it.toMerge() }
             when {
                 // Only tombstones on the server: nothing to combine, push as usual.
@@ -166,7 +169,7 @@ class GarageSyncRepository @Inject constructor(
                 choice == FirstSyncChoice.REPLACE -> engine.wipeForReplace()
                 // A phone restored from a synced phone's backup: same keys, merge without asking.
                 choice == FirstSyncChoice.MERGE || SyncMerge.allKnown(local, serverMerge) -> {
-                    pushedCount = merge(s, api, server)
+                    pushedCount = merge(s, api, server, excluded)
                     firstSync = false
                 }
                 else -> return GarageSyncResult.FirstSyncChoiceNeeded(serverMerge.count { !it.deleted })
@@ -176,13 +179,13 @@ class GarageSyncRepository @Inject constructor(
         // 1. Push.
         if (firstSync || engine.pendingCount() > 0) {
             val outboxTop = engine.maxOutboxSeq()
-            val outgoing = if (firstSync) engine.collectAll() else engine.collectOutbox()
+            val outgoing = if (firstSync) engine.collectAll(excluded) else engine.collectOutbox(excluded)
             val deletes = outgoing.count { it.deletedAt != null }
-            if (!s.allowMassDelete && deletes >= MASS_DELETE_MIN && deletes > engine.liveRowCount()) {
+            if (!s.allowMassDelete && deletes >= MASS_DELETE_MIN && deletes > engine.liveRowCount(excluded)) {
                 return GarageSyncResult.DeletesNeedConfirmation(deletes)
             }
             push(s, api, outgoing)
-            if (firstSync) engine.clearOutboxUpTo(outboxTop)
+            if (firstSync) engine.clearOutboxUpTo(outboxTop, excluded)
             pushedCount += outgoing.size
         }
         if (s.allowMassDelete) preferences.setAllowMassDelete(false)
@@ -242,20 +245,20 @@ class GarageSyncRepository @Inject constructor(
      * server's data except where the local version is newer, then pushes what the server lacks.
      * Returns the number of records pushed.
      */
-    private fun merge(s: GarageSyncSettings, api: GarageSyncApi, server: ServerSnapshot): Int {
+    private fun merge(s: GarageSyncSettings, api: GarageSyncApi, server: ServerSnapshot, excluded: Set<String>): Int {
         val outboxTop = engine.maxOutboxSeq()
-        val plan = SyncMerge.plan(engine.collectAll().map { it.toMerge() }, server.records.map { it.toMerge() })
+        val plan = SyncMerge.plan(engine.collectAll(excluded).map { it.toMerge() }, server.records.map { it.toMerge() })
         Log.i(TAG, "First-sync merge: ${plan.matches.size} matched, ${plan.renames.size} re-keyed, ${server.records.size} on the server")
         engine.rekey(plan.renames)
 
         val incoming = server.records.filter { plan.match(it.entity, it.uuid)?.winner != MergeWinner.LOCAL }
         downloadFiles(api, engine.apply(incoming, force = true).files)
 
-        val outgoing = SyncMerge.outgoing(engine.collectAll(), server.records, plan)
+        val outgoing = SyncMerge.outgoing(engine.collectAll(excluded), server.records, plan)
         // Photos of matched records too: the server may lack this phone's copy of a shared file.
-        uploadFiles(api, engine.collectAll())
+        uploadFiles(api, engine.collectAll(excluded))
         push(s, api, outgoing)
-        engine.clearOutboxUpTo(outboxTop)
+        engine.clearOutboxUpTo(outboxTop, excluded)
         engine.setCursor(server.lastSeq)
         return outgoing.size
     }
@@ -334,6 +337,16 @@ class GarageSyncRepository @Inject constructor(
         const val CLIENT_API_VERSION = 1
         const val FEATURE_APPEARANCE = "appearance"
         const val FEATURE_SETTINGS = "settings"
+
+        /** Garage Server takes the `custom_tasks` table (issue #75). */
+        const val FEATURE_CUSTOM_TASKS = "customTasks"
+
+        /** Synced tables that need a server feature, by table name. */
+        private val TABLE_FEATURES = mapOf(SyncSchema.CUSTOM_TASKS to FEATURE_CUSTOM_TASKS)
+
+        /** Synced tables a server with [features] doesn't support: not pushed, kept queued. */
+        fun unsupportedTables(features: Collection<String>): Set<String> =
+            TABLE_FEATURES.filterValues { it !in features }.keys
         private const val PUSH_BATCH = 500
         private const val MASS_DELETE_MIN = 20
     }

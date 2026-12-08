@@ -54,4 +54,18 @@
     <string name="maint_notes_markdown_hint">Markdown supportato</string>
     <string name="maint_notes_show_more">Mostra di più</string>
     <string name="maint_notes_show_less">Mostra di meno</string>
+    <string name="maint_task_add_custom">Aggiungi attività personalizzata…</string>
+    <string name="maint_task_add_custom_title">Aggiungi attività personalizzata</string>
+    <string name="maint_task_name_label">Nome dell\'attività</string>
+    <string name="maint_task_add_custom_hint">Salvata in %1$s per tutti i tuoi veicoli.</string>
+    <string name="maint_task_add">Aggiungi</string>
+    <string name="custom_tasks_title">Attività personalizzate</string>
+    <string name="custom_tasks_summary">Rinomina o elimina le attività che hai aggiunto</string>
+    <string name="custom_tasks_empty">Nessuna attività personalizzata. Aggiungine una dall\'elenco Intervento specifico quando registri un intervento.</string>
+    <string name="custom_tasks_note">Rinominare o eliminare un\'attività non modifica gli interventi già salvati.</string>
+    <string name="custom_tasks_rename_title">Rinomina attività</string>
+    <string name="custom_tasks_rename">Rinomina</string>
+    <string name="custom_tasks_delete_title">Eliminare l\'attività personalizzata?</string>
+    <string name="custom_tasks_delete_message">«%1$s» verrà rimossa dall\'elenco delle attività. Gli interventi che la usano mantengono il nome.</string>
+    <string name="custom_tasks_name_taken">Questa categoria ha già un\'attività con questo nome.</string>
 </resources>

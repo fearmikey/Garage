@@ -55,4 +55,18 @@
     <string name="maint_notes_markdown_hint">支持 Markdown</string>
     <string name="maint_notes_show_more">显示更多</string>
     <string name="maint_notes_show_less">收起</string>
+    <string name="maint_task_add_custom">添加自定义项目…</string>
+    <string name="maint_task_add_custom_title">添加自定义项目</string>
+    <string name="maint_task_name_label">项目名称</string>
+    <string name="maint_task_add_custom_hint">将保存在“%1$s”下，适用于您的所有车辆。</string>
+    <string name="maint_task_add">添加</string>
+    <string name="custom_tasks_title">自定义项目</string>
+    <string name="custom_tasks_summary">重命名或删除您添加的项目</string>
+    <string name="custom_tasks_empty">还没有自定义项目。记录保养时，可在“具体项目”列表中添加。</string>
+    <string name="custom_tasks_note">重命名或删除项目不会更改您已保存的保养记录。</string>
+    <string name="custom_tasks_rename_title">重命名项目</string>
+    <string name="custom_tasks_rename">重命名</string>
+    <string name="custom_tasks_delete_title">删除自定义项目？</string>
+    <string name="custom_tasks_delete_message">“%1$s”将从项目列表中移除。使用它的保养记录会保留该名称。</string>
+    <string name="custom_tasks_name_taken">此类别中已有同名项目。</string>
 </resources>

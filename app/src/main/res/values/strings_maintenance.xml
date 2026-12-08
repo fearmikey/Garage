@@ -57,4 +57,18 @@
     <string name="maint_notes_markdown_hint">Markdown supported</string>
     <string name="maint_notes_show_more">Show more</string>
     <string name="maint_notes_show_less">Show less</string>
+    <string name="maint_task_add_custom">Add custom task…</string>
+    <string name="maint_task_add_custom_title">Add custom task</string>
+    <string name="maint_task_name_label">Task name</string>
+    <string name="maint_task_add_custom_hint">Saved under %1$s for all your vehicles.</string>
+    <string name="maint_task_add">Add</string>
+    <string name="custom_tasks_title">Custom tasks</string>
+    <string name="custom_tasks_summary">Rename or delete the task names you added</string>
+    <string name="custom_tasks_empty">No custom tasks yet. Add one from the Specific task list when you log a service.</string>
+    <string name="custom_tasks_note">Renaming or deleting a task doesn\'t change service records you already saved.</string>
+    <string name="custom_tasks_rename_title">Rename task</string>
+    <string name="custom_tasks_rename">Rename</string>
+    <string name="custom_tasks_delete_title">Delete custom task?</string>
+    <string name="custom_tasks_delete_message">“%1$s” will be removed from the task list. Service records that use it keep the name.</string>
+    <string name="custom_tasks_name_taken">This category already has a task with this name.</string>
 </resources>

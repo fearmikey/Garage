@@ -15,6 +15,7 @@ import androidx.compose.material.icons.automirrored.filled.Comment
 import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.AttachMoney
 
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Code
@@ -76,6 +77,7 @@ fun SettingsScreen(
     onOpenUserPreferences: () -> Unit = {},
     onOpenAppearance: () -> Unit = {},
     onOpenReminders: () -> Unit = {},
+    onOpenCustomTasks: () -> Unit = {},
     onOpenBackup: () -> Unit = {},
     onOpenStartup: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
@@ -128,6 +130,17 @@ fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onOpenUserPreferences() },
+                )
+            }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.custom_tasks_title)) },
+                    supportingContent = { Text(stringResource(R.string.custom_tasks_summary)) },
+                    leadingContent = { Icon(Icons.Filled.Build, contentDescription = null) },
+                    trailingContent = { Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenCustomTasks() },
                 )
             }
 

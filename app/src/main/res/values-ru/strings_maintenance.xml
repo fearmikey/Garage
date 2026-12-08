@@ -56,4 +56,18 @@
     <string name="maint_notes_markdown_hint">Поддерживается Markdown</string>
     <string name="maint_notes_show_more">Показать больше</string>
     <string name="maint_notes_show_less">Показать меньше</string>
+    <string name="maint_task_add_custom">Добавить своё задание…</string>
+    <string name="maint_task_add_custom_title">Добавить своё задание</string>
+    <string name="maint_task_name_label">Название задания</string>
+    <string name="maint_task_add_custom_hint">Сохраняется в категории %1$s для всех ваших автомобилей.</string>
+    <string name="maint_task_add">Добавить</string>
+    <string name="custom_tasks_title">Свои задания</string>
+    <string name="custom_tasks_summary">Переименуйте или удалите добавленные вами задания</string>
+    <string name="custom_tasks_empty">Своих заданий пока нет. Добавьте задание из списка «Конкретная работа» при записи обслуживания.</string>
+    <string name="custom_tasks_note">Переименование или удаление задания не меняет уже сохранённые записи обслуживания.</string>
+    <string name="custom_tasks_rename_title">Переименовать задание</string>
+    <string name="custom_tasks_rename">Переименовать</string>
+    <string name="custom_tasks_delete_title">Удалить своё задание?</string>
+    <string name="custom_tasks_delete_message">«%1$s» будет удалено из списка заданий. Записи обслуживания с этим заданием сохранят название.</string>
+    <string name="custom_tasks_name_taken">В этой категории уже есть задание с таким названием.</string>
 </resources>

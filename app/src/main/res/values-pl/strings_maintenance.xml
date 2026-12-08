@@ -56,4 +56,18 @@
     <string name="maint_notes_markdown_hint">Obsługuje Markdown</string>
     <string name="maint_notes_show_more">Pokaż więcej</string>
     <string name="maint_notes_show_less">Pokaż mniej</string>
+    <string name="maint_task_add_custom">Dodaj własne zadanie…</string>
+    <string name="maint_task_add_custom_title">Dodaj własne zadanie</string>
+    <string name="maint_task_name_label">Nazwa zadania</string>
+    <string name="maint_task_add_custom_hint">Zapisane w kategorii %1$s dla wszystkich twoich pojazdów.</string>
+    <string name="maint_task_add">Dodaj</string>
+    <string name="custom_tasks_title">Własne zadania</string>
+    <string name="custom_tasks_summary">Zmień nazwę lub usuń dodane przez siebie zadania</string>
+    <string name="custom_tasks_empty">Brak własnych zadań. Dodaj je z listy Konkretna czynność podczas zapisywania serwisu.</string>
+    <string name="custom_tasks_note">Zmiana nazwy lub usunięcie zadania nie zmienia już zapisanych wpisów serwisowych.</string>
+    <string name="custom_tasks_rename_title">Zmień nazwę zadania</string>
+    <string name="custom_tasks_rename">Zmień nazwę</string>
+    <string name="custom_tasks_delete_title">Usunąć własne zadanie?</string>
+    <string name="custom_tasks_delete_message">„%1$s” zostanie usunięte z listy zadań. Wpisy serwisowe, które go używają, zachowają nazwę.</string>
+    <string name="custom_tasks_name_taken">Ta kategoria ma już zadanie o tej nazwie.</string>
 </resources>
