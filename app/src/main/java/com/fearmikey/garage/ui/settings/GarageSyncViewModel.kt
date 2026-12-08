@@ -109,6 +109,15 @@ class GarageSyncViewModel @Inject constructor(
         }
     }
 
+    /** "Sync settings": turning it on syncs soon so this phone and the server line up. */
+    fun setSyncSettings(enabled: Boolean) {
+        viewModelScope.launch {
+            preferences.setSyncSettings(enabled)
+            val s = preferences.current()
+            if (enabled && s.enabled && s.configured) GarageSyncScheduler.syncSoon(context)
+        }
+    }
+
     fun syncNow(confirmDeletes: Boolean = false, firstSyncChoice: FirstSyncChoice? = null) {
         viewModelScope.launch {
             if (confirmDeletes) preferences.setAllowMassDelete(true)

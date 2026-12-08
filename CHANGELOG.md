@@ -3,6 +3,7 @@
 ### Added
 
 * **Indonesian Rupiah:** IDR (Rp) is now in the currency picker.
+* **Settings Sync with Garage Server:** Settings that mean the same on the phone and on Garage Server sync both ways: units, currency, theme, cost totals (mods, purchase price), mileage reimbursement rate, maintenance and document reminder windows, default hidden tabs, dashboard cards and the default vehicle. The newest change wins per setting. Turn it off with "Sync settings" in Garage Server sync settings. Servers without settings support are skipped.
 
 ## [1.5.1] - 2026-11-30
 

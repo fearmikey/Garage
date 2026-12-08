@@ -13,6 +13,9 @@
     <string name="sync_http_warning">Sunucu ev ağınızda veya Tailscale\'de değilse HTTPS kullanın.</string>
     <string name="sync_enable">Otomatik eşitle</string>
     <string name="sync_enable_summary">Her değişiklikten kısa süre sonra, 15 dakikada bir ve uygulama açıldığında</string>
+    <string name="sync_settings">Ayarları senkronize et</string>
+    <string name="sync_settings_summary">Birimler, para birimi, tema, maliyet toplamları, geri ödeme oranı, hatırlatma aralıkları, gizli sekmeler, pano kartları ve varsayılan araç</string>
+    <string name="sync_settings_unsupported">Bu sunucu henüz ayarları senkronize etmiyor. Garage Server\'ı güncelleyin.</string>
     <string name="sync_now">Şimdi eşitle</string>
     <string name="sync_status_never">Hiç eşitlenmedi</string>
     <string name="sync_status_running">Eşitleniyor…</string>

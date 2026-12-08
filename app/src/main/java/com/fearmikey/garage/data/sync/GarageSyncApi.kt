@@ -33,6 +33,13 @@ data class PushResult(val entity: String, val uuid: String, val accepted: Boolea
 
 data class ChangesPage(val records: List<RemoteRecord>, val next: Long, val more: Boolean)
 
+/** The server's merged settings after a PUT, plus the keys it didn't know ([ignored]) or refused ([rejected]). */
+data class SettingsResponse(
+    val settings: Map<String, SettingsSync.Entry>,
+    val ignored: Set<String> = emptySet(),
+    val rejected: Set<String> = emptySet(),
+)
+
 data class ConflictEntry(
     val id: Long,
     val at: Long,
@@ -139,6 +146,10 @@ class GarageSyncApi(
         call(request("/appearance").put(json.toRequestBody(JSON)).build())
     }
 
+    /** Last-writer-wins upload of the shared settings ([SettingsSync]); needs the "settings" feature. */
+    fun putSettings(settings: Map<String, SettingsSync.Entry>): SettingsResponse =
+        parseSettings(call(request("/settings").put(settingsBody(settings).toRequestBody(JSON)).build()))
+
     /** Names (of [files]: name to SHA-256) the server doesn't have yet. */
     fun missingFiles(files: Map<String, String>): Set<String> {
         if (files.isEmpty()) return emptySet()
@@ -188,6 +199,28 @@ class GarageSyncApi(
             if (o.get("error")?.asString != "mass_delete") return@runCatching null
             MassDeleteRefusedException(o.get("deletes")?.asInt ?: 0)
         }.getOrNull()
+
+        /** `{"settings": {"<key>": {"value": "...", "updatedAt": ms}}}` */
+        fun settingsBody(settings: Map<String, SettingsSync.Entry>): String = JsonObject().apply {
+            add("settings", JsonObject().apply {
+                for ((key, e) in settings) add(key, JsonObject().apply { addProperty("value", e.value); addProperty("updatedAt", e.updatedAt) })
+            })
+        }.toString()
+
+        /** The GET/PUT answer; entries without a primitive value or a numeric updatedAt are dropped. */
+        fun parseSettings(body: String): SettingsResponse {
+            val o = JsonParser.parseString(body).asJsonObject
+            val settings = LinkedHashMap<String, SettingsSync.Entry>()
+            o.get("settings")?.takeIf { it.isJsonObject }?.asJsonObject?.entrySet()?.forEach { (key, el) ->
+                val x = el.takeIf { it.isJsonObject }?.asJsonObject ?: return@forEach
+                val value = x.get("value")?.takeIf { it.isJsonPrimitive }?.asString ?: return@forEach
+                val at = x.get("updatedAt")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asLong ?: return@forEach
+                settings[key] = SettingsSync.Entry(value, at)
+            }
+            fun names(field: String) = o.get(field)?.takeIf { it.isJsonArray }?.asJsonArray
+                ?.mapNotNull { it.takeIf { e -> e.isJsonPrimitive }?.asString }?.toSet().orEmpty()
+            return SettingsResponse(settings, names("ignored"), names("rejected"))
+        }
 
         fun sha256(f: File): String {
             val md = MessageDigest.getInstance("SHA-256")

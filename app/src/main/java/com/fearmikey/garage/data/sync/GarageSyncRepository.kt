@@ -61,6 +61,7 @@ class GarageSyncRepository @Inject constructor(
     private val imageStorageManager: ImageStorageManager,
     private val baseClient: OkHttpClient,
     private val appearanceRepository: AppearanceRepository,
+    private val settingsSync: GarageSettingsSync,
 ) {
     private val mutex = Mutex()
     private val _running = MutableStateFlow(false)
@@ -201,6 +202,9 @@ class GarageSyncRepository @Inject constructor(
         engine.setCursor(cursor)
         downloadFiles(api, files)
         if (FEATURE_APPEARANCE in info.features) sendAppearance(api)
+        val settingsFeature = FEATURE_SETTINGS in info.features
+        if (s.serverSupportsSettings != settingsFeature) preferences.setServerSupportsSettings(settingsFeature)
+        if (settingsFeature && s.syncSettings) syncSettings(api, skew)
         preferences.recordSuccess(System.currentTimeMillis(), skew)
         return GarageSyncResult.Success(pushedCount, pulled)
     }
@@ -315,10 +319,21 @@ class GarageSyncRepository @Inject constructor(
         }
     }
 
+    /** The shared app settings (units, currency, ...). Optional: a failure never fails the sync. */
+    private suspend fun syncSettings(api: GarageSyncApi, skewMs: Long) {
+        try {
+            settingsSync.sync(api, skewMs)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            Log.w(TAG, "Could not sync the settings", e)
+        }
+    }
+
     companion object {
         private const val TAG = "GarageSync"
         const val CLIENT_API_VERSION = 1
         const val FEATURE_APPEARANCE = "appearance"
+        const val FEATURE_SETTINGS = "settings"
         private const val PUSH_BATCH = 500
         private const val MASS_DELETE_MIN = 20
     }

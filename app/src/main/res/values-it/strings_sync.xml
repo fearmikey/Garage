@@ -13,6 +13,9 @@
     <string name="sync_http_warning">Usa HTTPS, a meno che il server non sia nella tua rete di casa o su Tailscale.</string>
     <string name="sync_enable">Sincronizza automaticamente</string>
     <string name="sync_enable_summary">Poco dopo ogni modifica, ogni 15 minuti e all\'avvio dell\'app</string>
+    <string name="sync_settings">Sincronizza impostazioni</string>
+    <string name="sync_settings_summary">Unità, valuta, tema, totali dei costi, tariffa di rimborso, finestre dei promemoria, schede nascoste, schede della dashboard e veicolo predefinito</string>
+    <string name="sync_settings_unsupported">Questo server non sincronizza ancora le impostazioni. Aggiorna Garage Server.</string>
     <string name="sync_now">Sincronizza ora</string>
     <string name="sync_status_never">Mai sincronizzato</string>
     <string name="sync_status_running">Sincronizzazione…</string>

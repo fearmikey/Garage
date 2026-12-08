@@ -31,6 +31,10 @@ data class GarageSyncSettings(
     val allowMassDelete: Boolean = false,
     /** The last sync stopped at the first-sync question (replace or merge). */
     val firstSyncChoicePending: Boolean = false,
+    /** Sync the shared app settings (units, currency, theme, ...) when the server supports it. */
+    val syncSettings: Boolean = true,
+    /** Whether the server listed the "settings" feature at the last sync; null before the first one. */
+    val serverSupportsSettings: Boolean? = null,
 ) {
     val configured: Boolean get() = serverUrl.isNotBlank() && username.isNotBlank()
 }
@@ -59,6 +63,8 @@ open class GarageSyncPreferences @Inject constructor(
             clockSkewMs = p[CLOCK_SKEW] ?: 0,
             allowMassDelete = p[ALLOW_MASS_DELETE] ?: false,
             firstSyncChoicePending = p[FIRST_SYNC_CHOICE] ?: false,
+            syncSettings = p[SYNC_SETTINGS] ?: true,
+            serverSupportsSettings = p[SERVER_SETTINGS_FEATURE],
         )
     }
 
@@ -75,7 +81,7 @@ open class GarageSyncPreferences @Inject constructor(
             p[USERNAME] = username.trim()
             p[DEVICE_NAME] = deviceName.trim().ifBlank { defaultDeviceName() }
             if (serverChanged) {
-                p.remove(LAST_SUCCESS); p.remove(LAST_ERROR); p.remove(FIRST_SYNC_CHOICE)
+                p.remove(LAST_SUCCESS); p.remove(LAST_ERROR); p.remove(FIRST_SYNC_CHOICE); p.remove(SERVER_SETTINGS_FEATURE)
             }
         }
         if (password.isNotEmpty()) secure.edit().putString(PASSWORD, password).apply()
@@ -88,6 +94,14 @@ open class GarageSyncPreferences @Inject constructor(
 
     open suspend fun setFirstSyncChoicePending(pending: Boolean) {
         store.edit { if (pending) it[FIRST_SYNC_CHOICE] = true else it.remove(FIRST_SYNC_CHOICE) }
+    }
+
+    open suspend fun setSyncSettings(enabled: Boolean) {
+        store.edit { it[SYNC_SETTINGS] = enabled }
+    }
+
+    open suspend fun setServerSupportsSettings(supported: Boolean) {
+        store.edit { it[SERVER_SETTINGS_FEATURE] = supported }
     }
 
     open suspend fun setAllowMassDelete(allow: Boolean) {
@@ -126,6 +140,8 @@ open class GarageSyncPreferences @Inject constructor(
         private val CLOCK_SKEW = longPreferencesKey("clock_skew_ms")
         private val ALLOW_MASS_DELETE = booleanPreferencesKey("allow_mass_delete")
         private val FIRST_SYNC_CHOICE = booleanPreferencesKey("first_sync_choice_pending")
+        private val SYNC_SETTINGS = booleanPreferencesKey("sync_settings")
+        private val SERVER_SETTINGS_FEATURE = booleanPreferencesKey("server_settings_feature")
         private const val PASSWORD = "app_password"
 
         fun defaultDeviceName(): String = listOf(Build.MANUFACTURER, Build.MODEL)

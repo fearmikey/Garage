@@ -13,6 +13,9 @@
     <string name="sync_http_warning">HTTPS استعمال کریں، جب تک سرور آپ کے گھریلو نیٹ ورک یا Tailscale پر نہ ہو۔</string>
     <string name="sync_enable">خودکار ہم آہنگی</string>
     <string name="sync_enable_summary">ہر تبدیلی کے کچھ دیر بعد، ہر 15 منٹ اور ایپ شروع ہونے پر</string>
+    <string name="sync_settings">ترتیبات ہم آہنگ کریں</string>
+    <string name="sync_settings_summary">اکائیاں، کرنسی، تھیم، لاگت کے مجموعے، معاوضے کی شرح، یاد دہانی کی مدت، چھپے ہوئے ٹیب، ڈیش بورڈ کارڈز اور طے شدہ گاڑی</string>
+    <string name="sync_settings_unsupported">یہ سرور ابھی ترتیبات ہم آہنگ نہیں کرتا۔ Garage Server کو اپ ڈیٹ کریں۔</string>
     <string name="sync_now">ابھی ہم آہنگ کریں</string>
     <string name="sync_status_never">کبھی ہم آہنگ نہیں ہوا</string>
     <string name="sync_status_running">ہم آہنگ ہو رہا ہے…</string>

@@ -13,6 +13,9 @@
     <string name="sync_http_warning">请使用 HTTPS，除非服务器在你的家庭网络或 Tailscale 中。</string>
     <string name="sync_enable">自动同步</string>
     <string name="sync_enable_summary">每次更改后不久、每 15 分钟一次，以及应用启动时</string>
+    <string name="sync_settings">同步设置</string>
+    <string name="sync_settings_summary">单位、货币、主题、费用合计、报销费率、提醒窗口、隐藏的标签页、仪表板卡片和默认车辆</string>
+    <string name="sync_settings_unsupported">此服务器尚不支持同步设置。请更新 Garage Server。</string>
     <string name="sync_now">立即同步</string>
     <string name="sync_status_never">从未同步</string>
     <string name="sync_status_running">正在同步…</string>
