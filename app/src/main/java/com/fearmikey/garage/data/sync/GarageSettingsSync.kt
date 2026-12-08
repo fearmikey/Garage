@@ -20,22 +20,22 @@ class GarageSettingsSync @Inject constructor(
     suspend fun sync(api: GarageSyncApi, skewMs: Long) {
         val stored = preferencesManager.readSharedSettings()
         val local = stored.mapNotNull { (key, s) ->
-            SettingsSync.encode(key, s.raw, ::vehicleUuid)?.let { key to SettingsSync.Entry(it, s.stamp) }
+            SettingsSync.encode(key, s.raw, ::vehicleUuid)?.let { key to SettingsSync.Local(it, s.editedAt, s.serverAt) }
         }.toMap()
         val sent = SettingsSync.outgoing(local, skewMs)
         val response = api.putSettings(sent)
         if (response.rejected.isNotEmpty() || response.ignored.isNotEmpty()) {
             Log.w(TAG, "Server rejected ${response.rejected}, ignored ${response.ignored}")
         }
-        val plan = SettingsSync.plan(local, sent, response.settings, response.rejected + response.ignored, skewMs)
+        val plan = SettingsSync.plan(local, sent, response.settings, response.rejected + response.ignored)
         val writes = plan.mapNotNull { a ->
-            val expected = stored[a.key]?.stamp ?: 0L
+            val expected = stored[a.key]?.editedAt ?: 0L
             if (a.value == null) {
-                return@mapNotNull PreferencesManager.SyncedSettingWrite(a.key, writeValue = false, raw = null, stamp = a.localStamp, expectedStamp = expected)
+                return@mapNotNull PreferencesManager.SyncedSettingWrite(a.key, writeValue = false, raw = null, serverAt = a.serverAt, expectedEditedAt = expected)
             }
             // Null: invalid, or a default vehicle this phone doesn't have yet (tried again next sync).
             val raw = SettingsSync.decode(a.key, a.value, ::vehicleId) ?: return@mapNotNull null
-            PreferencesManager.SyncedSettingWrite(a.key, writeValue = true, raw = raw.value, stamp = a.localStamp, expectedStamp = expected)
+            PreferencesManager.SyncedSettingWrite(a.key, writeValue = true, raw = raw.value, serverAt = a.serverAt, expectedEditedAt = expected)
         }
         preferencesManager.applySyncedSettings(writes)
         if (writes.isNotEmpty()) Log.i(TAG, "Settings from the server: ${writes.filter { it.writeValue }.map { it.syncKey }}")

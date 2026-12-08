@@ -2,6 +2,7 @@ package com.fearmikey.garage.data.sync
 
 import com.fearmikey.garage.data.sync.SettingsSync.Adoption
 import com.fearmikey.garage.data.sync.SettingsSync.Entry
+import com.fearmikey.garage.data.sync.SettingsSync.Local
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -16,36 +17,34 @@ class SettingsSyncTest {
     // --- Clock ---
 
     @Test
-    fun `server time adds the skew and keeps zero`() {
-        assertEquals(0L, SettingsSync.toServerTime(0, 5_000))
-        assertEquals(1_005_000L, SettingsSync.toServerTime(1_000_000, 5_000))
-        assertEquals(995_000L, SettingsSync.toServerTime(1_000_000, -5_000))
-    }
-
-    @Test
-    fun `local time removes the skew, keeps zero and stays positive`() {
-        assertEquals(0L, SettingsSync.toLocalTime(0, 5_000))
-        assertEquals(1_000_000L, SettingsSync.toLocalTime(1_005_000, 5_000))
-        assertEquals(1L, SettingsSync.toLocalTime(10, 5_000))
-    }
-
-    @Test
     fun `local stamps always move forward`() {
         assertEquals(5_000L, SettingsSync.nextStamp(0, 5_000))
         assertEquals(5_000L, SettingsSync.nextStamp(4_000, 5_000))
-        // An adopted server time ahead of this phone's clock: the next local edit still wins.
         assertEquals(9_001L, SettingsSync.nextStamp(9_000, 5_000))
+    }
+
+    @Test
+    fun `edit stamps get the skew, adopted server stamps go back verbatim, never-changed sends zero`() {
+        assertEquals(1_005_000L, Local("x", editedAt = 1_000_000).sentAt(5_000))
+        assertEquals(995_000L, Local("x", editedAt = 1_000_000).sentAt(-5_000))
+        assertEquals(777L, Local("x", serverAt = 777).sentAt(5_000))
+        assertEquals(0L, Local("x").sentAt(5_000))
     }
 
     @Test
     fun `outgoing converts stamps to server time and drops unknown keys`() {
         val local = mapOf(
-            SettingsSync.UNITS to Entry("metric", 1_000),
-            SettingsSync.THEME to Entry("dark", 0),
-            "app_palette" to Entry("ocean", 5),
+            SettingsSync.UNITS to Local("metric", editedAt = 1_000),
+            SettingsSync.THEME to Local("dark"),
+            SettingsSync.CURRENCY to Local("EUR", serverAt = 42),
+            "app_palette" to Local("ocean", editedAt = 5),
         )
         assertEquals(
-            mapOf(SettingsSync.UNITS to Entry("metric", 1_250), SettingsSync.THEME to Entry("dark", 0)),
+            mapOf(
+                SettingsSync.UNITS to Entry("metric", 1_250),
+                SettingsSync.THEME to Entry("dark", 0),
+                SettingsSync.CURRENCY to Entry("EUR", 42),
+            ),
             SettingsSync.outgoing(local, 250),
         )
     }
@@ -139,81 +138,91 @@ class SettingsSyncTest {
     // --- Merge ---
 
     private fun plan(
-        local: Map<String, Entry>,
+        local: Map<String, Local>,
         merged: Map<String, Entry>,
         skew: Long = 0,
         skip: Set<String> = emptySet(),
-    ): List<Adoption> = SettingsSync.plan(local, SettingsSync.outgoing(local, skew), merged, skip, skew)
+    ): List<Adoption> = SettingsSync.plan(local, SettingsSync.outgoing(local, skew), merged, skip)
 
     @Test
-    fun `newer server value wins with the server's stamp in local time`() {
-        val local = mapOf(SettingsSync.UNITS to Entry("imperial", 1_000))
+    fun `newer server value wins and keeps the server's stamp`() {
+        val local = mapOf(SettingsSync.UNITS to Local("imperial", editedAt = 1_000))
         val merged = mapOf(SettingsSync.UNITS to Entry("metric", 2_500))
-        assertEquals(listOf(Adoption(SettingsSync.UNITS, "metric", 2_000)), plan(local, merged, skew = 500))
+        assertEquals(listOf(Adoption(SettingsSync.UNITS, "metric", 2_500)), plan(local, merged, skew = 500))
+    }
+
+    @Test
+    fun `skew decides between a local edit and a server value`() {
+        // Edited at phone time 1_000; the server's value is from server time 1_300.
+        val local = mapOf(SettingsSync.THEME to Local("dark", editedAt = 1_000))
+        val merged = mapOf(SettingsSync.THEME to Entry("light", 1_300))
+        // Phone clock 500 ms behind: the edit was at server time 1_500, newer; the server took it.
+        assertEquals(emptyList<Adoption>(), plan(local, mapOf(SettingsSync.THEME to Entry("dark", 1_500)), skew = 500))
+        // Phone clock 500 ms ahead: the edit was at server time 500, older; the server's wins.
+        assertEquals(listOf(Adoption(SettingsSync.THEME, "light", 1_300)), plan(local, merged, skew = -500))
     }
 
     @Test
     fun `server that took the newer local value changes nothing`() {
-        val local = mapOf(SettingsSync.THEME to Entry("dark", 3_000))
+        val local = mapOf(SettingsSync.THEME to Local("dark", editedAt = 3_000))
         val merged = mapOf(SettingsSync.THEME to Entry("dark", 3_200))
         assertEquals(emptyList<Adoption>(), plan(local, merged, skew = 200))
     }
 
     @Test
     fun `tie with a different value keeps the server's`() {
-        val local = mapOf(SettingsSync.THEME to Entry("dark", 3_000))
+        val local = mapOf(SettingsSync.THEME to Local("dark", editedAt = 3_000))
         val merged = mapOf(SettingsSync.THEME to Entry("light", 3_000))
         assertEquals(listOf(Adoption(SettingsSync.THEME, "light", 3_000)), plan(local, merged))
     }
 
     @Test
     fun `never-changed local value takes any server value`() {
-        val local = mapOf(SettingsSync.CURRENCY to Entry("USD", 0))
+        val local = mapOf(SettingsSync.CURRENCY to Local("USD"))
         val merged = mapOf(SettingsSync.CURRENCY to Entry("EUR", 1_700_000_000_000))
         assertEquals(listOf(Adoption(SettingsSync.CURRENCY, "EUR", 1_700_000_000_000)), plan(local, merged))
     }
 
     @Test
     fun `both never changed and different keeps the server's at zero`() {
-        val local = mapOf(SettingsSync.CURRENCY to Entry("USD", 0))
+        val local = mapOf(SettingsSync.CURRENCY to Local("USD"))
         val merged = mapOf(SettingsSync.CURRENCY to Entry("EUR", 0))
         assertEquals(listOf(Adoption(SettingsSync.CURRENCY, "EUR", 0)), plan(local, merged))
     }
 
     @Test
     fun `server that clamped a future stamp hands its stamp back`() {
-        val local = mapOf(SettingsSync.THEME to Entry("dark", 10_000))
+        val local = mapOf(SettingsSync.THEME to Local("dark", editedAt = 10_000))
         val merged = mapOf(SettingsSync.THEME to Entry("dark", 9_000))
         assertEquals(listOf(Adoption(SettingsSync.THEME, null, 9_000)), plan(local, merged))
     }
 
     @Test
     fun `server that adopted the never-changed local value changes nothing`() {
-        val local = mapOf(SettingsSync.CURRENCY to Entry("USD", 0))
+        val local = mapOf(SettingsSync.CURRENCY to Local("USD"))
         val merged = mapOf(SettingsSync.CURRENCY to Entry("USD", 0))
         assertEquals(emptyList<Adoption>(), plan(local, merged))
     }
 
     @Test
     fun `newer server stamp with the same value only moves the stamp`() {
-        val local = mapOf(SettingsSync.INCLUDE_MODS to Entry("true", 100))
+        val local = mapOf(SettingsSync.INCLUDE_MODS to Local("true", editedAt = 100))
         val merged = mapOf(SettingsSync.INCLUDE_MODS to Entry("true", 900))
         assertEquals(listOf(Adoption(SettingsSync.INCLUDE_MODS, null, 900)), plan(local, merged))
     }
 
     @Test
-    fun `adopted value goes back with the server's own stamp despite skew`() {
-        // Adopted earlier: server stamp 5_000 stored as 5_000 - skew; the next PUT sends 5_000 again.
-        val skew = 1_234L
-        val stored = SettingsSync.toLocalTime(5_000, skew)
-        val local = mapOf(SettingsSync.THEME to Entry("dark", stored))
-        assertEquals(5_000L, SettingsSync.outgoing(local, skew).getValue(SettingsSync.THEME).updatedAt)
-        assertEquals(emptyList<Adoption>(), plan(local, mapOf(SettingsSync.THEME to Entry("dark", 5_000)), skew))
+    fun `adopted value goes back with the server's own stamp whatever the skew`() {
+        val local = mapOf(SettingsSync.THEME to Local("dark", serverAt = 5_000))
+        for (skew in listOf(0L, 29L, -1_234L, 3_600_000L)) {
+            assertEquals(5_000L, SettingsSync.outgoing(local, skew).getValue(SettingsSync.THEME).updatedAt)
+            assertEquals(emptyList<Adoption>(), plan(local, mapOf(SettingsSync.THEME to Entry("dark", 5_000)), skew))
+        }
     }
 
     @Test
     fun `server value in uk mixed's wire form doesn't replace uk mixed`() {
-        val local = mapOf(SettingsSync.UNITS to Entry(SettingsSync.encode(SettingsSync.UNITS, "uk_mixed", noVehicles)!!, 100))
+        val local = mapOf(SettingsSync.UNITS to Local(SettingsSync.encode(SettingsSync.UNITS, "uk_mixed", noVehicles)!!, editedAt = 100))
         // Same canonical value, newer stamp: only the stamp moves, the stored "uk_mixed" stays.
         assertEquals(listOf(Adoption(SettingsSync.UNITS, null, 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("imperial", 900))))
         assertEquals(listOf(Adoption(SettingsSync.UNITS, "metric", 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("metric", 900))))
@@ -222,9 +231,9 @@ class SettingsSyncTest {
     @Test
     fun `unknown, invalid, rejected and ignored keys are left alone`() {
         val local = mapOf(
-            SettingsSync.THEME to Entry("dark", 0),
-            SettingsSync.CURRENCY to Entry("USD", 0),
-            SettingsSync.MAINTENANCE_DAYS to Entry("10", 0),
+            SettingsSync.THEME to Local("dark"),
+            SettingsSync.CURRENCY to Local("USD"),
+            SettingsSync.MAINTENANCE_DAYS to Local("10"),
         )
         val merged = mapOf(
             "accent_override" to Entry("#ff0000", 9_000),
@@ -238,7 +247,7 @@ class SettingsSyncTest {
 
     @Test
     fun `server value is canonicalized before comparing`() {
-        val local = mapOf(SettingsSync.MILEAGE_RATE to Entry("0.67", 50), SettingsSync.HIDDEN_TABS to Entry("FUEL,MODS", 50))
+        val local = mapOf(SettingsSync.MILEAGE_RATE to Local("0.67", serverAt = 50), SettingsSync.HIDDEN_TABS to Local("FUEL,MODS", serverAt = 50))
         val merged = mapOf(SettingsSync.MILEAGE_RATE to Entry("0.670", 50), SettingsSync.HIDDEN_TABS to Entry("MODS,FUEL", 50))
         assertEquals(emptyList<Adoption>(), plan(local, merged))
     }

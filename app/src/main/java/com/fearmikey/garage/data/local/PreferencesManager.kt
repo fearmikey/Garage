@@ -78,13 +78,18 @@ class PreferencesManager(private val context: Context) {
         const val DEFAULT_MILEAGE_REIMBURSEMENT_RATE = 0.725
 
         /**
-         * Garage Server settings sync: when the user last changed each shared setting (phone clock,
-         * ms; missing = never changed). Only the setters below stamp; values adopted from the server
-         * carry the server's time instead ([applySyncedSettings]). Like the settings themselves,
-         * these live only in this DataStore: backups (database + images) and restores never touch
-         * them, and Android backup is off.
+         * Garage Server settings sync, per shared setting: when the user last changed it on this phone
+         * (phone clock, ms; only the setters below write it) ...
          */
         fun settingsStampKey(syncKey: String) = longPreferencesKey("settings_sync_updated_at_$syncKey")
+
+        /**
+         * ... or the server's `updatedAt` of the value adopted from Garage Server (server clock,
+         * [applySyncedSettings]). At most one of the two is set. Like the settings themselves, both
+         * live only in this DataStore: backups (database + images) and restores never touch them,
+         * and Android backup is off.
+         */
+        fun settingsServerStampKey(syncKey: String) = longPreferencesKey("settings_sync_server_at_$syncKey")
 
         /** The newest local change to any shared setting; the edit trigger watches it. */
         val SETTINGS_LOCAL_CHANGE_KEY = longPreferencesKey("settings_sync_local_change_at")
@@ -109,16 +114,19 @@ class PreferencesManager(private val context: Context) {
         )
     }
 
-    /** A shared setting as stored: [raw] with the default applied (null only for no default vehicle). */
-    data class SharedSetting(val raw: Any?, val stamp: Long)
+    /**
+     * A shared setting as stored: [raw] with the default applied (null only for no default vehicle),
+     * [editedAt] (phone clock) / [serverAt] (server clock), 0 when not set.
+     */
+    data class SharedSetting(val raw: Any?, val editedAt: Long, val serverAt: Long)
 
-    /** A value from Garage Server: written only if the stamp is still [expectedStamp] (no local edit meanwhile). */
+    /** A value from Garage Server: written only if the edit stamp is still [expectedEditedAt] (no local edit meanwhile). */
     data class SyncedSettingWrite(
         val syncKey: String,
         val writeValue: Boolean,
         val raw: Any?,
-        val stamp: Long,
-        val expectedStamp: Long,
+        val serverAt: Long,
+        val expectedEditedAt: Long,
     )
 
     /**
@@ -133,14 +141,17 @@ class PreferencesManager(private val context: Context) {
             val stampKey = settingsStampKey(syncKey)
             val now = SettingsSync.nextStamp(this[stampKey] ?: 0L, System.currentTimeMillis())
             this[stampKey] = now
+            remove(settingsServerStampKey(syncKey))
             this[SETTINGS_LOCAL_CHANGE_KEY] = now
         }
     }
 
-    /** Every shared setting with its local stamp (0 = never changed on this phone). */
+    /** Every shared setting with its stamps. */
     suspend fun readSharedSettings(): Map<String, SharedSetting> {
         val p = context.dataStore.data.first()
-        return SHARED.mapValues { (syncKey, shared) -> SharedSetting(p[shared.key] ?: shared.default, p[settingsStampKey(syncKey)] ?: 0L) }
+        return SHARED.mapValues { (syncKey, shared) ->
+            SharedSetting(p[shared.key] ?: shared.default, p[settingsStampKey(syncKey)] ?: 0L, p[settingsServerStampKey(syncKey)] ?: 0L)
+        }
     }
 
     /** Writes values adopted from Garage Server with the server's stamps (never "now"); doesn't count as a local change. */
@@ -150,13 +161,15 @@ class PreferencesManager(private val context: Context) {
             for (w in writes) {
                 val shared = SHARED[w.syncKey] ?: continue
                 val stampKey = settingsStampKey(w.syncKey)
-                if ((p[stampKey] ?: 0L) != w.expectedStamp) continue
+                if ((p[stampKey] ?: 0L) != w.expectedEditedAt) continue
                 if (w.writeValue) {
                     @Suppress("UNCHECKED_CAST")
                     val key = shared.key as Preferences.Key<Any>
                     if (w.raw == null) p.remove(key) else p[key] = w.raw
                 }
-                if (w.stamp > 0) p[stampKey] = w.stamp else p.remove(stampKey)
+                p.remove(stampKey)
+                val serverKey = settingsServerStampKey(w.syncKey)
+                if (w.serverAt > 0) p[serverKey] = w.serverAt else p.remove(serverKey)
             }
         }
     }

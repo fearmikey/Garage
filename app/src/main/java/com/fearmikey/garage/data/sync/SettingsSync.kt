@@ -11,10 +11,10 @@ import java.math.BigDecimal
  *
  * Wire format: every value is a string, each with an `updatedAt` in server time. Per key, the
  * newest `updatedAt` wins; ties keep the server's value; `updatedAt = 0` means "never changed on
- * this device". The phone keeps its own timestamps in its own clock
- * ([com.fearmikey.garage.data.local.PreferencesManager] stamps
- * them when the user changes a setting) and converts them with the clock skew of the current
- * sync, both ways, so a value adopted from the server goes back with the server's timestamp.
+ * this device". Per key the phone keeps one of two stamps ([Local]): when the user changed it here
+ * (phone clock, stamped by [com.fearmikey.garage.data.local.PreferencesManager]'s setters, sent with
+ * the current clock skew added), or the server's `updatedAt` of the value it adopted (server
+ * clock, kept and sent back verbatim, so re-measured skew never makes an old value look new).
  */
 object SettingsSync {
     const val UNITS = "units_type"
@@ -42,28 +42,32 @@ object SettingsSync {
     private val INT_KEYS = setOf(MAINTENANCE_MILEAGE, MAINTENANCE_DAYS, DOCUMENT_DAYS)
     private val THEMES = setOf("system", "light", "dark")
 
-    /** One setting on the wire (or, for the phone's side, with its timestamp in the phone's clock). */
+    /** One setting on the wire (`updatedAt` in server time). */
     data class Entry(val value: String, val updatedAt: Long)
+
+    /**
+     * The phone's side of one setting in wire form. At most one stamp is set: [editedAt] (phone
+     * clock) after a change on this phone, [serverAt] (server clock) after adopting the server's
+     * value; both 0 = never changed.
+     */
+    data class Local(val value: String, val editedAt: Long = 0, val serverAt: Long = 0) {
+        /** The stamp to send, in server time. */
+        fun sentAt(skewMs: Long): Long = if (editedAt > 0) editedAt + skewMs else serverAt
+    }
 
     /** A raw DataStore value to write; [value] null removes the key (no default vehicle). */
     data class Raw(val value: Any?)
 
     /**
      * What to write after the server answered: [value] (canonical wire form) replaces the local
-     * value, or null when only the timestamp changes (same value, e.g. UK mixed vs "imperial").
-     * [localStamp] is the server's `updatedAt` in the phone's clock, never "now".
+     * value, or null when only the stamp changes (same value, e.g. UK mixed vs "imperial").
+     * [serverAt] is the server's `updatedAt`, stored as is (never "now"); the edit stamp is cleared.
      */
-    data class Adoption(val key: String, val value: String?, val localStamp: Long)
+    data class Adoption(val key: String, val value: String?, val serverAt: Long)
 
     // --- Clock ---
 
-    /** A local timestamp in server time; 0 (never changed) stays 0. */
-    fun toServerTime(localMs: Long, skewMs: Long): Long = if (localMs <= 0) 0 else localMs + skewMs
-
-    /** A server timestamp in the phone's clock; 0 stays 0, anything else stays positive. */
-    fun toLocalTime(serverMs: Long, skewMs: Long): Long = if (serverMs <= 0) 0 else maxOf(1, serverMs - skewMs)
-
-    /** The stamp for a local change: now, but always after the previous stamp (which may be an adopted server time). */
+    /** The stamp for a change on this phone: now, but always after the previous one. */
     fun nextStamp(previous: Long, nowMs: Long): Long = maxOf(nowMs, previous + 1)
 
     // --- Values ---
@@ -127,9 +131,9 @@ object SettingsSync {
 
     // --- Merge ---
 
-    /** The PUT body: local values with their timestamps in server time. */
-    fun outgoing(local: Map<String, Entry>, skewMs: Long): Map<String, Entry> =
-        local.filterKeys { it in KEYS }.mapValues { (_, e) -> Entry(e.value, toServerTime(e.updatedAt, skewMs)) }
+    /** The PUT body: local values with their stamps in server time. */
+    fun outgoing(local: Map<String, Local>, skewMs: Long): Map<String, Entry> =
+        local.filterKeys { it in KEYS }.mapValues { (_, l) -> Entry(l.value, l.sentAt(skewMs)) }
 
     /**
      * What to take from the server's merged answer. Per known key: the server's version wins when
@@ -138,11 +142,10 @@ object SettingsSync {
      * the local value stays and is sent again next time) are left alone.
      */
     fun plan(
-        local: Map<String, Entry>,
+        local: Map<String, Local>,
         sent: Map<String, Entry>,
         merged: Map<String, Entry>,
         skip: Set<String>,
-        skewMs: Long,
     ): List<Adoption> = merged.mapNotNull { (key, server) ->
         if (key !in KEYS || key in skip) return@mapNotNull null
         val value = canonical(key, server.value) ?: return@mapNotNull null
@@ -153,9 +156,8 @@ object SettingsSync {
         // its stamp, or the next PUT would win again against newer edits from other devices.
         val clamped = value == mine?.value && server.updatedAt < sentAt
         if (!serverWins && !clamped) return@mapNotNull null
-        val stamp = toLocalTime(server.updatedAt, skewMs)
         val newValue = value.takeIf { it != mine?.value }
-        if (newValue == null && stamp == mine?.updatedAt) return@mapNotNull null
-        Adoption(key, newValue, stamp)
+        if (newValue == null && mine != null && mine.editedAt == 0L && mine.serverAt == server.updatedAt) return@mapNotNull null
+        Adoption(key, newValue, server.updatedAt)
     }
 }
