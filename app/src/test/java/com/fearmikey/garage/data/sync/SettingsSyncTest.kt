@@ -52,12 +52,12 @@ class SettingsSyncTest {
     // --- Encoding ---
 
     @Test
-    fun `units map the app's stored form to the two wire values`() {
+    fun `units map the app's stored form to the three wire values`() {
         assertEquals("imperial", SettingsSync.encode(SettingsSync.UNITS, "imperial", noVehicles))
         assertEquals("metric", SettingsSync.encode(SettingsSync.UNITS, "metric", noVehicles))
         assertEquals("metric", SettingsSync.encode(SettingsSync.UNITS, "METRIC", noVehicles))
-        // UK mixed (miles + litres) has no wire value of its own: miles = imperial.
-        assertEquals("imperial", SettingsSync.encode(SettingsSync.UNITS, "uk_mixed", noVehicles))
+        assertEquals("uk_mixed", SettingsSync.encode(SettingsSync.UNITS, "uk_mixed", noVehicles))
+        assertEquals("uk_mixed", SettingsSync.encode(SettingsSync.UNITS, "UK_MIXED", noVehicles))
         assertEquals("imperial", SettingsSync.encode(SettingsSync.UNITS, null, noVehicles))
     }
 
@@ -103,7 +103,7 @@ class SettingsSyncTest {
 
     @Test
     fun `invalid server values are ignored`() {
-        assertNull(SettingsSync.decode(SettingsSync.UNITS, "uk_mixed", idOf))
+        assertNull(SettingsSync.decode(SettingsSync.UNITS, "furlongs", idOf))
         assertNull(SettingsSync.decode(SettingsSync.UNITS, "", idOf))
         assertNull(SettingsSync.decode(SettingsSync.CURRENCY, "XYZ", idOf))
         assertNull(SettingsSync.decode(SettingsSync.THEME, "amoled", idOf))
@@ -221,11 +221,14 @@ class SettingsSyncTest {
     }
 
     @Test
-    fun `server value in uk mixed's wire form doesn't replace uk mixed`() {
+    fun `uk mixed round-trips and a newer server choice replaces it`() {
         val local = mapOf(SettingsSync.UNITS to Local(SettingsSync.encode(SettingsSync.UNITS, "uk_mixed", noVehicles)!!, editedAt = 100))
-        // Same canonical value, newer stamp: only the stamp moves, the stored "uk_mixed" stays.
-        assertEquals(listOf(Adoption(SettingsSync.UNITS, null, 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("imperial", 900))))
-        assertEquals(listOf(Adoption(SettingsSync.UNITS, "metric", 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("metric", 900))))
+        assertEquals("uk_mixed", local.getValue(SettingsSync.UNITS).value)
+        // Same value, newer stamp: only the stamp moves.
+        assertEquals(listOf(Adoption(SettingsSync.UNITS, null, 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("uk_mixed", 900))))
+        // The user picked imperial on the server later: it wins.
+        assertEquals(listOf(Adoption(SettingsSync.UNITS, "imperial", 900)), plan(local, mapOf(SettingsSync.UNITS to Entry("imperial", 900))))
+        assertEquals(SettingsSync.Raw("uk_mixed"), SettingsSync.decode(SettingsSync.UNITS, "UK_MIXED", idOf))
     }
 
     @Test

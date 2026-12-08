@@ -60,7 +60,7 @@ object SettingsSync {
 
     /**
      * What to write after the server answered: [value] (canonical wire form) replaces the local
-     * value, or null when only the stamp changes (same value, e.g. UK mixed vs "imperial").
+     * value, or null when only the stamp changes (same value, newer stamp).
      * [serverAt] is the server's `updatedAt`, stored as is (never "now"); the edit stamp is cleared.
      */
     data class Adoption(val key: String, val value: String?, val serverAt: Long)
@@ -77,8 +77,11 @@ object SettingsSync {
      * when it can't be sent. [uuidOf] maps a local vehicle id to its sync uuid.
      */
     fun encode(key: String, raw: Any?, uuidOf: (Long) -> String?): String? = when (key) {
-        // The contract has two values: UK mixed (miles + litres) goes out as "imperial".
-        UNITS -> if (UnitSystem.fromString(raw as? String) == UnitSystem.METRIC) "metric" else "imperial"
+        UNITS -> when (UnitSystem.fromString(raw as? String)) {
+            UnitSystem.METRIC -> "metric"
+            UnitSystem.UK_MIXED -> "uk_mixed"
+            UnitSystem.IMPERIAL -> "imperial"
+        }
         CURRENCY -> (raw as? String)?.trim()?.uppercase()?.takeIf { it.isNotEmpty() }
         THEME -> (raw as? String)?.takeIf { it in THEMES }
         in BOOLEAN_KEYS -> (raw as? Boolean)?.toString()
@@ -96,7 +99,7 @@ object SettingsSync {
     fun canonical(key: String, wire: String): String? {
         val v = wire.trim()
         return when (key) {
-            UNITS -> v.lowercase().takeIf { it == "imperial" || it == "metric" }
+            UNITS -> v.lowercase().takeIf { it == "imperial" || it == "metric" || it == "uk_mixed" }
             CURRENCY -> v.uppercase().takeIf { code -> AppCurrency.SUPPORTED_CURRENCIES.any { it.code == code } }
             THEME -> v.lowercase().takeIf { it in THEMES }
             in BOOLEAN_KEYS -> v.lowercase().takeIf { it == "true" || it == "false" }
