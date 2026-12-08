@@ -318,7 +318,7 @@ fun MaintenanceRecord.toLubeLoggerDto(
         mileage = convertedOdometer,
         description = this.description,
         cost = "%.2f".format(Locale.US, this.cost),
-        notes = remote?.notes.orEmpty(),
+        notes = this.notes,
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageExtraFields(isMetric), MAINTENANCE_FIELDS),
         files = remote?.files,
@@ -341,7 +341,7 @@ fun MaintenanceRecord.toLubeLoggerRepairDto(
         mileage = convertedOdometer,
         description = this.description,
         cost = "%.2f".format(Locale.US, this.cost),
-        notes = remote?.notes.orEmpty(),
+        notes = this.notes,
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageExtraFields(isMetric), MAINTENANCE_FIELDS),
         files = remote?.files,
@@ -351,14 +351,14 @@ fun MaintenanceRecord.toLubeLoggerRepairDto(
 fun LubeLoggerServiceRecordDto.toMaintenanceRecord(localVehicleId: Long, lubeLoggerUnitSystem: String = "imperial", existing: MaintenanceRecord? = null): MaintenanceRecord? =
     parseMaintenanceRecord(
         recordId = id, dateStr = date, mileage = mileage, odometer = odometer, description = description,
-        cost = cost, extraFields = extraFields, recordType = LubeLoggerRecordType.SERVICE,
+        cost = cost, notes = notes, extraFields = extraFields, recordType = LubeLoggerRecordType.SERVICE,
         localVehicleId = localVehicleId, lubeLoggerUnitSystem = lubeLoggerUnitSystem, existing = existing,
     )
 
 fun LubeLoggerRepairRecordDto.toMaintenanceRecord(localVehicleId: Long, lubeLoggerUnitSystem: String = "imperial", existing: MaintenanceRecord? = null): MaintenanceRecord? =
     parseMaintenanceRecord(
         recordId = id, dateStr = date, mileage = mileage, odometer = odometer, description = description,
-        cost = cost, extraFields = extraFields, recordType = LubeLoggerRecordType.REPAIR,
+        cost = cost, notes = notes, extraFields = extraFields, recordType = LubeLoggerRecordType.REPAIR,
         localVehicleId = localVehicleId, lubeLoggerUnitSystem = lubeLoggerUnitSystem, existing = existing,
     )
 
@@ -374,6 +374,7 @@ private fun parseMaintenanceRecord(
     odometer: String?,
     description: String?,
     cost: String?,
+    notes: String?,
     extraFields: List<LubeLoggerExtraFieldDto>?,
     recordType: LubeLoggerRecordType,
     localVehicleId: Long,
@@ -422,6 +423,9 @@ private fun parseMaintenanceRecord(
         cost = parseLubeLoggerDouble(cost) ?: 0.0,
         category = category,
         taskName = task,
+        // Raw Markdown, kept as-is apart from Windows line endings. A record that was never synced
+        // keeps its own notes when the server has none; the next sync pushes them.
+        notes = normalizeNotes(notes).ifBlank { existing?.notes?.takeIf { existing.lubeLoggerId == null }.orEmpty() },
         // Files are mirrored separately (see LubeLoggerAttachmentSync); keep Garage's list.
         attachments = existing?.attachments.orEmpty(),
         lubeLoggerFileLocations = existing?.lubeLoggerFileLocations.orEmpty(),
@@ -431,6 +435,19 @@ private fun parseMaintenanceRecord(
         lubeLoggerId = id,
         lubeLoggerRecordType = recordType,
     )
+}
+
+/** Server notes as Garage stores them: raw Markdown with Windows line endings made `\n`. */
+internal fun normalizeNotes(notes: String?): String = notes.orEmpty().replace("\r\n", "\n")
+
+/**
+ * Notes for a record about to overwrite the server copy in a conflict (both sides changed, or no
+ * sync history): a record without notes takes the server's, so notes written in LubeLogger before
+ * Garage synced them are never wiped by an unrelated Garage edit.
+ */
+fun MaintenanceRecord.withServerNotesIfBlank(serverNotes: String?): MaintenanceRecord {
+    val remote = normalizeNotes(serverNotes)
+    return if (notes.isBlank() && remote.isNotBlank()) copy(notes = remote) else this
 }
 
 /**
@@ -767,8 +784,14 @@ fun MaintenanceRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial")
     val isMetric = isMetricUnits(lubeLoggerUnitSystem)
     val base = "${formatDate(date)}|${toLubeLoggerOdometer(mileage, isMetric)}|${description.trim()}|" +
         "${"%.2f".format(Locale.US, cost)}|${category.name}|${taskName.orEmpty()}|$isDeferred"
-    if (!isDeferred || (deferredMiles == null && deferredMonths == null)) return base
-    return "$base|${deferredMiles?.let { toLubeLoggerOdometer(it, isMetric) } ?: ""}|${deferredMonths ?: ""}"
+    val withDeferral = if (!isDeferred || (deferredMiles == null && deferredMonths == null)) {
+        base
+    } else {
+        "$base|${deferredMiles?.let { toLubeLoggerOdometer(it, isMetric) } ?: ""}|${deferredMonths ?: ""}"
+    }
+    // Notes synced later (issue #72): only appended when present, so older hashes stay valid.
+    val note = normalizeNotes(notes).trim()
+    return if (note.isEmpty()) withDeferral else "$withDeferral|notes:$note"
 }
 
 fun ModificationRecord.syncFingerprint(): String {

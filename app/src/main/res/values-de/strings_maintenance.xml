@@ -49,4 +49,7 @@
     <string name="template_interval_or">%1$s oder %2$s</string>
     <string name="template_every">Alle %1$s</string>
     <string name="template_apply">Vorlage „%1$s“ anwenden</string>
+    <string name="maint_notes_markdown_hint">Markdown wird unterstützt</string>
+    <string name="maint_notes_show_more">Mehr anzeigen</string>
+    <string name="maint_notes_show_less">Weniger anzeigen</string>
 </resources>

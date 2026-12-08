@@ -47,7 +47,7 @@ const val GARAGE_DATABASE_NAME = "garage.db"
  * The current Room schema version, kept as a standalone constant so it can be
  * compared against a backup's on-disk schema version before restoring it.
  */
-const val GARAGE_DATABASE_VERSION = 40
+const val GARAGE_DATABASE_VERSION = 41
 
 @DeleteTable.Entries(value = [DeleteTable(tableName = "reminders")])
 class DeleteRemindersTableSpec : AutoMigrationSpec
@@ -132,6 +132,7 @@ class DeleteRemindersTableSpec : AutoMigrationSpec
         // 38 -> 39 is manual (MIGRATION_38_39 in Migrations.kt): maintenance_records.receiptUri
         // becomes the attachments list. Builders must add ALL_MANUAL_MIGRATIONS.
         // 39 -> 40 is manual (MIGRATION_39_40): uuid/updatedAt + sync triggers (SyncSchema).
+        // 40 -> 41 is manual (MIGRATION_40_41): maintenance_records.notes (Markdown, default '').
     ],
 )
 @TypeConverters(Converters::class)

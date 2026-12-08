@@ -49,4 +49,7 @@
     <string name="template_interval_or">%1$s veya %2$s</string>
     <string name="template_every">Her %1$s</string>
     <string name="template_apply">“%1$s” şablonunu uygula</string>
+    <string name="maint_notes_markdown_hint">Markdown desteklenir</string>
+    <string name="maint_notes_show_more">Daha fazla göster</string>
+    <string name="maint_notes_show_less">Daha az göster</string>
 </resources>

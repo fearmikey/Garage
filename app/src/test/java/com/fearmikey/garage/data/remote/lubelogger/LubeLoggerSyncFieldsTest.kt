@@ -31,7 +31,7 @@ class LubeLoggerSyncFieldsTest {
     // --- Server-only data survives a Garage edit -----------------------------------------------
 
     @Test
-    fun `service update keeps server notes, tags, attachments and user extra fields`() {
+    fun `service update sends Garage notes and keeps server tags, attachments and user extra fields`() {
         val server = LubeLoggerServiceRecordDto(
             id = 7, date = "2025-03-01", description = "Oil change", notes = "Used 5W-30", tags = "oil diy",
             extraFields = listOf(userField, LubeLoggerExtraFieldDto("Garage Category", "OTHER")),
@@ -40,11 +40,13 @@ class LubeLoggerSyncFieldsTest {
         val local = MaintenanceRecord(
             vehicleId = 1, date = day, mileage = 50000.0, description = "Oil change", cost = 60.0,
             category = MaintenanceCategory.FLUIDS, taskName = "Oil change", lubeLoggerId = 7,
+            notes = "Used 5W-30, **synthetic**",
         )
 
         val dto = local.toLubeLoggerDto(42, remote = server)
 
-        assertEquals("Used 5W-30", dto.notes)
+        // Notes sync both ways since issue #72: the Garage copy is sent.
+        assertEquals("Used 5W-30, **synthetic**", dto.notes)
         assertEquals("oil diy", dto.tags)
         assertEquals(listOf(attachment), dto.files)
         val fields = dto.extraFields!!.associate { it.name to it.value }

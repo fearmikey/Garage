@@ -65,6 +65,7 @@ import com.fearmikey.garage.data.remote.lubelogger.toModificationRecord
 import com.fearmikey.garage.data.remote.lubelogger.toLubeLoggerSupplyDto
 import com.fearmikey.garage.data.remote.lubelogger.toSupplyRecord
 import com.fearmikey.garage.data.remote.lubelogger.toOdometerCheckIn
+import com.fearmikey.garage.data.remote.lubelogger.withServerNotesIfBlank
 import com.fearmikey.garage.data.remote.lubelogger.toUpdateDto
 import com.fearmikey.garage.data.remote.lubelogger.withSyncDetails
 import com.fearmikey.garage.data.repository.ChargingRepository
@@ -378,6 +379,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash, lubeLoggerRecordType = LubeLoggerRecordType.SERVICE)
             },
             onDeletesSkipped = ::logSkippedDeletes,
+            mergeBeforeOverwrite = { local, remote -> local.withServerNotesIfBlank(remote.notes) },
             // Attachments are mirrored afterwards by syncServiceAttachments.
         )
     }
@@ -418,6 +420,7 @@ class LubeLoggerSyncWorker @AssistedInject constructor(
                 local.copy(lubeLoggerId = remoteId, lubeLoggerSyncHash = hash, lubeLoggerRecordType = LubeLoggerRecordType.REPAIR)
             },
             onDeletesSkipped = ::logSkippedDeletes,
+            mergeBeforeOverwrite = { local, remote -> local.withServerNotesIfBlank(remote.notes) },
             // Attachments are mirrored afterwards by syncRepairAttachments.
         )
     }

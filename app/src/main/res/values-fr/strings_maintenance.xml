@@ -51,4 +51,7 @@
     <string name="template_interval_or">%1$s ou %2$s</string>
     <string name="template_every">Tous les %1$s</string>
     <string name="template_apply">Appliquer le modèle « %1$s »</string>
+    <string name="maint_notes_markdown_hint">Markdown pris en charge</string>
+    <string name="maint_notes_show_more">Afficher plus</string>
+    <string name="maint_notes_show_less">Afficher moins</string>
 </resources>
