@@ -37,6 +37,11 @@
         <item quantity="many">%d registros</item>
         <item quantity="other">%d registros</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d pago</item>
+        <item quantity="many">%d pagos</item>
+        <item quantity="other">%d pagos</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d repostaje</item>
         <item quantity="many">%d repostajes</item>

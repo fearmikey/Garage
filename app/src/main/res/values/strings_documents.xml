@@ -109,4 +109,36 @@
     <string name="custom_doc_delete">Delete Document</string>
     <string name="custom_doc_delete_title">Delete %1$s?</string>
     <string name="custom_doc_delete_message">This document and its attachment will be permanently removed.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Recurring Costs</string>
+    <string name="recurring_cost_add">Add recurring cost</string>
+    <string name="recurring_cost_add_title">Add Recurring Cost</string>
+    <string name="recurring_cost_edit_title">Edit Recurring Cost</string>
+    <string name="recurring_cost_counted_hint">Cost of Ownership counts each payment from the first one up to today or the last payment.</string>
+    <string name="recurring_cost_name_label">Name *</string>
+    <string name="recurring_cost_name_placeholder">e.g., Car insurance, Vehicle tax, Lease</string>
+    <string name="recurring_cost_category_label">Category</string>
+    <string name="recurring_cost_amount_label">Amount per payment *</string>
+    <string name="recurring_cost_interval_label">Paid</string>
+    <string name="recurring_cost_start_label">First payment *</string>
+    <string name="recurring_cost_end_optional">Last payment (optional)</string>
+    <string name="recurring_cost_end_before_start">The last payment can\'t be before the first one.</string>
+    <string name="recurring_cost_clear_end">Clear last payment</string>
+    <string name="recurring_cost_select_date">Select date</string>
+    <string name="recurring_cost_save">Save Recurring Cost</string>
+    <string name="recurring_cost_delete">Delete Recurring Cost</string>
+    <string name="recurring_cost_delete_message">It will no longer be counted in Cost of Ownership.</string>
+    <string name="recurring_cost_amount">Amount</string>
+    <string name="recurring_cost_per_year">Per year</string>
+    <string name="recurring_cost_first_payment">First payment</string>
+    <string name="recurring_cost_last_payment">Last payment</string>
+    <string name="recurring_category_insurance">Insurance</string>
+    <string name="recurring_category_tax">Tax</string>
+    <string name="recurring_category_registration">Registration</string>
+    <string name="recurring_category_loan_lease">Loan / Lease</string>
+    <string name="recurring_category_other">Other recurring</string>
+    <string name="recurring_interval_monthly">Monthly</string>
+    <string name="recurring_interval_quarterly">Quarterly</string>
+    <string name="recurring_interval_annual">Annually</string>
 </resources>

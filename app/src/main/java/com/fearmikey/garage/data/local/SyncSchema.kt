@@ -46,6 +46,9 @@ object SyncSchema {
     /** Custom task names (issue #75, v42): global, no vehicle link. */
     const val CUSTOM_TASKS = "custom_tasks"
 
+    /** Recurring vehicle costs (issue #79, v43). */
+    const val RECURRING_COSTS = "recurring_costs"
+
     private const val BY_ID = "id = NEW.id"
     private const val BY_VEHICLE = "vehicleId = NEW.vehicleId"
 
@@ -68,6 +71,7 @@ object SyncSchema {
         Table("vehicle_registration_insurance", Key.Vehicle, BY_VEHICLE),
         Table("recall_campaign_states", Key.VehiclePlus("campaignNumber"), "vehicleId = NEW.vehicleId AND campaignNumber = NEW.campaignNumber"),
         Table(CUSTOM_TASKS, Key.Random, BY_ID, hasVehicle = false, since = 42),
+        Table(RECURRING_COSTS, Key.Random, BY_ID, since = 43),
     )
 
     fun table(name: String): Table = TABLES.first { it.name == name }

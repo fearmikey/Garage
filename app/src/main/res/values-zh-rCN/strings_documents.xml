@@ -109,4 +109,36 @@
     <string name="custom_doc_delete">删除证件</string>
     <string name="custom_doc_delete_title">删除%1$s？</string>
     <string name="custom_doc_delete_message">此证件及其附件将被永久删除。</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">定期费用</string>
+    <string name="recurring_cost_add">添加定期费用</string>
+    <string name="recurring_cost_add_title">添加定期费用</string>
+    <string name="recurring_cost_edit_title">编辑定期费用</string>
+    <string name="recurring_cost_counted_hint">拥有成本会计入从首次付款到今天（或最后一次付款）之间的每笔付款。</string>
+    <string name="recurring_cost_name_label">名称 *</string>
+    <string name="recurring_cost_name_placeholder">例如：车险、车船税、租赁</string>
+    <string name="recurring_cost_category_label">类别</string>
+    <string name="recurring_cost_amount_label">每期金额 *</string>
+    <string name="recurring_cost_interval_label">付款周期</string>
+    <string name="recurring_cost_start_label">首次付款 *</string>
+    <string name="recurring_cost_end_optional">最后一次付款（可选）</string>
+    <string name="recurring_cost_end_before_start">最后一次付款不能早于首次付款。</string>
+    <string name="recurring_cost_clear_end">清除最后一次付款</string>
+    <string name="recurring_cost_select_date">选择日期</string>
+    <string name="recurring_cost_save">保存定期费用</string>
+    <string name="recurring_cost_delete">删除定期费用</string>
+    <string name="recurring_cost_delete_message">它将不再计入拥有成本。</string>
+    <string name="recurring_cost_amount">金额</string>
+    <string name="recurring_cost_per_year">每年</string>
+    <string name="recurring_cost_first_payment">首次付款</string>
+    <string name="recurring_cost_last_payment">最后一次付款</string>
+    <string name="recurring_category_insurance">保险</string>
+    <string name="recurring_category_tax">税费</string>
+    <string name="recurring_category_registration">登记</string>
+    <string name="recurring_category_loan_lease">贷款 / 租赁</string>
+    <string name="recurring_category_other">其他定期</string>
+    <string name="recurring_interval_monthly">每月</string>
+    <string name="recurring_interval_quarterly">每季度</string>
+    <string name="recurring_interval_annual">每年</string>
 </resources>

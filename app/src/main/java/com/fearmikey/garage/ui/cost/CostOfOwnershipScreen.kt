@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.BuildCircle
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.ElectricalServices
+import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.Handyman
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -84,6 +85,7 @@ import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.ui.components.EmptyState
 import com.fearmikey.garage.ui.components.SectionHeader
 import com.fearmikey.garage.ui.theme.GarageTheme
+import com.fearmikey.garage.ui.vehicle.icon
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.UnitSystem
 import com.fearmikey.garage.ui.util.toDisplayDate
@@ -296,6 +298,18 @@ private fun TotalCostCard(
                     )
                 }
             }
+
+            if (uiState.recurringPaymentCount > 0) {
+                Spacer(modifier = Modifier.height(8.dp))
+                CostSubStat(
+                    title = stringResource(R.string.recurring_costs_title),
+                    amount = uiState.recurringCost,
+                    countText = pluralStringResource(R.plurals.cost_payments, uiState.recurringPaymentCount, uiState.recurringPaymentCount),
+                    icon = Icons.Default.EventRepeat,
+                    currencySymbol = uiState.currencySymbol,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }
@@ -400,7 +414,7 @@ private fun CategoryCostCard(
     currencySymbol: String = "$",
 ) {
     var isExpanded by remember { mutableStateOf(false) }
-    val icon = getCategoryIcon(category.key, category.category, category.modificationCategory)
+    val icon = category.recurringCategory?.icon() ?: getCategoryIcon(category.key, category.category, category.modificationCategory)
 
     ElevatedCard(
         modifier = Modifier
@@ -533,7 +547,9 @@ private fun CostEntryRow(
                     color = MaterialTheme.colorScheme.outline,
                 )
             }
-            val detailText = entry.detail?.takeIf { it.isNotBlank() } ?: entry.modCategory?.label()
+            val detailText = entry.detail?.takeIf { it.isNotBlank() }
+                ?: entry.detailRes?.let { stringResource(it) }
+                ?: entry.modCategory?.label()
             if (detailText != null) {
                 Text(
                     text = detailText,

@@ -109,4 +109,36 @@
     <string name="custom_doc_delete">دستاویز حذف کریں</string>
     <string name="custom_doc_delete_title">%1$s حذف کریں؟</string>
     <string name="custom_doc_delete_message">یہ دستاویز اور اس کا منسلکہ مستقل طور پر ہٹا دیا جائے گا۔</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">باقاعدہ اخراجات</string>
+    <string name="recurring_cost_add">باقاعدہ خرچ شامل کریں</string>
+    <string name="recurring_cost_add_title">باقاعدہ خرچ شامل کریں</string>
+    <string name="recurring_cost_edit_title">باقاعدہ خرچ میں ترمیم کریں</string>
+    <string name="recurring_cost_counted_hint">ملکیت کی لاگت پہلی ادائیگی سے آج تک یا آخری ادائیگی تک ہر ادائیگی شمار کرتی ہے۔</string>
+    <string name="recurring_cost_name_label">نام *</string>
+    <string name="recurring_cost_name_placeholder">مثلاً گاڑی کا بیمہ، ٹوکن ٹیکس، لیز</string>
+    <string name="recurring_cost_category_label">زمرہ</string>
+    <string name="recurring_cost_amount_label">فی ادائیگی رقم *</string>
+    <string name="recurring_cost_interval_label">ادائیگی</string>
+    <string name="recurring_cost_start_label">پہلی ادائیگی *</string>
+    <string name="recurring_cost_end_optional">آخری ادائیگی (اختیاری)</string>
+    <string name="recurring_cost_end_before_start">آخری ادائیگی پہلی سے پہلے نہیں ہو سکتی۔</string>
+    <string name="recurring_cost_clear_end">آخری ادائیگی صاف کریں</string>
+    <string name="recurring_cost_select_date">تاریخ منتخب کریں</string>
+    <string name="recurring_cost_save">باقاعدہ خرچ محفوظ کریں</string>
+    <string name="recurring_cost_delete">باقاعدہ خرچ حذف کریں</string>
+    <string name="recurring_cost_delete_message">یہ اب ملکیت کی لاگت میں شمار نہیں ہوگا۔</string>
+    <string name="recurring_cost_amount">رقم</string>
+    <string name="recurring_cost_per_year">سالانہ</string>
+    <string name="recurring_cost_first_payment">پہلی ادائیگی</string>
+    <string name="recurring_cost_last_payment">آخری ادائیگی</string>
+    <string name="recurring_category_insurance">بیمہ</string>
+    <string name="recurring_category_tax">ٹیکس</string>
+    <string name="recurring_category_registration">رجسٹریشن</string>
+    <string name="recurring_category_loan_lease">قرض / لیز</string>
+    <string name="recurring_category_other">دیگر باقاعدہ</string>
+    <string name="recurring_interval_monthly">ماہانہ</string>
+    <string name="recurring_interval_quarterly">سہ ماہی</string>
+    <string name="recurring_interval_annual">سالانہ</string>
 </resources>

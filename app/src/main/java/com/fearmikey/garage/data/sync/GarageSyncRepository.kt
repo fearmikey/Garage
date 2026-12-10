@@ -341,8 +341,14 @@ class GarageSyncRepository @Inject constructor(
         /** Garage Server takes the `custom_tasks` table (issue #75). */
         const val FEATURE_CUSTOM_TASKS = "customTasks"
 
+        /** Garage Server takes the `recurring_costs` table (issue #79). */
+        const val FEATURE_RECURRING_COSTS = "recurringCosts"
+
         /** Synced tables that need a server feature, by table name. */
-        private val TABLE_FEATURES = mapOf(SyncSchema.CUSTOM_TASKS to FEATURE_CUSTOM_TASKS)
+        private val TABLE_FEATURES = mapOf(
+            SyncSchema.CUSTOM_TASKS to FEATURE_CUSTOM_TASKS,
+            SyncSchema.RECURRING_COSTS to FEATURE_RECURRING_COSTS,
+        )
 
         /** Synced tables a server with [features] doesn't support: not pushed, kept queued. */
         fun unsupportedTables(features: Collection<String>): Set<String> =

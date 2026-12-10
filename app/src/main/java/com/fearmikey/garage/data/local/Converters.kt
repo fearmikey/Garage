@@ -8,6 +8,8 @@ import com.fearmikey.garage.data.local.entity.MaintenanceAttachment
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.RecallState
+import com.fearmikey.garage.data.local.entity.RecurringCostCategory
+import com.fearmikey.garage.data.local.entity.RecurringCostInterval
 import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.VehicleType
 
@@ -67,6 +69,20 @@ class Converters {
     @TypeConverter
     fun toTripCategory(value: String): TripCategory =
         TripCategory.entries.firstOrNull { it.name == value } ?: TripCategory.OTHER
+
+    @TypeConverter
+    fun fromRecurringCostCategory(category: RecurringCostCategory): String = category.name
+
+    @TypeConverter
+    fun toRecurringCostCategory(value: String): RecurringCostCategory =
+        RecurringCostCategory.entries.firstOrNull { it.name == value } ?: RecurringCostCategory.OTHER
+
+    @TypeConverter
+    fun fromRecurringCostInterval(interval: RecurringCostInterval): String = interval.name
+
+    @TypeConverter
+    fun toRecurringCostInterval(value: String): RecurringCostInterval =
+        RecurringCostInterval.entries.firstOrNull { it.name == value } ?: RecurringCostInterval.MONTHLY
 
     @TypeConverter
     fun fromCustomSpecs(specs: List<CustomSpec>): String = gson.toJson(specs.toTypedArray())

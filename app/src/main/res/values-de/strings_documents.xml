@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Dokument löschen</string>
     <string name="custom_doc_delete_title">%1$s löschen?</string>
     <string name="custom_doc_delete_message">Dieses Dokument und sein Anhang werden endgültig entfernt.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Laufende Kosten</string>
+    <string name="recurring_cost_add">Laufende Kosten hinzufügen</string>
+    <string name="recurring_cost_add_title">Laufende Kosten hinzufügen</string>
+    <string name="recurring_cost_edit_title">Laufende Kosten bearbeiten</string>
+    <string name="recurring_cost_counted_hint">Die Gesamtkosten zählen jede Zahlung von der ersten bis heute bzw. bis zur letzten Zahlung.</string>
+    <string name="recurring_cost_name_label">Name *</string>
+    <string name="recurring_cost_name_placeholder">z. B. Kfz-Versicherung, Kfz-Steuer, Leasing</string>
+    <string name="recurring_cost_category_label">Kategorie</string>
+    <string name="recurring_cost_amount_label">Betrag pro Zahlung *</string>
+    <string name="recurring_cost_interval_label">Zahlung</string>
+    <string name="recurring_cost_start_label">Erste Zahlung *</string>
+    <string name="recurring_cost_end_optional">Letzte Zahlung (optional)</string>
+    <string name="recurring_cost_end_before_start">Die letzte Zahlung darf nicht vor der ersten liegen.</string>
+    <string name="recurring_cost_clear_end">Letzte Zahlung entfernen</string>
+    <string name="recurring_cost_select_date">Datum auswählen</string>
+    <string name="recurring_cost_save">Laufende Kosten speichern</string>
+    <string name="recurring_cost_delete">Laufende Kosten löschen</string>
+    <string name="recurring_cost_delete_message">Sie werden nicht mehr in den Gesamtkosten gezählt.</string>
+    <string name="recurring_cost_amount">Betrag</string>
+    <string name="recurring_cost_per_year">Pro Jahr</string>
+    <string name="recurring_cost_first_payment">Erste Zahlung</string>
+    <string name="recurring_cost_last_payment">Letzte Zahlung</string>
+    <string name="recurring_category_insurance">Versicherung</string>
+    <string name="recurring_category_tax">Steuer</string>
+    <string name="recurring_category_registration">Zulassung</string>
+    <string name="recurring_category_loan_lease">Kredit / Leasing</string>
+    <string name="recurring_category_other">Sonstige laufende</string>
+    <string name="recurring_interval_monthly">Monatlich</string>
+    <string name="recurring_interval_quarterly">Vierteljährl.</string>
+    <string name="recurring_interval_annual">Jährlich</string>
 </resources>

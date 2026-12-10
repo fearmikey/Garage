@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.EventRepeat
 import androidx.compose.material.icons.filled.LocalParking
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Payments
@@ -56,6 +57,7 @@ import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.foundation.lazy.items
 import com.fearmikey.garage.data.local.entity.CustomDocument
+import com.fearmikey.garage.data.local.entity.RecurringCost
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AlertDialog
@@ -135,6 +137,8 @@ fun RegistrationInsuranceScreen(
         onEditDocuments = onEditDocuments,
         onSaveCustomDocument = viewModel::saveCustomDocument,
         onDeleteCustomDocument = viewModel::deleteCustomDocument,
+        onSaveRecurringCost = viewModel::saveRecurringCost,
+        onDeleteRecurringCost = viewModel::deleteRecurringCost,
     )
 }
 
@@ -146,19 +150,32 @@ private fun RegistrationInsuranceContent(
     onEditDocuments: () -> Unit,
     onSaveCustomDocument: (CustomDocument, Uri?, Boolean) -> Unit = { _, _, _ -> },
     onDeleteCustomDocument: (CustomDocument) -> Unit = {},
+    onSaveRecurringCost: (RecurringCost) -> Unit = {},
+    onDeleteRecurringCost: (RecurringCost) -> Unit = {},
 ) {
     var previewImageFile by remember { mutableStateOf<File?>(null) }
     var showCustomDocumentSheet by remember { mutableStateOf(false) }
     var editingCustomDocument by remember { mutableStateOf<CustomDocument?>(null) }
+    var showRecurringCostSheet by remember { mutableStateOf(false) }
+    var editingRecurringCost by remember { mutableStateOf<RecurringCost?>(null) }
 
     val record = uiState.record
     val hasRecordData = (record != null) && !record.isEmpty()
-    val hasData = hasRecordData || uiState.customDocuments.isNotEmpty()
+    val hasData = hasRecordData || uiState.customDocuments.isNotEmpty() || uiState.recurringCosts.isNotEmpty()
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         floatingActionButton = {
             Column(horizontalAlignment = Alignment.End) {
+                SmallFloatingActionButton(
+                    onClick = {
+                        editingRecurringCost = null
+                        showRecurringCostSheet = true
+                    },
+                    modifier = Modifier.padding(bottom = 8.dp),
+                ) {
+                    Icon(Icons.Default.EventRepeat, contentDescription = stringResource(R.string.recurring_cost_add))
+                }
                 SmallFloatingActionButton(
                     onClick = {
                         editingCustomDocument = null
@@ -253,6 +270,27 @@ private fun RegistrationInsuranceContent(
                         }
                     }
 
+                    if (uiState.recurringCosts.isNotEmpty()) {
+                        item {
+                            Text(
+                                text = stringResource(R.string.recurring_costs_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
+                        items(uiState.recurringCosts, key = { "recurring_${it.id}" }) { cost ->
+                            RecurringCostCard(
+                                cost = cost,
+                                currencySymbol = uiState.currencySymbol,
+                                onEdit = {
+                                    editingRecurringCost = cost
+                                    showRecurringCostSheet = true
+                                },
+                            )
+                        }
+                    }
+
                     if (uiState.customDocuments.isNotEmpty()) {
                         item {
                             Text(
@@ -284,6 +322,27 @@ private fun RegistrationInsuranceContent(
         ImagePreviewDialog(
             imageFile = previewImageFile!!,
             onDismiss = { previewImageFile = null },
+        )
+    }
+
+    if (showRecurringCostSheet) {
+        AddEditRecurringCostSheet(
+            initial = editingRecurringCost,
+            currencySymbol = uiState.currencySymbol,
+            onDismiss = {
+                showRecurringCostSheet = false
+                editingRecurringCost = null
+            },
+            onSave = { cost ->
+                onSaveRecurringCost(cost)
+                showRecurringCostSheet = false
+                editingRecurringCost = null
+            },
+            onDelete = { cost ->
+                onDeleteRecurringCost(cost)
+                showRecurringCostSheet = false
+                editingRecurringCost = null
+            },
         )
     }
 

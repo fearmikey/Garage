@@ -122,6 +122,7 @@ class AutoBackupManager @Inject constructor(
             "torque_specs",
             "trip_records",
             "custom_documents",
+            "recurring_costs",
         )
 
         /** Tables whose changes LubeLoggerSyncWorker pushes (also backed up). */

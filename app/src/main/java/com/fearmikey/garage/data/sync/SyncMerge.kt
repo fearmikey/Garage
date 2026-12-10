@@ -56,7 +56,8 @@ data class MergePlan(
  *   both have one), and never when both have different VINs;
  * - records of a vehicle only match records of the matched server vehicle:
  *   fuel/charging by day + odometer + (cost or amount), service by day + odometer + task (or
- *   description) + cost, and the other tables by their natural fields (title, part, component...);
+ *   description) + cost, and the other tables by their natural fields (title, part, component...;
+ *   recurring costs by name + category + start day + amount);
  *   records linked to the same LubeLogger record always match;
  * - 1:1 tables (specs, registration, parts) and natural-key tables (ignored rules, recalls) take
  *   the key derived from the server vehicle, so they line up with the server's copy by themselves;
@@ -246,6 +247,8 @@ object SyncMerge {
             "torque_specs" -> sameText(a, b, "component")
             "vehicle_notes" -> sameText(a, b, "title") && norm(a.str("content")) == norm(b.str("content"))
             SyncSchema.CUSTOM_TASKS -> sameText(a, b, "name") && a.str("category") == b.str("category")
+            SyncSchema.RECURRING_COSTS -> sameText(a, b, "name") && a.str("category") == b.str("category") &&
+                sameDay(a, b, "startDate") && nearMoney(a, b, "amount")
             // A table this version doesn't know: only identical content counts.
             else -> sameContent(a, b)
         }

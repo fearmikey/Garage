@@ -92,8 +92,33 @@ val MIGRATION_41_42: Migration = object : Migration(41, 42) {
     }
 }
 
+/**
+ * Statements of [MIGRATION_42_43]: the `recurring_costs` table exactly as Room exports it in v43,
+ * its indexes and its sync triggers. Kept separate so JVM tests can run them on desktop SQLite.
+ */
+internal val MIGRATION_42_43_STATEMENTS: List<String> = listOf(
+    "CREATE TABLE IF NOT EXISTS `recurring_costs` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `vehicleId` INTEGER NOT NULL, " +
+        "`name` TEXT NOT NULL, `category` TEXT NOT NULL, `amount` REAL NOT NULL, `interval` TEXT NOT NULL, " +
+        "`startDate` INTEGER NOT NULL, `endDate` INTEGER, `notes` TEXT, `uuid` TEXT NOT NULL DEFAULT '', " +
+        "`updatedAt` INTEGER NOT NULL DEFAULT 0, " +
+        "FOREIGN KEY(`vehicleId`) REFERENCES `vehicles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+    "CREATE INDEX IF NOT EXISTS `index_recurring_costs_uuid` ON `recurring_costs` (`uuid`)",
+    "CREATE INDEX IF NOT EXISTS `index_recurring_costs_vehicleId` ON `recurring_costs` (`vehicleId`)",
+) + SyncSchema.triggers(SyncSchema.table(SyncSchema.RECURRING_COSTS))
+
+/**
+ * Recurring costs (issue #79): per-vehicle insurance, tax, registration, loan/lease payments that
+ * Cost of Ownership counts. Starts empty; databases restored from older backups get it on migration.
+ */
+val MIGRATION_42_43: Migration = object : Migration(42, 43) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        MIGRATION_42_43_STATEMENTS.forEach(db::execSQL)
+    }
+}
+
 /** Register these on every [GarageDatabase] builder (app, tests). */
-val ALL_MANUAL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42)
+val ALL_MANUAL_MIGRATIONS: Array<Migration> =
+    arrayOf(MIGRATION_38_39, MIGRATION_39_40, MIGRATION_40_41, MIGRATION_41_42, MIGRATION_42_43)
 
 /**
  * Creates the sync bookkeeping tables and triggers on a fresh install and re-creates them on every

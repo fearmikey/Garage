@@ -11,12 +11,16 @@ import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
 import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.ModificationRecord
+import com.fearmikey.garage.data.local.entity.RecurringCost
+import com.fearmikey.garage.data.local.entity.RecurringCostCategory
 import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.repository.ChargingRepository
 import com.fearmikey.garage.data.repository.FuelRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.data.repository.ModificationRepository
 import com.fearmikey.garage.data.repository.PreferencesRepository
+import com.fearmikey.garage.data.repository.RecurringCostRepository
+import com.fearmikey.garage.data.cost.RecurringCostSchedule
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.util.AppCurrency
@@ -55,6 +59,8 @@ data class CostEntry(
     @param:StringRes val titleArgRes: Int? = null,
     /** Shown (localized) when [detail] is blank. */
     val modCategory: ModificationCategory? = null,
+    /** Shown (localized) when [detail] is blank, e.g. a recurring cost's interval. */
+    @param:StringRes val detailRes: Int? = null,
 )
 
 data class CategoryCostItem(
@@ -68,6 +74,8 @@ data class CategoryCostItem(
     val modificationCategory: ModificationCategory? = null,
     /** Localized title for the non-maintenance groups (fuel, charging, mods, purchase). */
     @param:StringRes val titleRes: Int? = null,
+    /** Set for the recurring cost groups (insurance, tax...; issue #79). */
+    val recurringCategory: RecurringCostCategory? = null,
 )
 
 data class CostOfOwnershipUiState(
@@ -75,6 +83,9 @@ data class CostOfOwnershipUiState(
     val maintenanceCost: Double = 0.0,
     val fuelCost: Double = 0.0,
     val modCost: Double = 0.0,
+    /** Recurring cost payments (insurance, tax...) in the selected period, part of [totalCost]. */
+    val recurringCost: Double = 0.0,
+    val recurringPaymentCount: Int = 0,
     val maintenanceRecordCount: Int = 0,
     val fuelRecordCount: Int = 0,
     val modRecordCount: Int = 0,
@@ -99,7 +110,11 @@ class CostOfOwnershipViewModel @Inject constructor(
     modificationRepository: ModificationRepository,
     private val preferencesRepository: PreferencesRepository,
     vehicleRepository: VehicleRepository? = null,
+    recurringCostRepository: RecurringCostRepository? = null,
 ) : ViewModel() {
+
+    /** Current time, for the recurring payments made so far; tests pin it before collecting. */
+    internal var clock: () -> Long = System::currentTimeMillis
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
 
@@ -116,6 +131,7 @@ class CostOfOwnershipViewModel @Inject constructor(
         _timeFilter,
         vehicleRepository?.getRegistrationInsurance(vehicleId) ?: flowOf(null),
         preferencesRepository.includePurchaseInCost,
+        recurringCostRepository?.getForVehicle(vehicleId) ?: flowOf(emptyList<RecurringCost>()),
     ) { array ->
         @Suppress("UNCHECKED_CAST")
         val maintenanceRecords = array[0] as List<MaintenanceRecord>
@@ -131,8 +147,17 @@ class CostOfOwnershipViewModel @Inject constructor(
         val filter = array[7] as TimeFilter
         val documents = array[8] as VehicleRegistrationInsurance?
         val includePurchase = array[9] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val recurringCosts = array[10] as List<RecurringCost>
 
-        val timeRange = computeTimeRange(filter)
+        val now = clock()
+        val timeRange = computeTimeRange(filter, now)
+
+        // Every payment of each recurring cost made so far that falls in the period (issue #79).
+        val recurringPayments = recurringCosts.flatMap { cost ->
+            RecurringCostSchedule.paymentDates(cost, now, timeRange.start, timeRange.end).map { date -> cost to date }
+        }
+        val recurringTotal = recurringPayments.sumOf { (cost, _) -> cost.amount }
 
         val purchasePrice = documents?.purchasePrice?.takeIf { it > 0.0 }
         val purchaseDate = documents?.purchaseDate
@@ -170,7 +195,7 @@ class CostOfOwnershipViewModel @Inject constructor(
         val fuelTotal = filteredFuel.sumOf { it.totalCost } + filteredCharging.sumOf { it.totalCost }
         val modTotal = filteredMods.sumOf { it.cost }
 
-        val grandTotal = maintTotal + fuelTotal + (if (includeMods) modTotal else 0.0) + purchaseTotal
+        val grandTotal = maintTotal + fuelTotal + (if (includeMods) modTotal else 0.0) + purchaseTotal + recurringTotal
 
         val categoryItems = mutableListOf<CategoryCostItem>()
 
@@ -294,6 +319,33 @@ class CostOfOwnershipViewModel @Inject constructor(
             )
         }
 
+        recurringPayments.groupBy { (cost, _) -> cost.category }.forEach { (category, payments) ->
+            val categoryTotal = payments.sumOf { (cost, _) -> cost.amount }
+            val pct = if (grandTotal > 0.0) ((categoryTotal / grandTotal) * 100).toFloat() else 0f
+            val entries = payments.sortedByDescending { (_, date) -> date }.map { (cost, date) ->
+                CostEntry(
+                    id = cost.id,
+                    date = date,
+                    title = cost.name,
+                    cost = cost.amount,
+                    mileage = 0.0,
+                    detailRes = cost.interval.labelRes,
+                )
+            }
+            categoryItems.add(
+                CategoryCostItem(
+                    key = RECURRING_KEY_PREFIX + category.name,
+                    title = category.name,
+                    titleRes = category.labelRes,
+                    totalCost = categoryTotal,
+                    percentage = pct,
+                    recordCount = payments.size,
+                    entries = entries,
+                    recurringCategory = category,
+                ),
+            )
+        }
+
         if (purchaseCounted) {
             val pct = if (grandTotal > 0.0) ((purchaseTotal / grandTotal) * 100).toFloat() else 0f
             categoryItems.add(
@@ -326,6 +378,8 @@ class CostOfOwnershipViewModel @Inject constructor(
             maintenanceCost = maintTotal,
             fuelCost = fuelTotal,
             modCost = modTotal,
+            recurringCost = recurringTotal,
+            recurringPaymentCount = recurringPayments.size,
             maintenanceRecordCount = filteredMaintenance.size,
             fuelRecordCount = filteredFuel.size + filteredCharging.size,
             modRecordCount = filteredMods.size,
@@ -358,16 +412,19 @@ class CostOfOwnershipViewModel @Inject constructor(
 
     companion object {
         const val PURCHASE_KEY = "PURCHASE"
+
+        /** Category keys of the recurring cost groups: this prefix + the RecurringCostCategory name. */
+        const val RECURRING_KEY_PREFIX = "RECURRING_"
     }
 
     private data class TimeRange(val start: Long? = null, val end: Long? = null)
 
-    private fun computeTimeRange(filter: TimeFilter): TimeRange {
-        val now = System.currentTimeMillis()
+    private fun computeTimeRange(filter: TimeFilter, now: Long): TimeRange {
         return when (filter) {
             TimeFilter.ALL_TIME -> TimeRange()
             TimeFilter.THIS_YEAR -> {
                 val cal = Calendar.getInstance()
+                cal.timeInMillis = now
                 cal[Calendar.DAY_OF_YEAR] = 1
                 cal[Calendar.HOUR_OF_DAY] = 0
                 cal[Calendar.MINUTE] = 0
@@ -377,6 +434,7 @@ class CostOfOwnershipViewModel @Inject constructor(
             }
             TimeFilter.LAST_YEAR -> {
                 val cal = Calendar.getInstance()
+                cal.timeInMillis = now
                 cal[Calendar.DAY_OF_YEAR] = 1
                 cal[Calendar.HOUR_OF_DAY] = 0
                 cal[Calendar.MINUTE] = 0

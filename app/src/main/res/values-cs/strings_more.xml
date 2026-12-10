@@ -41,6 +41,12 @@
         <item quantity="many">%d záznamu</item>
         <item quantity="other">%d záznamů</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d platba</item>
+        <item quantity="few">%d platby</item>
+        <item quantity="many">%d platby</item>
+        <item quantity="other">%d plateb</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d tankování</item>
         <item quantity="few">%d tankování</item>

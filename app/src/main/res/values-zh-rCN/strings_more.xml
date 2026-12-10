@@ -38,6 +38,9 @@
     <plurals name="cost_records">
         <item quantity="other">%d 条记录</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="other">%d 笔付款</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="other">%d 次加油</item>
     </plurals>

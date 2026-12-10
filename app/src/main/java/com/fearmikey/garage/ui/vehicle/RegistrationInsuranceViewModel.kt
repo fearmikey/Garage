@@ -6,12 +6,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fearmikey.garage.data.local.entity.CustomDocument
 import com.fearmikey.garage.data.local.entity.MaintenanceRecord
+import com.fearmikey.garage.data.local.entity.RecurringCost
 import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.repository.CustomDocumentRepository
 import com.fearmikey.garage.data.repository.MaintenanceRepository
 import com.fearmikey.garage.obd.ObdScanSummary
 import com.fearmikey.garage.data.repository.ImageStorageManager
 import com.fearmikey.garage.data.repository.PreferencesRepository
+import com.fearmikey.garage.data.repository.RecurringCostRepository
 import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.ui.navigation.Destinations
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,6 +35,8 @@ data class RegistrationInsuranceUiState(
     val obdReadinessDate: Long? = null,
     /** User-named documents (warranty, roadside assistance, title...). */
     val customDocuments: List<CustomDocument> = emptyList(),
+    /** Insurance, tax, registration, loan/lease payments counted in Cost of Ownership (issue #79). */
+    val recurringCosts: List<RecurringCost> = emptyList(),
 )
 
 @HiltViewModel
@@ -43,6 +47,7 @@ class RegistrationInsuranceViewModel @Inject constructor(
     preferencesRepository: PreferencesRepository,
     maintenanceRepository: MaintenanceRepository? = null,
     private val customDocumentRepository: CustomDocumentRepository? = null,
+    private val recurringCostRepository: RecurringCostRepository? = null,
 ) : ViewModel() {
 
     val vehicleId: Long = checkNotNull(savedStateHandle[Destinations.VEHICLE_ID_ARG])
@@ -59,7 +64,8 @@ class RegistrationInsuranceViewModel @Inject constructor(
         preferencesRepository.appCurrency,
         latestObdScan,
         customDocumentRepository?.getDocumentsForVehicle(vehicleId) ?: flowOf(emptyList()),
-    ) { record, currency, obdScan, customDocuments ->
+        recurringCostRepository?.getForVehicle(vehicleId) ?: flowOf(emptyList()),
+    ) { record, currency, obdScan, customDocuments, recurringCosts ->
         val readiness = obdScan?.description?.let(ObdScanSummary::parseReadiness)
         RegistrationInsuranceUiState(
             record = record,
@@ -67,6 +73,7 @@ class RegistrationInsuranceViewModel @Inject constructor(
             obdReadiness = readiness,
             obdReadinessDate = obdScan?.date?.takeIf { readiness != null },
             customDocuments = customDocuments,
+            recurringCosts = recurringCosts,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RegistrationInsuranceUiState())
 
@@ -86,5 +93,15 @@ class RegistrationInsuranceViewModel @Inject constructor(
     fun deleteCustomDocument(document: CustomDocument) {
         val repository = customDocumentRepository ?: return
         viewModelScope.launch { repository.deleteDocument(document) }
+    }
+
+    fun saveRecurringCost(cost: RecurringCost) {
+        val repository = recurringCostRepository ?: return
+        viewModelScope.launch { repository.save(cost.copy(vehicleId = vehicleId)) }
+    }
+
+    fun deleteRecurringCost(cost: RecurringCost) {
+        val repository = recurringCostRepository ?: return
+        viewModelScope.launch { repository.delete(cost) }
     }
 }
