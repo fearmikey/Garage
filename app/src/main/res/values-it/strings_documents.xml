@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Elimina documento</string>
     <string name="custom_doc_delete_title">Eliminare %1$s?</string>
     <string name="custom_doc_delete_message">Questo documento e il relativo allegato verranno rimossi definitivamente.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Costi ricorrenti</string>
+    <string name="recurring_cost_add">Aggiungi costo ricorrente</string>
+    <string name="recurring_cost_add_title">Aggiungi costo ricorrente</string>
+    <string name="recurring_cost_edit_title">Modifica costo ricorrente</string>
+    <string name="recurring_cost_counted_hint">Il costo di proprietà conta ogni pagamento dal primo fino a oggi o fino all\'ultimo pagamento.</string>
+    <string name="recurring_cost_name_label">Nome *</string>
+    <string name="recurring_cost_name_placeholder">es. assicurazione auto, bollo, leasing</string>
+    <string name="recurring_cost_category_label">Categoria</string>
+    <string name="recurring_cost_amount_label">Importo per pagamento *</string>
+    <string name="recurring_cost_interval_label">Pagamento</string>
+    <string name="recurring_cost_start_label">Primo pagamento *</string>
+    <string name="recurring_cost_end_optional">Ultimo pagamento (facoltativo)</string>
+    <string name="recurring_cost_end_before_start">L\'ultimo pagamento non può precedere il primo.</string>
+    <string name="recurring_cost_clear_end">Cancella ultimo pagamento</string>
+    <string name="recurring_cost_select_date">Seleziona data</string>
+    <string name="recurring_cost_save">Salva costo ricorrente</string>
+    <string name="recurring_cost_delete">Elimina costo ricorrente</string>
+    <string name="recurring_cost_delete_message">Non verrà più conteggiato nel costo di proprietà.</string>
+    <string name="recurring_cost_amount">Importo</string>
+    <string name="recurring_cost_per_year">All\'anno</string>
+    <string name="recurring_cost_first_payment">Primo pagamento</string>
+    <string name="recurring_cost_last_payment">Ultimo pagamento</string>
+    <string name="recurring_category_insurance">Assicurazione</string>
+    <string name="recurring_category_tax">Tassa</string>
+    <string name="recurring_category_registration">Immatricolazione</string>
+    <string name="recurring_category_loan_lease">Prestito / Leasing</string>
+    <string name="recurring_category_other">Altro ricorrente</string>
+    <string name="recurring_interval_monthly">Mensile</string>
+    <string name="recurring_interval_quarterly">Trimestrale</string>
+    <string name="recurring_interval_annual">Annuale</string>
 </resources>

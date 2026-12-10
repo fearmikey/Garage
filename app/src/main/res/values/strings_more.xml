@@ -39,6 +39,10 @@
         <item quantity="one">%d record</item>
         <item quantity="other">%d records</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d payment</item>
+        <item quantity="other">%d payments</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d fill-up</item>
         <item quantity="other">%d fill-ups</item>

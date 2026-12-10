@@ -109,4 +109,36 @@
     <string name="custom_doc_delete">Smazat dokument</string>
     <string name="custom_doc_delete_title">Smazat %1$s?</string>
     <string name="custom_doc_delete_message">Tento dokument a jeho příloha budou trvale odstraněny.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Pravidelné náklady</string>
+    <string name="recurring_cost_add">Přidat pravidelný náklad</string>
+    <string name="recurring_cost_add_title">Přidat pravidelný náklad</string>
+    <string name="recurring_cost_edit_title">Upravit pravidelný náklad</string>
+    <string name="recurring_cost_counted_hint">Náklady na vlastnictví započítávají každou platbu od první do dneška nebo do poslední platby.</string>
+    <string name="recurring_cost_name_label">Název *</string>
+    <string name="recurring_cost_name_placeholder">např. povinné ručení, silniční daň, leasing</string>
+    <string name="recurring_cost_category_label">Kategorie</string>
+    <string name="recurring_cost_amount_label">Částka za platbu *</string>
+    <string name="recurring_cost_interval_label">Platba</string>
+    <string name="recurring_cost_start_label">První platba *</string>
+    <string name="recurring_cost_end_optional">Poslední platba (volitelné)</string>
+    <string name="recurring_cost_end_before_start">Poslední platba nemůže být před první.</string>
+    <string name="recurring_cost_clear_end">Vymazat poslední platbu</string>
+    <string name="recurring_cost_select_date">Vyberte datum</string>
+    <string name="recurring_cost_save">Uložit pravidelný náklad</string>
+    <string name="recurring_cost_delete">Smazat pravidelný náklad</string>
+    <string name="recurring_cost_delete_message">Nebude se již započítávat do nákladů na vlastnictví.</string>
+    <string name="recurring_cost_amount">Částka</string>
+    <string name="recurring_cost_per_year">Za rok</string>
+    <string name="recurring_cost_first_payment">První platba</string>
+    <string name="recurring_cost_last_payment">Poslední platba</string>
+    <string name="recurring_category_insurance">Pojištění</string>
+    <string name="recurring_category_tax">Daň</string>
+    <string name="recurring_category_registration">Registrace</string>
+    <string name="recurring_category_loan_lease">Úvěr / Leasing</string>
+    <string name="recurring_category_other">Jiný pravidelný</string>
+    <string name="recurring_interval_monthly">Měsíčně</string>
+    <string name="recurring_interval_quarterly">Čtvrtletně</string>
+    <string name="recurring_interval_annual">Ročně</string>
 </resources>

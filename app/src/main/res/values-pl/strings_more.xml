@@ -38,6 +38,12 @@
         <item quantity="many">%d wpisów</item>
         <item quantity="other">%d wpisu</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d płatność</item>
+        <item quantity="few">%d płatności</item>
+        <item quantity="many">%d płatności</item>
+        <item quantity="other">%d płatności</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d tankowanie</item>
         <item quantity="few">%d tankowania</item>

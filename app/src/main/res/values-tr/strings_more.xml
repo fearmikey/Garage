@@ -36,6 +36,10 @@
         <item quantity="one">%d kayıt</item>
         <item quantity="other">%d kayıt</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d ödeme</item>
+        <item quantity="other">%d ödeme</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d yakıt alımı</item>
         <item quantity="other">%d yakıt alımı</item>

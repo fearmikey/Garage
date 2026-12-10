@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Supprimer le document</string>
     <string name="custom_doc_delete_title">Supprimer %1$s ?</string>
     <string name="custom_doc_delete_message">Ce document et sa pièce jointe seront définitivement supprimés.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Coûts récurrents</string>
+    <string name="recurring_cost_add">Ajouter un coût récurrent</string>
+    <string name="recurring_cost_add_title">Ajouter un coût récurrent</string>
+    <string name="recurring_cost_edit_title">Modifier le coût récurrent</string>
+    <string name="recurring_cost_counted_hint">Le coût de possession compte chaque paiement, du premier jusqu\'à aujourd\'hui ou jusqu\'au dernier paiement.</string>
+    <string name="recurring_cost_name_label">Nom *</string>
+    <string name="recurring_cost_name_placeholder">ex. : assurance auto, taxe, leasing</string>
+    <string name="recurring_cost_category_label">Catégorie</string>
+    <string name="recurring_cost_amount_label">Montant par paiement *</string>
+    <string name="recurring_cost_interval_label">Paiement</string>
+    <string name="recurring_cost_start_label">Premier paiement *</string>
+    <string name="recurring_cost_end_optional">Dernier paiement (facultatif)</string>
+    <string name="recurring_cost_end_before_start">Le dernier paiement ne peut pas précéder le premier.</string>
+    <string name="recurring_cost_clear_end">Effacer le dernier paiement</string>
+    <string name="recurring_cost_select_date">Choisir une date</string>
+    <string name="recurring_cost_save">Enregistrer le coût récurrent</string>
+    <string name="recurring_cost_delete">Supprimer le coût récurrent</string>
+    <string name="recurring_cost_delete_message">Il ne sera plus compté dans le coût de possession.</string>
+    <string name="recurring_cost_amount">Montant</string>
+    <string name="recurring_cost_per_year">Par an</string>
+    <string name="recurring_cost_first_payment">Premier paiement</string>
+    <string name="recurring_cost_last_payment">Dernier paiement</string>
+    <string name="recurring_category_insurance">Assurance</string>
+    <string name="recurring_category_tax">Taxe</string>
+    <string name="recurring_category_registration">Immatriculation</string>
+    <string name="recurring_category_loan_lease">Crédit / Leasing</string>
+    <string name="recurring_category_other">Autre récurrent</string>
+    <string name="recurring_interval_monthly">Mensuel</string>
+    <string name="recurring_interval_quarterly">Trimestriel</string>
+    <string name="recurring_interval_annual">Annuel</string>
 </resources>

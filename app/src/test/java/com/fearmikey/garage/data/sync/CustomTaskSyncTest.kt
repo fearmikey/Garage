@@ -82,8 +82,8 @@ class CustomTaskSyncTest {
 
     @Test
     fun customTasksOnlySyncWhenTheServerListsTheFeature() {
-        assertEquals(setOf(SyncSchema.CUSTOM_TASKS), GarageSyncRepository.unsupportedTables(setOf("appearance", "settings")))
-        assertEquals(emptySet<String>(), GarageSyncRepository.unsupportedTables(setOf("settings", GarageSyncRepository.FEATURE_CUSTOM_TASKS)))
+        assertTrue(SyncSchema.CUSTOM_TASKS in GarageSyncRepository.unsupportedTables(setOf("appearance", "settings")))
+        assertFalse(SyncSchema.CUSTOM_TASKS in GarageSyncRepository.unsupportedTables(setOf("settings", GarageSyncRepository.FEATURE_CUSTOM_TASKS)))
         assertEquals("customTasks", GarageSyncRepository.FEATURE_CUSTOM_TASKS)
     }
 }

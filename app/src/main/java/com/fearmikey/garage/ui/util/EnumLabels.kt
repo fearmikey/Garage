@@ -10,6 +10,8 @@ import com.fearmikey.garage.data.local.entity.Drivetrain
 import com.fearmikey.garage.data.local.entity.FuelGrade
 import com.fearmikey.garage.data.local.entity.MaintenanceCategory
 import com.fearmikey.garage.data.local.entity.ModificationCategory
+import com.fearmikey.garage.data.local.entity.RecurringCostCategory
+import com.fearmikey.garage.data.local.entity.RecurringCostInterval
 import com.fearmikey.garage.data.local.entity.TripCategory
 import com.fearmikey.garage.data.local.entity.VehicleType
 import com.fearmikey.garage.ui.cost.TimeFilter
@@ -170,3 +172,27 @@ val TripCategory.labelRes: Int
 
 @Composable
 fun TripCategory.label(): String = stringResource(labelRes)
+
+@get:StringRes
+val RecurringCostCategory.labelRes: Int
+    get() = when (this) {
+        RecurringCostCategory.INSURANCE -> R.string.recurring_category_insurance
+        RecurringCostCategory.TAX -> R.string.recurring_category_tax
+        RecurringCostCategory.REGISTRATION -> R.string.recurring_category_registration
+        RecurringCostCategory.LOAN_LEASE -> R.string.recurring_category_loan_lease
+        RecurringCostCategory.OTHER -> R.string.recurring_category_other
+    }
+
+@Composable
+fun RecurringCostCategory.label(): String = stringResource(labelRes)
+
+@get:StringRes
+val RecurringCostInterval.labelRes: Int
+    get() = when (this) {
+        RecurringCostInterval.MONTHLY -> R.string.recurring_interval_monthly
+        RecurringCostInterval.QUARTERLY -> R.string.recurring_interval_quarterly
+        RecurringCostInterval.ANNUAL -> R.string.recurring_interval_annual
+    }
+
+@Composable
+fun RecurringCostInterval.label(): String = stringResource(labelRes)

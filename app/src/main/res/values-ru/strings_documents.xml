@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Удалить документ</string>
     <string name="custom_doc_delete_title">Удалить «%1$s»?</string>
     <string name="custom_doc_delete_message">Документ и вложение будут удалены без возможности восстановления.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Регулярные расходы</string>
+    <string name="recurring_cost_add">Добавить регулярный расход</string>
+    <string name="recurring_cost_add_title">Добавить регулярный расход</string>
+    <string name="recurring_cost_edit_title">Изменить регулярный расход</string>
+    <string name="recurring_cost_counted_hint">Стоимость владения учитывает каждый платёж с первого до сегодняшнего дня или до последнего платежа.</string>
+    <string name="recurring_cost_name_label">Название *</string>
+    <string name="recurring_cost_name_placeholder">напр., страховка, транспортный налог, лизинг</string>
+    <string name="recurring_cost_category_label">Категория</string>
+    <string name="recurring_cost_amount_label">Сумма платежа *</string>
+    <string name="recurring_cost_interval_label">Оплата</string>
+    <string name="recurring_cost_start_label">Первый платёж *</string>
+    <string name="recurring_cost_end_optional">Последний платёж (необязательно)</string>
+    <string name="recurring_cost_end_before_start">Последний платёж не может быть раньше первого.</string>
+    <string name="recurring_cost_clear_end">Очистить последний платёж</string>
+    <string name="recurring_cost_select_date">Выбрать дату</string>
+    <string name="recurring_cost_save">Сохранить регулярный расход</string>
+    <string name="recurring_cost_delete">Удалить регулярный расход</string>
+    <string name="recurring_cost_delete_message">Он больше не будет учитываться в стоимости владения.</string>
+    <string name="recurring_cost_amount">Сумма</string>
+    <string name="recurring_cost_per_year">В год</string>
+    <string name="recurring_cost_first_payment">Первый платёж</string>
+    <string name="recurring_cost_last_payment">Последний платёж</string>
+    <string name="recurring_category_insurance">Страховка</string>
+    <string name="recurring_category_tax">Налог</string>
+    <string name="recurring_category_registration">Регистрация</string>
+    <string name="recurring_category_loan_lease">Кредит / Лизинг</string>
+    <string name="recurring_category_other">Другой регулярный</string>
+    <string name="recurring_interval_monthly">Ежемесячно</string>
+    <string name="recurring_interval_quarterly">Ежекварт.</string>
+    <string name="recurring_interval_annual">Ежегодно</string>
 </resources>

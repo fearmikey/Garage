@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Document verwijderen</string>
     <string name="custom_doc_delete_title">%1$s verwijderen?</string>
     <string name="custom_doc_delete_message">Dit document en de bijlage worden permanent verwijderd.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Terugkerende kosten</string>
+    <string name="recurring_cost_add">Terugkerende kosten toevoegen</string>
+    <string name="recurring_cost_add_title">Terugkerende kosten toevoegen</string>
+    <string name="recurring_cost_edit_title">Terugkerende kosten bewerken</string>
+    <string name="recurring_cost_counted_hint">De eigendomskosten tellen elke betaling vanaf de eerste tot vandaag of tot de laatste betaling.</string>
+    <string name="recurring_cost_name_label">Naam *</string>
+    <string name="recurring_cost_name_placeholder">bijv. autoverzekering, wegenbelasting, lease</string>
+    <string name="recurring_cost_category_label">Categorie</string>
+    <string name="recurring_cost_amount_label">Bedrag per betaling *</string>
+    <string name="recurring_cost_interval_label">Betaling</string>
+    <string name="recurring_cost_start_label">Eerste betaling *</string>
+    <string name="recurring_cost_end_optional">Laatste betaling (optioneel)</string>
+    <string name="recurring_cost_end_before_start">De laatste betaling kan niet vóór de eerste liggen.</string>
+    <string name="recurring_cost_clear_end">Laatste betaling wissen</string>
+    <string name="recurring_cost_select_date">Datum kiezen</string>
+    <string name="recurring_cost_save">Terugkerende kosten opslaan</string>
+    <string name="recurring_cost_delete">Terugkerende kosten verwijderen</string>
+    <string name="recurring_cost_delete_message">Ze worden niet meer meegeteld in de eigendomskosten.</string>
+    <string name="recurring_cost_amount">Bedrag</string>
+    <string name="recurring_cost_per_year">Per jaar</string>
+    <string name="recurring_cost_first_payment">Eerste betaling</string>
+    <string name="recurring_cost_last_payment">Laatste betaling</string>
+    <string name="recurring_category_insurance">Verzekering</string>
+    <string name="recurring_category_tax">Belasting</string>
+    <string name="recurring_category_registration">Registratie</string>
+    <string name="recurring_category_loan_lease">Lening / Lease</string>
+    <string name="recurring_category_other">Overig terugkerend</string>
+    <string name="recurring_interval_monthly">Maandelijks</string>
+    <string name="recurring_interval_quarterly">Per kwartaal</string>
+    <string name="recurring_interval_annual">Jaarlijks</string>
 </resources>

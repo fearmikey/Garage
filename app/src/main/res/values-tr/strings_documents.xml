@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Belgeyi sil</string>
     <string name="custom_doc_delete_title">%1$s silinsin mi?</string>
     <string name="custom_doc_delete_message">Bu belge ve eki kalıcı olarak kaldırılacak.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Düzenli giderler</string>
+    <string name="recurring_cost_add">Düzenli gider ekle</string>
+    <string name="recurring_cost_add_title">Düzenli gider ekle</string>
+    <string name="recurring_cost_edit_title">Düzenli gideri düzenle</string>
+    <string name="recurring_cost_counted_hint">Sahip olma maliyeti, ilk ödemeden bugüne veya son ödemeye kadar her ödemeyi sayar.</string>
+    <string name="recurring_cost_name_label">Ad *</string>
+    <string name="recurring_cost_name_placeholder">ör. kasko, MTV, kiralama</string>
+    <string name="recurring_cost_category_label">Kategori</string>
+    <string name="recurring_cost_amount_label">Ödeme başına tutar *</string>
+    <string name="recurring_cost_interval_label">Ödeme</string>
+    <string name="recurring_cost_start_label">İlk ödeme *</string>
+    <string name="recurring_cost_end_optional">Son ödeme (isteğe bağlı)</string>
+    <string name="recurring_cost_end_before_start">Son ödeme ilk ödemeden önce olamaz.</string>
+    <string name="recurring_cost_clear_end">Son ödemeyi temizle</string>
+    <string name="recurring_cost_select_date">Tarih seçin</string>
+    <string name="recurring_cost_save">Düzenli gideri kaydet</string>
+    <string name="recurring_cost_delete">Düzenli gideri sil</string>
+    <string name="recurring_cost_delete_message">Artık sahip olma maliyetine dahil edilmeyecek.</string>
+    <string name="recurring_cost_amount">Tutar</string>
+    <string name="recurring_cost_per_year">Yıllık toplam</string>
+    <string name="recurring_cost_first_payment">İlk ödeme</string>
+    <string name="recurring_cost_last_payment">Son ödeme</string>
+    <string name="recurring_category_insurance">Sigorta</string>
+    <string name="recurring_category_tax">Vergi</string>
+    <string name="recurring_category_registration">Tescil</string>
+    <string name="recurring_category_loan_lease">Kredi / Kiralama</string>
+    <string name="recurring_category_other">Diğer düzenli</string>
+    <string name="recurring_interval_monthly">Aylık</string>
+    <string name="recurring_interval_quarterly">3 aylık</string>
+    <string name="recurring_interval_annual">Yıllık</string>
 </resources>

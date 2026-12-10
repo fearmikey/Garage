@@ -37,6 +37,11 @@
         <item quantity="many">%d entrées</item>
         <item quantity="other">%d entrées</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d paiement</item>
+        <item quantity="many">%d paiements</item>
+        <item quantity="other">%d paiements</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d plein</item>
         <item quantity="many">%d pleins</item>

@@ -105,4 +105,36 @@
     <string name="custom_doc_delete">Usuń dokument</string>
     <string name="custom_doc_delete_title">Usunąć: %1$s?</string>
     <string name="custom_doc_delete_message">Ten dokument i jego załącznik zostaną trwale usunięte.</string>
+
+    <!-- Recurring costs (issue #79) -->
+    <string name="recurring_costs_title">Koszty cykliczne</string>
+    <string name="recurring_cost_add">Dodaj koszt cykliczny</string>
+    <string name="recurring_cost_add_title">Dodaj koszt cykliczny</string>
+    <string name="recurring_cost_edit_title">Edytuj koszt cykliczny</string>
+    <string name="recurring_cost_counted_hint">Koszt posiadania uwzględnia każdą płatność od pierwszej do dziś lub do ostatniej płatności.</string>
+    <string name="recurring_cost_name_label">Nazwa *</string>
+    <string name="recurring_cost_name_placeholder">np. ubezpieczenie OC, podatek, leasing</string>
+    <string name="recurring_cost_category_label">Kategoria</string>
+    <string name="recurring_cost_amount_label">Kwota płatności *</string>
+    <string name="recurring_cost_interval_label">Płatność</string>
+    <string name="recurring_cost_start_label">Pierwsza płatność *</string>
+    <string name="recurring_cost_end_optional">Ostatnia płatność (opcjonalnie)</string>
+    <string name="recurring_cost_end_before_start">Ostatnia płatność nie może być przed pierwszą.</string>
+    <string name="recurring_cost_clear_end">Wyczyść ostatnią płatność</string>
+    <string name="recurring_cost_select_date">Wybierz datę</string>
+    <string name="recurring_cost_save">Zapisz koszt cykliczny</string>
+    <string name="recurring_cost_delete">Usuń koszt cykliczny</string>
+    <string name="recurring_cost_delete_message">Nie będzie już wliczany do kosztu posiadania.</string>
+    <string name="recurring_cost_amount">Kwota</string>
+    <string name="recurring_cost_per_year">Rocznie</string>
+    <string name="recurring_cost_first_payment">Pierwsza płatność</string>
+    <string name="recurring_cost_last_payment">Ostatnia płatność</string>
+    <string name="recurring_category_insurance">Ubezpieczenie</string>
+    <string name="recurring_category_tax">Podatek</string>
+    <string name="recurring_category_registration">Rejestracja</string>
+    <string name="recurring_category_loan_lease">Kredyt / Leasing</string>
+    <string name="recurring_category_other">Inny cykliczny</string>
+    <string name="recurring_interval_monthly">Miesięcznie</string>
+    <string name="recurring_interval_quarterly">Kwartalnie</string>
+    <string name="recurring_interval_annual">Rocznie</string>
 </resources>

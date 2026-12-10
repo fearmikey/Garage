@@ -37,6 +37,11 @@
         <item quantity="many">%d voci</item>
         <item quantity="other">%d voci</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d pagamento</item>
+        <item quantity="many">%d pagamenti</item>
+        <item quantity="other">%d pagamenti</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d rifornimento</item>
         <item quantity="many">%d rifornimenti</item>

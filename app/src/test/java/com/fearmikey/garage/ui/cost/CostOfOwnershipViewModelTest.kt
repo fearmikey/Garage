@@ -6,6 +6,11 @@ import com.fearmikey.garage.data.local.dao.ChargingDao
 import com.fearmikey.garage.data.local.dao.FuelDao
 import com.fearmikey.garage.data.local.dao.MaintenanceDao
 import com.fearmikey.garage.data.local.dao.ModificationDao
+import com.fearmikey.garage.data.local.dao.RecurringCostDao
+import com.fearmikey.garage.data.local.entity.RecurringCost
+import com.fearmikey.garage.data.local.entity.RecurringCostCategory
+import com.fearmikey.garage.data.local.entity.RecurringCostInterval
+import com.fearmikey.garage.data.repository.RecurringCostRepository
 import com.fearmikey.garage.data.local.dao.VehicleRegistrationDao
 import com.fearmikey.garage.data.local.entity.VehicleRegistrationInsurance
 import com.fearmikey.garage.data.repository.VehicleRepository
@@ -420,4 +425,60 @@ class CostOfOwnershipViewModelTest {
         java.lang.reflect.Proxy.newProxyInstance(T::class.java.classLoader, arrayOf(T::class.java)) { _, _, _ ->
             throw UnsupportedOperationException()
         } as T
+
+    private class FakeRecurringCostDao : RecurringCostDao {
+        val costsFlow = MutableStateFlow<List<RecurringCost>>(emptyList())
+        override fun getForVehicle(vehicleId: Long): Flow<List<RecurringCost>> = costsFlow
+        override suspend fun upsert(cost: RecurringCost): Long = 1L
+        override suspend fun delete(cost: RecurringCost) {}
+    }
+
+    @Test
+    fun `recurring costs count each payment made so far, grouped by category`() = runTest {
+        val vehicleId = 1L
+        val maintDao = FakeMaintenanceDao()
+        val recurringDao = FakeRecurringCostDao()
+        val day = 86_400_000L
+        val now = 1_750_000_000_000L
+        maintDao.recordsFlow.value = listOf(
+            MaintenanceRecord(id = 1, vehicleId = vehicleId, date = now, mileage = 1000.0, description = "Oil", cost = 100.0, category = MaintenanceCategory.FLUIDS),
+        )
+        recurringDao.costsFlow.value = listOf(
+            // 1st payment ~95 days ago: 4 monthly payments so far (about 0, 1, 2, 3 months after the start).
+            RecurringCost(id = 1, vehicleId = vehicleId, name = "Insurance", category = RecurringCostCategory.INSURANCE, amount = 50.0,
+                interval = RecurringCostInterval.MONTHLY, startDate = now - 95 * day),
+            // Starts tomorrow: nothing yet.
+            RecurringCost(id = 2, vehicleId = vehicleId, name = "Tax", category = RecurringCostCategory.TAX, amount = 200.0,
+                interval = RecurringCostInterval.ANNUAL, startDate = now + day),
+        )
+
+        val viewModel = CostOfOwnershipViewModel(
+            savedStateHandle = SavedStateHandle(mapOf("vehicleId" to vehicleId)),
+            maintenanceRepository = MaintenanceRepository(maintDao),
+            fuelRepository = FuelRepository(FakeFuelDao()),
+            chargingRepository = ChargingRepository(FakeChargingDao()),
+            modificationRepository = ModificationRepository(FakeModificationDao(), FakeImageStorageManager()),
+            preferencesRepository = FakePreferencesRepository(),
+            recurringCostRepository = RecurringCostRepository(recurringDao),
+        )
+        viewModel.clock = { now }
+
+        val collectJob = backgroundScope.launch { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+        val state = viewModel.uiState.value
+
+        assertEquals(200.0, state.recurringCost, 0.001)
+        assertEquals(4, state.recurringPaymentCount)
+        assertEquals(300.0, state.totalCost, 0.001)
+        assertEquals(100.0, state.maintenanceCost, 0.001)
+        val insurance = state.categories.single { it.recurringCategory == RecurringCostCategory.INSURANCE }
+        assertEquals(CostOfOwnershipViewModel.RECURRING_KEY_PREFIX + "INSURANCE", insurance.key)
+        assertEquals(4, insurance.entries.size)
+        assertTrue(insurance.entries.all { it.title == "Insurance" && it.cost == 50.0 && it.date <= now })
+        assertFalse(state.categories.any { it.recurringCategory == RecurringCostCategory.TAX })
+
+        // The payments are 2/3 of the 300 total.
+        assertEquals(66.67f, insurance.percentage, 0.01f)
+        collectJob.cancel()
+    }
 }

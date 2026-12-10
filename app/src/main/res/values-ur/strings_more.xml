@@ -39,6 +39,10 @@
         <item quantity="one">%d ریکارڈ</item>
         <item quantity="other">%d ریکارڈز</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d ادائیگی</item>
+        <item quantity="other">%d ادائیگیاں</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d اندراج</item>
         <item quantity="other">%d اندراجات</item>

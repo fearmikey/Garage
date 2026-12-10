@@ -36,6 +36,10 @@
         <item quantity="one">%d Eintrag</item>
         <item quantity="other">%d Einträge</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d Zahlung</item>
+        <item quantity="other">%d Zahlungen</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d Tankung</item>
         <item quantity="other">%d Tankungen</item>

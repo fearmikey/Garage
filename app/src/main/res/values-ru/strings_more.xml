@@ -38,6 +38,12 @@
         <item quantity="many">%d записей</item>
         <item quantity="other">%d записи</item>
     </plurals>
+    <plurals name="cost_payments">
+        <item quantity="one">%d платёж</item>
+        <item quantity="few">%d платежа</item>
+        <item quantity="many">%d платежей</item>
+        <item quantity="other">%d платежа</item>
+    </plurals>
     <plurals name="cost_fillups">
         <item quantity="one">%d заправка</item>
         <item quantity="few">%d заправки</item>
