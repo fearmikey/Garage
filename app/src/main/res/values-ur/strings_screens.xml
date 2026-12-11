@@ -40,8 +40,6 @@
     <string name="recalls_remedy">حل: %1$s</string>
 
     <!-- Home screen widgets -->
-    <string name="widget_recent_tank">حالیہ ٹینک: %1$s</string>
-    <string name="widget_recent">حالیہ: %1$s</string>
     <string name="widget_all_caught_up">سب کچھ مکمل!</string>
     <string name="widget_log_fuel">ایندھن درج کریں</string>
     <string name="widget_odometer">اوڈومیٹر</string>
@@ -49,4 +47,36 @@
     <string name="widget_due">واجب</string>
     <string name="widget_no_mileage">کوئی مائلیج نہیں</string>
     <string name="widget_update">اپ ڈیٹ</string>
+    <string name="widget_label_maintenance">دیکھ بھال</string>
+    <string name="widget_label_quick_actions">فوری کارروائیاں</string>
+    <string name="widget_quick_actions_description">ایک ٹیپ میں ایندھن، اوڈومیٹر یا سروس درج کریں</string>
+    <string name="widget_all_vehicles">تمام گاڑیاں</string>
+    <string name="widget_switch_vehicle">گاڑی تبدیل کریں</string>
+    <string name="widget_nothing_due">جلد کوئی دیکھ بھال واجب نہیں</string>
+    <string name="widget_add_vehicle">شروع کرنے کے لیے گاڑی شامل کریں</string>
+    <string name="widget_due_today">آج واجب</string>
+    <string name="widget_distance_left">%1$s باقی</string>
+    <string name="widget_distance_over">%1$s تاخیر</string>
+    <string name="widget_last_tank">آخری ٹینک</string>
+    <string name="widget_average">اوسط: %1$s</string>
+    <string name="widget_last_fill_up">آخری ایندھن: %1$s</string>
+    <string name="widget_last_charge">آخری چارج: %1$s</string>
+    <string name="widget_no_fill_ups">ابھی تک کوئی ایندھن درج نہیں</string>
+    <string name="widget_next_service">اگلا: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d تاخیر شدہ</item>
+        <item quantity="other">%d تاخیر شدہ</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d جلد واجب</item>
+        <item quantity="other">%d جلد واجب</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">%d دن میں</item>
+        <item quantity="other">%d دن میں</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d دن تاخیر</item>
+        <item quantity="other">%d دن تاخیر</item>
+    </plurals>
 </resources>

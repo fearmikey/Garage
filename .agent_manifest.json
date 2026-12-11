@@ -392,13 +392,20 @@
       ]
     },
     "widgets_and_tiles": {
-      "description": "Android Glance home screen widgets and Quick Settings status bar tiles.",
+      "description": "Android Glance home screen widgets and Quick Settings status bar tiles. Widgets use SizeMode.Responsive; widget/WidgetLogic.kt holds the pure logic (widgetTier size tiers, vehicle resolution/cycling, due deltas, urgency sort) covered by WidgetLogicTest. widget/WidgetData.kt loads a WidgetSnapshot per widget (GarageWidgetEntryPoint for repositories; isPureEv passed to the schedule engine like the Schedule tab). widget/WidgetUi.kt has the shared theme (app palette, or dynamic color on Android 12+ when enabled), shapes (roundedSurface: cornerRadius on 12+, tinted widget_pill/widget_circle/widget_background drawables on 10/11), PillButton, StatWidget (fuel/odometer layout) and provideWidgetContent, which reloads data when the Glance state changes. widget/WidgetState.kt: per-widget Glance Preferences state (vehicle_id picked with the header chip via SwitchVehicleAction; refresh_tick bumped by WidgetRefresher so a live session reloads). Widget picker previews are res/layout/widget_preview_*.xml (previewLayout, Android 12+); receivers have android:label.",
       "widgets": [
         "app/src/main/java/com/fearmikey/garage/widget/GarageWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/LogFuelWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/QuickActionsWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/UpdateOdometerWidget.kt",
-        "app/src/main/java/com/fearmikey/garage/widget/WidgetRefresher.kt"
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetRefresher.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetData.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetLogic.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetState.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetUi.kt"
+      ],
+      "tests": [
+        "app/src/test/java/com/fearmikey/garage/widget/WidgetLogicTest.kt"
       ],
       "tiles": [
         "app/src/main/java/com/fearmikey/garage/service/LogFuelTileService.kt",

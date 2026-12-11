@@ -40,8 +40,6 @@
     <string name="recalls_remedy">补救措施：%1$s</string>
 
     <!-- Home screen widgets -->
-    <string name="widget_recent_tank">最近一箱：%1$s</string>
-    <string name="widget_recent">最近：%1$s</string>
     <string name="widget_all_caught_up">全部处理完毕！</string>
     <string name="widget_log_fuel">记录加油</string>
     <string name="widget_odometer">里程表</string>
@@ -49,4 +47,32 @@
     <string name="widget_due">到期</string>
     <string name="widget_no_mileage">无里程</string>
     <string name="widget_update">更新</string>
+    <string name="widget_label_maintenance">保养</string>
+    <string name="widget_label_quick_actions">快捷操作</string>
+    <string name="widget_quick_actions_description">一键记录加油、里程或保养</string>
+    <string name="widget_all_vehicles">所有车辆</string>
+    <string name="widget_switch_vehicle">切换车辆</string>
+    <string name="widget_nothing_due">近期无需保养</string>
+    <string name="widget_add_vehicle">请先添加车辆</string>
+    <string name="widget_due_today">今天到期</string>
+    <string name="widget_distance_left">剩余 %1$s</string>
+    <string name="widget_distance_over">已超 %1$s</string>
+    <string name="widget_last_tank">上一箱</string>
+    <string name="widget_average">平均：%1$s</string>
+    <string name="widget_last_fill_up">上次加油：%1$s</string>
+    <string name="widget_last_charge">上次充电：%1$s</string>
+    <string name="widget_no_fill_ups">暂无加油记录</string>
+    <string name="widget_next_service">下次：%1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="other">%d 项逾期</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="other">%d 项即将到期</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="other">%d 天后</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="other">已逾期 %d 天</item>
+    </plurals>
 </resources>

@@ -40,8 +40,6 @@
     <string name="recalls_remedy">Náprava: %1$s</string>
 
     <!-- Home screen widgets -->
-    <string name="widget_recent_tank">Poslední nádrž: %1$s</string>
-    <string name="widget_recent">Poslední: %1$s</string>
     <string name="widget_all_caught_up">Vše hotovo!</string>
     <string name="widget_log_fuel">Tankování</string>
     <string name="widget_odometer">Tachometr</string>
@@ -49,4 +47,44 @@
     <string name="widget_due">Na řadě</string>
     <string name="widget_no_mileage">Bez nájezdu</string>
     <string name="widget_update">Aktualizovat</string>
+    <string name="widget_label_maintenance">Údržba</string>
+    <string name="widget_label_quick_actions">Rychlé akce</string>
+    <string name="widget_quick_actions_description">Zapište tankování, stav tachometru nebo servis jedním klepnutím</string>
+    <string name="widget_all_vehicles">Všechna vozidla</string>
+    <string name="widget_switch_vehicle">Přepnout vozidlo</string>
+    <string name="widget_nothing_due">Žádná údržba v blízké době</string>
+    <string name="widget_add_vehicle">Pro začátek přidejte vozidlo</string>
+    <string name="widget_due_today">Dnes</string>
+    <string name="widget_distance_left">Zbývá %1$s</string>
+    <string name="widget_distance_over">%1$s po termínu</string>
+    <string name="widget_last_tank">Poslední nádrž</string>
+    <string name="widget_average">Průměr: %1$s</string>
+    <string name="widget_last_fill_up">Poslední tankování: %1$s</string>
+    <string name="widget_last_charge">Poslední nabíjení: %1$s</string>
+    <string name="widget_no_fill_ups">Zatím žádná tankování</string>
+    <string name="widget_next_service">Další: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d po termínu</item>
+        <item quantity="few">%d po termínu</item>
+        <item quantity="many">%d po termínu</item>
+        <item quantity="other">%d po termínu</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d brzy</item>
+        <item quantity="few">%d brzy</item>
+        <item quantity="many">%d brzy</item>
+        <item quantity="other">%d brzy</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">za %d den</item>
+        <item quantity="few">za %d dny</item>
+        <item quantity="many">za %d dne</item>
+        <item quantity="other">za %d dní</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d den po termínu</item>
+        <item quantity="few">%d dny po termínu</item>
+        <item quantity="many">%d dne po termínu</item>
+        <item quantity="other">%d dní po termínu</item>
+    </plurals>
 </resources>

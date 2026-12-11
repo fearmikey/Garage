@@ -40,8 +40,6 @@
     <string name="recalls_remedy">Remedy: %1$s</string>
 
     <!-- Home screen widgets -->
-    <string name="widget_recent_tank">Recent Tank: %1$s</string>
-    <string name="widget_recent">Recent: %1$s</string>
     <string name="widget_all_caught_up">All caught up!</string>
     <string name="widget_log_fuel">Log Fuel</string>
     <string name="widget_odometer">Odometer</string>
@@ -49,4 +47,36 @@
     <string name="widget_due">Due</string>
     <string name="widget_no_mileage">No mileage</string>
     <string name="widget_update">Update</string>
+    <string name="widget_label_maintenance">Maintenance</string>
+    <string name="widget_label_quick_actions">Quick Actions</string>
+    <string name="widget_quick_actions_description">Log fuel, update the odometer or log service in one tap</string>
+    <string name="widget_all_vehicles">All vehicles</string>
+    <string name="widget_switch_vehicle">Switch vehicle</string>
+    <string name="widget_nothing_due">No maintenance due soon</string>
+    <string name="widget_add_vehicle">Add a vehicle to get started</string>
+    <string name="widget_due_today">Due today</string>
+    <string name="widget_distance_left">%1$s left</string>
+    <string name="widget_distance_over">%1$s overdue</string>
+    <string name="widget_last_tank">Last tank</string>
+    <string name="widget_average">Average: %1$s</string>
+    <string name="widget_last_fill_up">Last fill-up: %1$s</string>
+    <string name="widget_last_charge">Last charge: %1$s</string>
+    <string name="widget_no_fill_ups">No fill-ups yet</string>
+    <string name="widget_next_service">Next: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d overdue</item>
+        <item quantity="other">%d overdue</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d due soon</item>
+        <item quantity="other">%d due soon</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">in %d day</item>
+        <item quantity="other">in %d days</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d day overdue</item>
+        <item quantity="other">%d days overdue</item>
+    </plurals>
 </resources>

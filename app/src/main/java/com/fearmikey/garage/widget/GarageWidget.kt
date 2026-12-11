@@ -1,21 +1,27 @@
 package com.fearmikey.garage.widget
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.glance.Button
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.lazy.LazyColumn
+import androidx.glance.appwidget.lazy.items
 import androidx.glance.background
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -23,235 +29,258 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import com.fearmikey.garage.MainActivity
 import com.fearmikey.garage.R
-import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
-import com.fearmikey.garage.data.local.entity.Vehicle
-import com.fearmikey.garage.data.repository.CustomMaintenanceRuleRepository
-import com.fearmikey.garage.data.repository.FuelRepository
-import com.fearmikey.garage.data.repository.MaintenanceRepository
-import com.fearmikey.garage.data.repository.PreferencesRepository
 import com.fearmikey.garage.data.repository.ReminderStatus
-import com.fearmikey.garage.data.repository.VehicleRepository
-import com.fearmikey.garage.data.schedule.MaintenanceScheduleEngine
-import com.fearmikey.garage.data.schedule.toMaintenanceRule
-import com.fearmikey.garage.ui.util.UnitConverter
-import com.fearmikey.garage.ui.util.localizedTaskName
-import com.fearmikey.garage.ui.util.toDisplayDate
-import dagger.hilt.EntryPoint
-import dagger.hilt.InstallIn
-import dagger.hilt.android.EntryPointAccessors
-import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.flow.first
 
 /**
- * [GlanceAppWidget] can't be constructed by Hilt directly (it's instantiated by
- * [GarageWidgetReceiver], not by the DI graph), so repositories are pulled out
- * of the Application's Hilt container via this entry point instead.
+ * Maintenance widget: overdue and upcoming reminders for all vehicles (or the one picked with the
+ * header chip), sorted by urgency, plus the quick logging actions when there's room.
  */
-@EntryPoint
-@InstallIn(SingletonComponent::class)
-interface GarageWidgetEntryPoint {
-    fun vehicleRepository(): VehicleRepository
-    fun maintenanceRepository(): MaintenanceRepository
-    fun customMaintenanceRuleRepository(): CustomMaintenanceRuleRepository
-    fun preferencesRepository(): PreferencesRepository
-    fun fuelRepository(): FuelRepository
-}
-
-private data class WidgetReminderRow(
-    val vehicleLabel: String,
-    val taskName: String,
-    val status: ReminderStatus,
-    val dueInfo: String,
-)
-
-private const val MAX_ROWS = 5
-
 class GarageWidget : GlanceAppWidget() {
 
+    override val sizeMode = SizeMode.Responsive(
+        setOf(
+            DpSize(110.dp, 50.dp),
+            DpSize(180.dp, 50.dp),
+            DpSize(250.dp, 50.dp),
+            DpSize(110.dp, 110.dp),
+            DpSize(250.dp, 110.dp),
+            DpSize(180.dp, 180.dp),
+            DpSize(250.dp, 180.dp),
+        ),
+    )
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val entryPoint = EntryPointAccessors.fromApplication<GarageWidgetEntryPoint>(context)
-        val vehicleRepository = entryPoint.vehicleRepository()
-        val maintenanceRepository = entryPoint.maintenanceRepository()
-        val customMaintenanceRuleRepository = entryPoint.customMaintenanceRuleRepository()
-        val preferencesRepository = entryPoint.preferencesRepository()
-        val fuelRepository = entryPoint.fuelRepository()
-
-        val vehicles = vehicleRepository.getAllVehicles().first()
-        val unitSystem = preferencesRepository.unitSystem.first()
-        val upcomingWindowMiles = preferencesRepository.maintenanceMileageWindow.first()
-        val upcomingWindowDays = preferencesRepository.maintenanceDaysWindow.first()
-
-        val rows = vehicles
-            .flatMap { vehicle ->
-                val latestMileage = maintenanceRepository.getLatestMileageForVehicle(vehicle.id).first()
-                val records = maintenanceRepository.getRecordsForVehicle(vehicle.id).first()
-                val customRules = customMaintenanceRuleRepository.getRulesForVehicle(vehicle.id).first()
-                val ignoredRules = maintenanceRepository.getIgnoredRulesForVehicle(vehicle.id).first()
-
-                val suggestions = MaintenanceScheduleEngine.suggestionsFor(
-                    vehicle = vehicle,
-                    latestMileage = latestMileage,
-                    records = records,
-                    customRules = customRules.map { it.toMaintenanceRule() },
-                    ignoredTaskNames = ignoredRules.map { it.taskName }.toSet(),
-                    upcomingWindowMiles = upcomingWindowMiles,
-                    upcomingWindowDays = upcomingWindowDays,
-                )
-
-                suggestions
-                    .asSequence()
-                    .filter { (it.status == ReminderStatus.OVERDUE) || (it.status == ReminderStatus.UPCOMING) }
-                    .map { suggestion ->
-                        val dueInfo = listOfNotNull(
-                            suggestion.nextDueDate?.toDisplayDate(),
-                            suggestion.nextDueMileage?.let { UnitConverter.formatDistance(it, unitSystem) },
-                        ).joinToString(" · ")
-
-                        WidgetReminderRow(
-                            vehicleLabel = vehicle.widgetLabel(),
-                            taskName = suggestion.rule.taskName,
-                            status = suggestion.status,
-                            dueInfo = dueInfo,
-                        )
-                    }
-                    .toList()
-            }
-            .sortedBy { if (it.status == ReminderStatus.OVERDUE) 0 else 1 }
-            .take(MAX_ROWS)
-
-        val defaultVehicleId = preferencesRepository.defaultVehicleId.first()
-        val targetVehicle = vehicles.find { it.id == defaultVehicleId } ?: vehicles.firstOrNull()
-        val targetVehicleId = targetVehicle?.id
-
-        val recentTankMpgText = if (targetVehicle != null) {
-            val fuelRecords = fuelRepository.getRecordsForVehicle(targetVehicle.id).first()
-            val entries = FuelEconomyCalculator.entriesFor(fuelRecords)
-            val recentTankMpg = entries.lastOrNull()?.mpg
-            recentTankMpg?.let { UnitConverter.formatFuelEconomy(it, unitSystem) }
-        } else {
-            null
-        }
-
-        provideContent {
-            GlanceTheme {
-                GarageWidgetContent(
-                    context = context,
-                    rows = rows,
-                    targetVehicleId = targetVehicleId,
-                    recentTankMpgText = recentTankMpgText,
-                )
-            }
+        provideWidgetContent(context, id, ReminderScope.ALL_OR_SELECTED, includeFuel = false) { snapshot ->
+            MaintenanceWidgetContent(snapshot)
         }
     }
 }
 
-private fun Vehicle.widgetLabel(): String =
-    listOfNotNull(year?.toString(), make, model).joinToString(" ").ifBlank { vin }
-
 @Composable
-private fun GarageWidgetContent(
-    context: Context,
-    rows: List<WidgetReminderRow>,
-    targetVehicleId: Long?,
-    recentTankMpgText: String?,
-) {
-    Column(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .background(GlanceTheme.colors.background)
-            .appWidgetBackground()
-            .padding(12.dp),
+private fun MaintenanceWidgetContent(snapshot: WidgetSnapshot) {
+    if (!snapshot.hasVehicles) {
+        NoVehicleContent()
+        return
+    }
+    val size = LocalSize.current
+    when (widgetTier(size.width.value, size.height.value)) {
+        WidgetTier.TINY, WidgetTier.ROW -> MaintenanceRow(snapshot, showActions = size.width >= 250.dp)
+        WidgetTier.COMPACT -> MaintenanceList(snapshot, showActions = false)
+        WidgetTier.FULL -> MaintenanceList(snapshot, showActions = true)
+    }
+}
+
+/** One-row layout: status badge, summary and the most urgent reminder. */
+@Composable
+private fun MaintenanceRow(snapshot: WidgetSnapshot, showActions: Boolean) {
+    val context = LocalContext.current
+    val top = snapshot.reminders.firstOrNull()
+    val targetVehicle = top?.vehicleId ?: snapshot.vehicle?.id
+    WidgetFrame(
+        onClick = openAction(context, MainActivity.ACTION_OPEN_REMINDERS, targetVehicle),
+        padding = 8.dp,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = context.getString(R.string.app_name),
-                style = TextStyle(fontWeight = FontWeight.Bold, color = GlanceTheme.colors.onBackground),
-                modifier = GlanceModifier.defaultWeight(),
-            )
-            recentTankMpgText?.let { text ->
+        // Narrow (2 cells): no badge, the summary itself carries the status color.
+        val wide = LocalSize.current.width >= 180.dp
+        Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (wide) {
+                StatusBadge(snapshot.counts)
+                Spacer(GlanceModifier.width(10.dp))
+            }
+            Column(modifier = GlanceModifier.defaultWeight()) {
                 Text(
-                    text = context.getString(R.string.widget_recent_tank, text),
+                    text = summaryText(context, snapshot.counts),
+                    maxLines = 1,
                     style = TextStyle(
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = GlanceTheme.colors.onSurfaceVariant,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = when {
+                            wide -> GlanceTheme.colors.onSurface
+                            snapshot.counts.overdue > 0 -> GlanceTheme.colors.error
+                            snapshot.counts.upcoming > 0 -> WidgetColors.upcoming
+                            else -> GlanceTheme.colors.primary
+                        },
                     ),
                 )
+                WidgetSecondaryText(
+                    text = when {
+                        top == null -> snapshot.vehicle?.label ?: context.getString(R.string.widget_nothing_due)
+                        wide -> "${top.taskName} · ${top.dueText}"
+                        else -> top.taskName
+                    },
+                )
+            }
+            if (showActions) {
+                WidgetAction.entries.forEach { action ->
+                    Spacer(GlanceModifier.width(6.dp))
+                    WidgetActionButton(action, snapshot.vehicle?.id, labeled = false, modifier = GlanceModifier.size(36.dp))
+                }
             }
         }
-        Spacer(modifier = GlanceModifier.height(8.dp))
+    }
+}
 
-        if (rows.isEmpty()) {
+@Composable
+private fun MaintenanceList(snapshot: WidgetSnapshot, showActions: Boolean) {
+    val context = LocalContext.current
+    val size = LocalSize.current
+    val title = snapshot.vehicle?.label ?: context.getString(R.string.widget_all_vehicles)
+    WidgetFrame {
+        WidgetHeader(
+            title = title,
+            kind = WidgetKind.MAINTENANCE,
+            canSwitch = snapshot.canSwitchVehicle,
+            icon = if (snapshot.vehicle == null) R.drawable.ic_widget_service else R.drawable.ic_widget_car,
+        ) {
+            if (size.width >= 220.dp) CountPills(snapshot.counts)
+        }
+        Spacer(GlanceModifier.height(6.dp))
+        Box(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
+            if (snapshot.reminders.isEmpty()) {
+                CaughtUp()
+            } else {
+                // Vehicle names only add noise when every row is for the same vehicle.
+                val showVehicle = (snapshot.vehicle == null) && snapshot.canSwitchVehicle
+                LazyColumn(modifier = GlanceModifier.fillMaxSize()) {
+                    items(snapshot.reminders) { reminder -> ReminderRow(reminder, showVehicle) }
+                }
+            }
+        }
+        if (showActions) {
+            Spacer(GlanceModifier.height(8.dp))
+            Row(modifier = GlanceModifier.fillMaxWidth()) {
+                WidgetAction.entries.forEachIndexed { index, action ->
+                    if (index > 0) Spacer(GlanceModifier.width(6.dp))
+                    WidgetActionButton(
+                        action = action,
+                        vehicleId = snapshot.vehicle?.id,
+                        labeled = false,
+                        modifier = GlanceModifier.defaultWeight().height(40.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReminderRow(reminder: WidgetReminder, showVehicle: Boolean) {
+    val context = LocalContext.current
+    Row(
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .clickable(openAction(context, MainActivity.ACTION_OPEN_REMINDERS, reminder.vehicleId)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = GlanceModifier
+                .width(4.dp)
+                .height(34.dp)
+                .background(WidgetColors.status(reminder.status))
+                .cornerRadius(2.dp),
+        ) {}
+        Spacer(GlanceModifier.width(10.dp))
+        Column(modifier = GlanceModifier.defaultWeight()) {
             Text(
-                text = context.getString(R.string.widget_all_caught_up),
-                style = TextStyle(color = GlanceTheme.colors.onBackground),
+                text = reminder.taskName,
+                maxLines = 1,
+                style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GlanceTheme.colors.onSurface),
             )
-        } else {
-            rows.forEach { row ->
-                WidgetReminderRowContent(row)
-                Spacer(modifier = GlanceModifier.height(6.dp))
-            }
-        }
-
-        Spacer(modifier = GlanceModifier.height(8.dp))
-
-        Row(modifier = GlanceModifier.fillMaxWidth()) {
-            Button(
-                text = context.getString(R.string.widget_log_fuel),
-                onClick = actionStartActivity(
-                    logServiceIntent(context, MainActivity.ACTION_LOG_FUEL, targetVehicleId),
+            Text(
+                text = if (showVehicle) "${reminder.vehicleLabel} · ${reminder.dueText}" else reminder.dueText,
+                maxLines = 1,
+                style = TextStyle(
+                    fontSize = 12.sp,
+                    color = if (reminder.status == ReminderStatus.OVERDUE) GlanceTheme.colors.error else GlanceTheme.colors.onSurfaceVariant,
                 ),
-                modifier = GlanceModifier.defaultWeight(),
-            )
-            Spacer(modifier = GlanceModifier.width(4.dp))
-            Button(
-                text = context.getString(R.string.widget_odometer),
-                onClick = actionStartActivity(
-                    logServiceIntent(context, MainActivity.ACTION_UPDATE_ODOMETER, targetVehicleId),
-                ),
-                modifier = GlanceModifier.defaultWeight(),
-            )
-            Spacer(modifier = GlanceModifier.width(4.dp))
-            Button(
-                text = context.getString(R.string.widget_log_service),
-                onClick = actionStartActivity(
-                    logServiceIntent(context, MainActivity.ACTION_LOG_SERVICE, targetVehicleId),
-                ),
-                modifier = GlanceModifier.defaultWeight(),
             )
         }
     }
 }
 
 @Composable
-private fun WidgetReminderRowContent(row: WidgetReminderRow) {
+private fun CaughtUp() {
     val context = LocalContext.current
-    Column(modifier = GlanceModifier.fillMaxWidth()) {
-        Text(
-            text = "${row.vehicleLabel} · ${context.localizedTaskName(row.taskName)}",
-            style = TextStyle(fontWeight = FontWeight.Medium, color = GlanceTheme.colors.onBackground),
+    Column(
+        modifier = GlanceModifier.fillMaxSize(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            provider = ImageProvider(R.drawable.ic_widget_check),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
+            modifier = GlanceModifier.size(28.dp),
         )
-        val statusPrefix = context.getString(
-            if (row.status == ReminderStatus.OVERDUE) R.string.status_overdue else R.string.widget_due,
-        )
+        Spacer(GlanceModifier.height(4.dp))
         Text(
-            text = "$statusPrefix · ${row.dueInfo}",
-            style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant),
+            text = context.getString(R.string.widget_all_caught_up),
+            maxLines = 1,
+            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GlanceTheme.colors.onSurface),
+        )
+        WidgetSecondaryText(context.getString(R.string.widget_nothing_due))
+    }
+}
+
+@Composable
+private fun StatusBadge(counts: ReminderCounts) {
+    when {
+        counts.overdue > 0 -> WidgetBadge(R.drawable.ic_widget_warning, GlanceTheme.colors.errorContainer, GlanceTheme.colors.onErrorContainer, 34.dp)
+        counts.upcoming > 0 -> WidgetBadge(R.drawable.ic_widget_service, GlanceTheme.colors.tertiaryContainer, GlanceTheme.colors.onTertiaryContainer, 34.dp)
+        else -> WidgetBadge(R.drawable.ic_widget_check, GlanceTheme.colors.primaryContainer, GlanceTheme.colors.onPrimaryContainer, 34.dp)
+    }
+}
+
+@Composable
+private fun CountPills(counts: ReminderCounts) {
+    val res = LocalContext.current.resources
+    if (counts.overdue > 0) {
+        Spacer(GlanceModifier.width(6.dp))
+        Pill(
+            res.getQuantityString(R.plurals.widget_overdue_count, counts.overdue, counts.overdue),
+            GlanceTheme.colors.errorContainer,
+            GlanceTheme.colors.onErrorContainer,
+        )
+    }
+    if (counts.upcoming > 0) {
+        Spacer(GlanceModifier.width(6.dp))
+        Pill(
+            res.getQuantityString(R.plurals.widget_upcoming_count, counts.upcoming, counts.upcoming),
+            GlanceTheme.colors.tertiaryContainer,
+            GlanceTheme.colors.onTertiaryContainer,
         )
     }
 }
 
-private fun logServiceIntent(context: Context, action: String, vehicleId: Long?): Intent =
-    Intent(context, MainActivity::class.java).apply {
-        setAction(action)
-        vehicleId?.let { putExtra(MainActivity.EXTRA_VEHICLE_ID, it) }
+@Composable
+private fun Pill(text: String, background: ColorProvider, foreground: ColorProvider) {
+    Text(
+        text = text,
+        maxLines = 1,
+        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = foreground),
+        modifier = GlanceModifier.roundedSurface(background, WidgetShape.PILL).padding(horizontal = 8.dp, vertical = 3.dp),
+    )
+}
+
+private fun summaryText(context: Context, counts: ReminderCounts): String {
+    val res = context.resources
+    return when {
+        counts.total == 0 -> context.getString(R.string.widget_all_caught_up)
+        counts.overdue == 0 -> res.getQuantityString(R.plurals.widget_upcoming_count, counts.upcoming, counts.upcoming)
+        counts.upcoming == 0 -> res.getQuantityString(R.plurals.widget_overdue_count, counts.overdue, counts.overdue)
+        else -> listOf(
+            res.getQuantityString(R.plurals.widget_overdue_count, counts.overdue, counts.overdue),
+            res.getQuantityString(R.plurals.widget_upcoming_count, counts.upcoming, counts.upcoming),
+        ).joinToString(" · ")
     }
+}
