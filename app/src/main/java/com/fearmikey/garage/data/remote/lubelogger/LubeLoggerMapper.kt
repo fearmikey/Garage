@@ -11,6 +11,7 @@ import com.fearmikey.garage.data.local.entity.ModificationCategory
 import com.fearmikey.garage.data.local.entity.ModificationRecord
 import com.fearmikey.garage.data.local.entity.SupplyRecord
 import com.fearmikey.garage.data.local.entity.VehicleNote
+import com.fearmikey.garage.data.schedule.MaintenanceCategoryClassifier
 import com.fearmikey.garage.data.schedule.MaintenanceScheduleRules
 import com.fearmikey.garage.ui.util.UnitConverter
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
@@ -364,8 +365,8 @@ fun LubeLoggerRepairRecordDto.toMaintenanceRecord(localVehicleId: Long, lubeLogg
 
 /**
  * Shared parser for LubeLogger service and repair records. Category, task and deferral come from
- * Garage's custom fields; records created in LubeLogger without them default to Other (service)
- * or Repair (repair).
+ * Garage's custom fields; records created in LubeLogger without them default to Repair (repair)
+ * or, for service records, a category guessed from the description (Other when nothing matches).
  */
 private fun parseMaintenanceRecord(
     recordId: Int?,
@@ -407,6 +408,13 @@ private fun parseMaintenanceRecord(
     // have since moved out of OTHER (air filters, spark plugs...) as OTHER; re-file them.
     if (category == MaintenanceCategory.OTHER) {
         task?.let(::knownCategoryFor)?.let { category = it }
+    }
+
+    // Service records created in LubeLogger have no Garage category field: file them by the
+    // keywords in their description (issue #73). Once Garage pushes the record it carries the
+    // field, so a category picked by hand in Garage (Other included) is never re-guessed.
+    if (categoryField == null && category == MaintenanceCategory.OTHER && task == null) {
+        MaintenanceCategoryClassifier.classify(cleanDescription)?.let { category = it }
     }
 
     // Deferral intervals were local-only before they synced, so fall back to Garage's values.
