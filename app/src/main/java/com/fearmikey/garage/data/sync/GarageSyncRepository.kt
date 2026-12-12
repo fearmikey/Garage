@@ -164,8 +164,9 @@ class GarageSyncRepository @Inject constructor(
             val local = engine.collectAll(excluded).map { it.toMerge() }
             val serverMerge = server.records.map { it.toMerge() }
             when {
-                // Only tombstones on the server: nothing to combine, push as usual.
-                serverMerge.none { !it.deleted } -> Unit
+                // Only tombstones on the server, or only rows this phone pushed before (an
+                // interrupted first sync): nothing to combine, push as usual.
+                serverMerge.none { !it.deleted } || SyncMerge.serverKnown(local, serverMerge) -> Unit
                 choice == FirstSyncChoice.REPLACE -> engine.wipeForReplace()
                 // A phone restored from a synced phone's backup: same keys, merge without asking.
                 choice == FirstSyncChoice.MERGE || SyncMerge.allKnown(local, serverMerge) -> {
@@ -184,26 +185,18 @@ class GarageSyncRepository @Inject constructor(
             if (!s.allowMassDelete && deletes >= MASS_DELETE_MIN && deletes > engine.liveRowCount(excluded)) {
                 return GarageSyncResult.DeletesNeedConfirmation(deletes)
             }
-            push(s, api, outgoing)
+            push(s, api, outgoing, outboxTop)
             if (firstSync) engine.clearOutboxUpTo(outboxTop, excluded)
             pushedCount += outgoing.size
         }
         if (s.allowMassDelete) preferences.setAllowMassDelete(false)
 
-        // 2. Pull.
-        var cursor = engine.cursor() ?: 0
-        var pulled = 0
-        val files = HashSet<String>()
-        while (true) {
-            val page = api.changes(cursor)
-            val r = engine.apply(page.records, force = false, newCursor = page.next)
-            pulled += r.applied
-            files += r.files
-            cursor = page.next
-            if (!page.more) break
-        }
-        engine.setCursor(cursor)
-        downloadFiles(api, files)
+        // 2. Pull (records that come before their vehicle wait for it, see GarageSyncEngine.pull).
+        val pull = engine.pull { since -> api.changes(since) }
+        val pulled = pull.applied
+        if (pull.orphans > 0) Log.w(TAG, "${pull.orphans} records belong to a vehicle this phone doesn't have; skipped")
+        // Plus every file a row points to that this phone still lacks: retries failed downloads.
+        downloadFiles(api, pull.files + engine.referencedFiles(excluded))
         if (FEATURE_APPEARANCE in info.features) sendAppearance(api)
         val settingsFeature = FEATURE_SETTINGS in info.features
         if (s.serverSupportsSettings != settingsFeature) preferences.setServerSupportsSettings(settingsFeature)
@@ -212,15 +205,23 @@ class GarageSyncRepository @Inject constructor(
         return GarageSyncResult.Success(pushedCount, pulled)
     }
 
-    private fun push(s: GarageSyncSettings, api: GarageSyncApi, outgoing: List<OutgoingRecord>) {
+    /**
+     * @param outboxTop the outbox's highest seq when [outgoing] was collected: what a record
+     *   without its own outbox seq (a full push) counts as sent.
+     */
+    private fun push(s: GarageSyncSettings, api: GarageSyncApi, outgoing: List<OutgoingRecord>, outboxTop: Long) {
         uploadFiles(api, outgoing)
         for (batch in outgoing.chunked(PUSH_BATCH)) {
             val results = api.push(UUID.randomUUID().toString(), s.deviceName, batch, confirmDeletes = s.allowMassDelete)
             val sent = batch.associateBy { it.entity to it.uuid }
             // The server kept another version (newer edit elsewhere) or clamped our timestamp:
-            // take its version so both sides agree.
+            // take its version so both sides agree, except where the user changed the row again
+            // while this push was on its way (that newer edit stays queued for the next push).
             val adopt = results.filter { r -> !r.accepted || sent[r.entity to r.uuid]?.updatedAt != r.record.updatedAt }.map { it.record }
-            if (adopt.isNotEmpty()) downloadFiles(api, engine.apply(adopt, force = true).files)
+            if (adopt.isNotEmpty()) {
+                val sentSeqs = batch.associate { (it.entity to it.uuid) to (it.outboxSeq ?: outboxTop) }
+                downloadFiles(api, engine.apply(adopt, force = true, sentSeqs = sentSeqs).files)
+            }
             engine.markPushed(batch)
         }
     }
@@ -251,13 +252,18 @@ class GarageSyncRepository @Inject constructor(
         Log.i(TAG, "First-sync merge: ${plan.matches.size} matched, ${plan.renames.size} re-keyed, ${server.records.size} on the server")
         engine.rekey(plan.renames)
 
+        // Local versions the server's newer ones replace: sent first as losing pushes, so Garage
+        // Server logs them as conflicts and they stay restorable from its Sync page.
+        val losers = SyncMerge.losers(engine.collectAll(excluded), plan)
+        if (losers.isNotEmpty()) push(s, api, losers, outboxTop)
+
         val incoming = server.records.filter { plan.match(it.entity, it.uuid)?.winner != MergeWinner.LOCAL }
         downloadFiles(api, engine.apply(incoming, force = true).files)
 
         val outgoing = SyncMerge.outgoing(engine.collectAll(excluded), server.records, plan)
         // Photos of matched records too: the server may lack this phone's copy of a shared file.
         uploadFiles(api, engine.collectAll(excluded))
-        push(s, api, outgoing)
+        push(s, api, outgoing, outboxTop)
         engine.clearOutboxUpTo(outboxTop, excluded)
         engine.setCursor(server.lastSeq)
         return outgoing.size
@@ -297,6 +303,8 @@ class GarageSyncRepository @Inject constructor(
         is SyncHttpException -> when (e.code) {
             401, 403 -> GarageSyncResult.Failure("Garage Server rejected the username or app password (HTTP ${e.code}).", retryable = false)
             404 -> GarageSyncResult.Failure("No Garage Server sync API at this address (HTTP 404). Check the URL and update the server.", retryable = false)
+            // Nothing is lost (the changes stay queued), but sync can't go on until the limit is raised.
+            413 -> GarageSyncResult.Failure("A photo or PDF is larger than the server accepts (HTTP 413). Raise the upload limit of the server or its reverse proxy.", retryable = true)
             429 -> GarageSyncResult.Failure("Too many failed sign-ins. Try again later.", retryable = true)
             else -> GarageSyncResult.Failure("Garage Server error (HTTP ${e.code}).", retryable = true)
         }

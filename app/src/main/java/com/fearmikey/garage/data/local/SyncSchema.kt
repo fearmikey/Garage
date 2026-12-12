@@ -91,6 +91,14 @@ object SyncSchema {
 
     private const val NOT_APPLYING = "NOT EXISTS (SELECT 1 FROM sync_state WHERE k = 'applying' AND v = '1')"
 
+    /**
+     * Set by the insert trigger only while it stamps the new row, so the update trigger can tell its
+     * own stamping apart from an app write. Comparing timestamps instead would miss an app write that
+     * carries a higher `updatedAt` than the row has now (an edit screen loaded before a sync adopted
+     * the server's clamped stamp): that edit would never be queued.
+     */
+    private const val NOT_STAMPING = "NOT EXISTS (SELECT 1 FROM sync_state WHERE k = 'stamping')"
+
     /** Bookkeeping tables (not Room entities). */
     val BOOKKEEPING: List<String> = listOf(
         "CREATE TABLE IF NOT EXISTS `sync_outbox` (`tbl` TEXT NOT NULL, `uuid` TEXT NOT NULL, `base` INTEGER NOT NULL DEFAULT 0, " +
@@ -135,16 +143,19 @@ object SyncSchema {
                 "INSERT INTO sync_stash(tbl, uuid, updatedAt) SELECT '$n', uuid, updatedAt FROM `$n` WHERE $matchNew LIMIT 1; " +
                 "END",
             "CREATE TRIGGER `sync_${n}_ai` AFTER INSERT ON `$n` WHEN $NOT_APPLYING BEGIN " +
+                "INSERT INTO sync_state(k, v) SELECT 'stamping', '1' WHERE $NOT_STAMPING; " +
                 "UPDATE `$n` SET uuid = ${keyExpr(t)}, " +
                 "updatedAt = MAX($NOW_MS, COALESCE($stashed, 0) + 1, NEW.updatedAt + 1) WHERE $matchNew; " +
+                "DELETE FROM sync_state WHERE k = 'stamping'; " +
                 "DELETE FROM sync_tombstones WHERE tbl = '$n' AND uuid = $uuidOfRow; " +
                 "INSERT INTO sync_outbox(tbl, uuid, base) SELECT '$n', $uuidOfRow, COALESCE($stashed, 0) " +
                 "WHERE NOT EXISTS (SELECT 1 FROM sync_outbox WHERE tbl = '$n' AND uuid = $uuidOfRow); " +
                 "UPDATE sync_outbox SET seq = (SELECT COALESCE(MAX(seq), 0) + 1 FROM sync_outbox) WHERE tbl = '$n' AND uuid = $uuidOfRow; " +
                 "DELETE FROM sync_stash WHERE tbl = '$n'; " +
                 "END",
-            // Skips the triggers' own stamping (which always raises updatedAt).
-            "CREATE TRIGGER `sync_${n}_au` AFTER UPDATE ON `$n` WHEN $NOT_APPLYING AND NEW.updatedAt <= OLD.updatedAt BEGIN " +
+            // Skips the insert trigger's stamping; its own UPDATE doesn't re-fire it (recursive
+            // triggers are off in SQLite and Room).
+            "CREATE TRIGGER `sync_${n}_au` AFTER UPDATE ON `$n` WHEN $NOT_APPLYING AND $NOT_STAMPING BEGIN " +
                 "UPDATE `$n` SET uuid = $updateUuid, updatedAt = MAX($NOW_MS, OLD.updatedAt + 1) WHERE $matchNew; " +
                 "INSERT INTO sync_outbox(tbl, uuid, base) SELECT '$n', $uuidOfRow, OLD.updatedAt " +
                 "WHERE NOT EXISTS (SELECT 1 FROM sync_outbox WHERE tbl = '$n' AND uuid = $uuidOfRow); " +
