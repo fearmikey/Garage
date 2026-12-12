@@ -87,6 +87,8 @@
     <string name="doc_status_expires_in">Vyprší za %1$d d</string>
     <string name="doc_status_active">Platné (zbývá %1$d d)</string>
     <string name="doc_add_item">Přidat %1$s</string>
+    <string name="doc_photo_or_pdf">Fotografie nebo PDF</string>
+    <string name="doc_pdf_attached">PDF připojeno</string>
     <string name="doc_close_preview">Zavřít náhled</string>
     <string name="doc_preview">Náhled dokumentu</string>
 

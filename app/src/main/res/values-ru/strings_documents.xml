@@ -84,6 +84,8 @@
     <string name="doc_status_expires_in">Истекает через %1$d дн.</string>
     <string name="doc_status_active">Действует (ещё %1$d дн.)</string>
     <string name="doc_add_item">Добавить: %1$s</string>
+    <string name="doc_photo_or_pdf">Фото или PDF</string>
+    <string name="doc_pdf_attached">PDF прикреплён</string>
     <string name="doc_close_preview">Закрыть просмотр</string>
     <string name="doc_preview">Просмотр документа</string>
 

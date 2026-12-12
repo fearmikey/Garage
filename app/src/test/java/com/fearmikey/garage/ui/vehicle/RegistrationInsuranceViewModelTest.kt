@@ -477,6 +477,54 @@ class RegistrationInsuranceViewModelTest {
     }
 
     @Test
+    fun `PDF attachments in every standard slot are loaded and kept on save`() = runTest(testDispatcher) {
+        val vehicleId = 1L
+        val savedStateHandle = SavedStateHandle(mapOf(Destinations.VEHICLE_ID_ARG to vehicleId))
+        val regDao = FakeVehicleRegistrationDao()
+        regDao.flow.value = VehicleRegistrationInsurance(
+            vehicleId = vehicleId,
+            registrationImageUri = "reg-front.pdf",
+            registrationImageUri2 = "reg-back.jpg",
+            insuranceImageUri = "insurance.pdf",
+            purchaseImageUri = "bill-of-sale.pdf",
+        )
+
+        val vehicleRepo = VehicleRepository(
+            vehicleDao = FakeVehicleDao(),
+            vehicleSpecsDao = FakeVehicleSpecsDao(),
+            vehiclePartsDao = FakeVehiclePartsDao(),
+            vehicleRegistrationDao = regDao,
+            vinDecoderApi = FakeVinDecoderApi(),
+        )
+
+        val viewModel = EditRegistrationInsuranceViewModel(
+            savedStateHandle = savedStateHandle,
+            vehicleRepository = vehicleRepo,
+            imageStorageManager = ImageStorageManager(context = ContextWrapper(null)),
+            preferencesRepository = FakePreferencesRepository(),
+        )
+
+        val collectJob = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onAddOrEditClicked()
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertEquals("reg-front.pdf", viewModel.uiState.value.registrationImageFilename)
+        assertEquals("insurance.pdf", viewModel.uiState.value.insuranceImageFilename)
+        assertEquals("bill-of-sale.pdf", viewModel.uiState.value.purchaseImageFilename)
+
+        viewModel.onSave()
+        testDispatcher.scheduler.advanceUntilIdle()
+        val saved = regDao.flow.value
+        assertEquals("reg-front.pdf", saved?.registrationImageUri)
+        assertEquals("reg-back.jpg", saved?.registrationImageUri2)
+        assertEquals("insurance.pdf", saved?.insuranceImageUri)
+        assertEquals("bill-of-sale.pdf", saved?.purchaseImageUri)
+
+        collectJob.cancel()
+    }
+
+    @Test
     fun `deleting expanded document sections clears respective fields`() = runTest(testDispatcher) {
         val vehicleId = 1L
         val savedStateHandle = SavedStateHandle(mapOf(Destinations.VEHICLE_ID_ARG to vehicleId))

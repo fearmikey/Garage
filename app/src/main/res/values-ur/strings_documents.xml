@@ -87,6 +87,8 @@
     <string name="doc_status_expires_in">%1$d دن میں میعاد ختم</string>
     <string name="doc_status_active">فعال (%1$d دن باقی)</string>
     <string name="doc_add_item">%1$s شامل کریں</string>
+    <string name="doc_photo_or_pdf">تصویر یا PDF</string>
+    <string name="doc_pdf_attached">PDF منسلک ہے</string>
     <string name="doc_close_preview">پیش نظارہ بند کریں</string>
     <string name="doc_preview">دستاویز کا پیش نظارہ</string>
 

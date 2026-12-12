@@ -84,6 +84,8 @@
     <string name="doc_status_expires_in">Läuft in %1$d T. ab</string>
     <string name="doc_status_active">Gültig (noch %1$d T.)</string>
     <string name="doc_add_item">%1$s hinzufügen</string>
+    <string name="doc_photo_or_pdf">Foto oder PDF</string>
+    <string name="doc_pdf_attached">PDF angehängt</string>
     <string name="doc_close_preview">Vorschau schließen</string>
     <string name="doc_preview">Dokumentvorschau</string>
 

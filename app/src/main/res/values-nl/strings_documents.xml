@@ -84,6 +84,8 @@
     <string name="doc_status_expires_in">Verloopt over %1$d d</string>
     <string name="doc_status_active">Geldig (nog %1$d d)</string>
     <string name="doc_add_item">%1$s toevoegen</string>
+    <string name="doc_photo_or_pdf">Foto of pdf</string>
+    <string name="doc_pdf_attached">Pdf bijgevoegd</string>
     <string name="doc_close_preview">Voorbeeld sluiten</string>
     <string name="doc_preview">Documentvoorbeeld</string>
 

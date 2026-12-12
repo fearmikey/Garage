@@ -39,6 +39,8 @@ import androidx.compose.material.icons.automirrored.filled.FactCheck
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddAPhoto
+import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ConfirmationNumber
@@ -385,12 +387,13 @@ private fun RegistrationCard(
         record.registrationImageUri2.isNullOrBlank()
     ) return
 
-    val regImageFiles = remember(record.registrationImageUri, record.registrationImageUri2) {
+    val regFiles = remember(record.registrationImageUri, record.registrationImageUri2) {
         listOfNotNull(record.registrationImageUri, record.registrationImageUri2)
             .filter { it.isNotBlank() }
             .map(imageFileProvider)
             .filter { it.exists() }
     }
+    val (regPdfFiles, regImageFiles) = regFiles.partition { isPdfFilename(it.name) }
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
@@ -518,7 +521,7 @@ private fun RegistrationCard(
                 )
             }
 
-            if (regImageFiles.isNotEmpty()) {
+            if (regFiles.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
                     text = stringResource(R.string.doc_reg_document),
@@ -526,6 +529,13 @@ private fun RegistrationCard(
                     color = MaterialTheme.colorScheme.outline,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
+            }
+            if (regPdfFiles.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    regPdfFiles.forEach { file -> ViewPdfChip(file) }
+                }
+            }
+            if (regImageFiles.isNotEmpty()) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1006,6 +1016,10 @@ private fun InsuranceCard(
                     color = MaterialTheme.colorScheme.outline,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
+            }
+            if ((insImageFile?.exists() == true) && isPdfFilename(insImageFile.name)) {
+                ViewPdfChip(insImageFile)
+            } else if (insImageFile?.exists() == true) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1104,7 +1118,10 @@ private fun PurchaseCard(
                     value = record.purchaseNotes,
                 )
             }
-            if (billOfSale != null) {
+            if ((billOfSale != null) && isPdfFilename(billOfSale.name)) {
+                Spacer(modifier = Modifier.height(8.dp))
+                ViewPdfChip(billOfSale)
+            } else if (billOfSale != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Box(
                     modifier = Modifier
@@ -1300,9 +1317,19 @@ internal fun ImagePickerBox(
     imageFileProvider: (String) -> File,
     onPickImage: () -> Unit,
     onRemoveImage: () -> Unit,
+    /** The slot also takes a PDF (standard Documents slots, issue #84): shows a PDF tile for one. */
+    allowPdf: Boolean = false,
 ) {
+    val context = LocalContext.current
     val existingFile = remember(existingFilename) { existingFilename?.let(imageFileProvider) }
     val hasPhoto = (pickedUri != null) || (existingFile?.exists() == true)
+    val isPdf = allowPdf && remember(pickedUri, existingFilename) {
+        if (pickedUri != null) {
+            isPdfPick(runCatching { context.contentResolver.getType(pickedUri) }.getOrNull(), pickedUri.toString())
+        } else {
+            isPdfFilename(existingFilename)
+        }
+    }
 
     Column {
         Text(
@@ -1323,12 +1350,29 @@ internal fun ImagePickerBox(
                         .clickable(onClick = onPickImage),
                     contentAlignment = Alignment.Center,
                 ) {
-                    AsyncImage(
-                        model = pickedUri ?: existingFile,
-                        contentDescription = title,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    if (isPdf) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                imageVector = Icons.Default.PictureAsPdf,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(40.dp),
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.doc_pdf_attached),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    } else {
+                        AsyncImage(
+                            model = pickedUri ?: existingFile,
+                            contentDescription = title,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
                 }
 
                 Row(
@@ -1339,14 +1383,14 @@ internal fun ImagePickerBox(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     TextButton(onClick = onPickImage) {
-                        Text(stringResource(R.string.vehicle_change_photo))
+                        Text(stringResource(if (allowPdf) R.string.custom_doc_replace_attachment else R.string.vehicle_change_photo))
                     }
 
                     TextButton(
                         onClick = onRemoveImage,
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) {
-                        Text(stringResource(R.string.vehicle_remove_photo))
+                        Text(stringResource(if (allowPdf) R.string.common_remove else R.string.vehicle_remove_photo))
                     }
                 }
             }
@@ -1366,7 +1410,7 @@ internal fun ImagePickerBox(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.AddAPhoto,
+                        imageVector = if (allowPdf) Icons.Default.AttachFile else Icons.Default.AddAPhoto,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(28.dp),
@@ -1377,6 +1421,13 @@ internal fun ImagePickerBox(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (allowPdf) {
+                        Text(
+                            text = stringResource(R.string.doc_photo_or_pdf),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }

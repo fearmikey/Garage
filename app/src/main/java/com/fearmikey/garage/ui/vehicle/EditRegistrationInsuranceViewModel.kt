@@ -14,6 +14,7 @@ import com.fearmikey.garage.data.repository.VehicleRepository
 import com.fearmikey.garage.ui.navigation.Destinations
 import com.fearmikey.garage.ui.util.parseToDoubleOrNull
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 
@@ -502,7 +504,10 @@ class EditRegistrationInsuranceViewModel @Inject constructor(
     fun onSave() {
         viewModelScope.launch {
             _sheetState.update { it.copy(isSaving = true) }
-            saveCurrentStateInternal()
+            // The screen navigates back right after onSave, which clears this ViewModel. Copying
+            // several picked photos/PDFs can outlast that, so finish the save even when
+            // viewModelScope is cancelled; otherwise the whole form is silently lost.
+            withContext(NonCancellable) { saveCurrentStateInternal() }
             _sheetState.update { it.copy(isSheetOpen = false, isSaving = false) }
         }
     }
@@ -590,11 +595,14 @@ class EditRegistrationInsuranceViewModel @Inject constructor(
         }
     }
 
-    /** Copies a newly picked image into internal storage, falling back to the existing filename. */
+    /**
+     * Copies a newly picked photo or PDF into internal storage (PDFs keep their ".pdf" name),
+     * falling back to the existing filename.
+     */
     private suspend fun resolveImageFilename(pickedUri: Uri?, existingFilename: String?): String? {
         if (pickedUri == null) return existingFilename
         return try {
-            imageStorageManager.copyPickedImageToInternalStorage(pickedUri)
+            imageStorageManager.copyPickedFileToInternalStorage(pickedUri)
         } catch (_: Exception) {
             existingFilename
         }
