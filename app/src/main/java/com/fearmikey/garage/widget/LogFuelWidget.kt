@@ -1,112 +1,81 @@
 package com.fearmikey.garage.widget
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.glance.Button
+import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
+import androidx.glance.LocalContext
+import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.provideContent
-import androidx.glance.background
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.layout.Alignment
-import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.layout.width
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
-import com.fearmikey.garage.MainActivity
 import com.fearmikey.garage.R
-import com.fearmikey.garage.data.fuel.FuelEconomyCalculator
-import com.fearmikey.garage.data.local.entity.Vehicle
-import com.fearmikey.garage.ui.util.UnitConverter
-import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.flow.first
 
+/** Log fuel widget: last tank and average economy, last fill-up or charge, and a one-tap log button. */
 class LogFuelWidget : GlanceAppWidget() {
 
+    override val sizeMode = SizeMode.Responsive(STAT_WIDGET_SIZES)
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val entryPoint = EntryPointAccessors.fromApplication<GarageWidgetEntryPoint>(context)
-        val vehicleRepository = entryPoint.vehicleRepository()
-        val preferencesRepository = entryPoint.preferencesRepository()
-        val fuelRepository = entryPoint.fuelRepository()
-
-        val vehicles = vehicleRepository.getAllVehicles().first()
-        val unitSystem = preferencesRepository.unitSystem.first()
-        val defaultVehicleId = preferencesRepository.defaultVehicleId.first()
-        val targetVehicle = vehicles.find { it.id == defaultVehicleId } ?: vehicles.firstOrNull()
-
-        val vehicleLabel = targetVehicle?.let {
-            listOfNotNull(it.year?.toString(), it.make, it.model).joinToString(" ").ifBlank { it.vin }
-        } ?: context.getString(R.string.app_name)
-
-        val recentMpgText = if (targetVehicle != null) {
-            val fuelRecords = fuelRepository.getRecordsForVehicle(targetVehicle.id).first()
-            val entries = FuelEconomyCalculator.entriesFor(fuelRecords)
-            entries.lastOrNull()?.mpg?.let { UnitConverter.formatFuelEconomy(it, unitSystem) }
-        } else {
-            null
-        }
-
-        provideContent {
-            GlanceTheme {
-                LogFuelWidgetContent(
-                    context = context,
-                    vehicleLabel = vehicleLabel,
-                    recentMpgText = recentMpgText,
-                    targetVehicleId = targetVehicle?.id,
-                )
-            }
+        provideWidgetContent(context, id, ReminderScope.NONE, includeFuel = true) { snapshot ->
+            LogFuelWidgetContent(snapshot)
         }
     }
 }
 
+/** Size buckets shared by the fuel and odometer widgets (1x1 up to 3x2 and wider). */
+internal val STAT_WIDGET_SIZES = setOf(
+    DpSize(57.dp, 50.dp),
+    DpSize(57.dp, 110.dp),
+    DpSize(110.dp, 50.dp),
+    DpSize(180.dp, 50.dp),
+    DpSize(110.dp, 110.dp),
+    DpSize(180.dp, 110.dp),
+    DpSize(110.dp, 180.dp),
+    DpSize(180.dp, 180.dp),
+)
+
 @Composable
-private fun LogFuelWidgetContent(
-    context: Context,
-    vehicleLabel: String,
-    recentMpgText: String?,
-    targetVehicleId: Long?,
-) {
-    Row(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .background(GlanceTheme.colors.background)
-            .appWidgetBackground()
-            .padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun LogFuelWidgetContent(snapshot: WidgetSnapshot) {
+    val context = LocalContext.current
+    val fuel = snapshot.fuel
+    val narrow = LocalSize.current.width < NARROW_WIDTH
+    StatWidget(
+        snapshot = snapshot,
+        kind = WidgetKind.FUEL,
+        action = WidgetAction.FUEL,
+        value = fuel?.lastEconomy,
+        caption = context.getString(R.string.widget_last_tank),
+        emptyText = fuel?.lastFillUp
+            ?.let { context.getString(if (fuel.lastIsCharge) R.string.widget_last_charge else R.string.widget_last_fill_up, it) }
+            ?: context.getString(R.string.widget_no_fill_ups),
+        buttonLabel = R.string.widget_log_fuel,
     ) {
-        Column(modifier = GlanceModifier.defaultWeight()) {
-            Text(
-                text = vehicleLabel,
-                style = TextStyle(fontWeight = FontWeight.Bold, color = GlanceTheme.colors.onBackground),
-            )
-            recentMpgText?.let { mpg ->
-                Text(
-                    text = context.getString(R.string.widget_recent, mpg),
-                    style = TextStyle(fontSize = 11.sp, color = GlanceTheme.colors.onSurfaceVariant),
+        fuel?.averageEconomy?.let { WidgetSecondaryText(context.getString(R.string.widget_average, it), maxLines = if (narrow) 2 else 1) }
+        // Without an economy value the last fill-up is already the headline text; narrow widgets
+        // have no room for a third line.
+        val last = fuel?.lastFillUp
+        if ((fuel?.lastEconomy != null) && (last != null) && !narrow) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    provider = ImageProvider(if (fuel.lastIsCharge) R.drawable.ic_widget_bolt else R.drawable.ic_shortcut_fuel),
+                    contentDescription = null,
+                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant),
+                    modifier = GlanceModifier.size(14.dp),
                 )
+                Spacer(GlanceModifier.width(4.dp))
+                WidgetSecondaryText(last)
             }
         }
-        Spacer(modifier = GlanceModifier.width(8.dp))
-        Button(
-            text = context.getString(R.string.widget_log_fuel),
-            onClick = actionStartActivity(
-                Intent(context, MainActivity::class.java).apply {
-                    action = MainActivity.ACTION_LOG_FUEL
-                    targetVehicleId?.let { putExtra(MainActivity.EXTRA_VEHICLE_ID, it) }
-                },
-            ),
-        )
     }
 }

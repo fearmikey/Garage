@@ -33,8 +33,6 @@
     <string name="recalls_reported">Опубликован %1$s</string>
     <string name="recalls_consequence">Последствия: %1$s</string>
     <string name="recalls_remedy">Устранение: %1$s</string>
-    <string name="widget_recent_tank">Последняя заправка: %1$s</string>
-    <string name="widget_recent">Недавно: %1$s</string>
     <string name="widget_all_caught_up">Всё в порядке!</string>
     <string name="widget_log_fuel">Заправка</string>
     <string name="widget_odometer">Одометр</string>
@@ -42,4 +40,44 @@
     <string name="widget_due">Срок</string>
     <string name="widget_no_mileage">Нет пробега</string>
     <string name="widget_update">Обновить</string>
+    <string name="widget_label_maintenance">Обслуживание</string>
+    <string name="widget_label_quick_actions">Быстрые действия</string>
+    <string name="widget_quick_actions_description">Запишите заправку, пробег или обслуживание одним касанием</string>
+    <string name="widget_all_vehicles">Все автомобили</string>
+    <string name="widget_switch_vehicle">Сменить автомобиль</string>
+    <string name="widget_nothing_due">В ближайшее время обслуживание не требуется</string>
+    <string name="widget_add_vehicle">Добавьте автомобиль, чтобы начать</string>
+    <string name="widget_due_today">Сегодня</string>
+    <string name="widget_distance_left">Осталось %1$s</string>
+    <string name="widget_distance_over">Просрочено на %1$s</string>
+    <string name="widget_last_tank">Последний бак</string>
+    <string name="widget_average">Средний: %1$s</string>
+    <string name="widget_last_fill_up">Последняя заправка: %1$s</string>
+    <string name="widget_last_charge">Последняя зарядка: %1$s</string>
+    <string name="widget_no_fill_ups">Заправок пока нет</string>
+    <string name="widget_next_service">Далее: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d просрочено</item>
+        <item quantity="few">%d просрочено</item>
+        <item quantity="many">%d просрочено</item>
+        <item quantity="other">%d просрочено</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d скоро</item>
+        <item quantity="few">%d скоро</item>
+        <item quantity="many">%d скоро</item>
+        <item quantity="other">%d скоро</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">через %d день</item>
+        <item quantity="few">через %d дня</item>
+        <item quantity="many">через %d дней</item>
+        <item quantity="other">через %d дня</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">просрочено на %d день</item>
+        <item quantity="few">просрочено на %d дня</item>
+        <item quantity="many">просрочено на %d дней</item>
+        <item quantity="other">просрочено на %d дня</item>
+    </plurals>
 </resources>

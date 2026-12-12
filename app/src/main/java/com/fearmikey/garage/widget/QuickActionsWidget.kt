@@ -1,93 +1,109 @@
 package com.fearmikey.garage.widget
 
 import android.content.Context
-import android.content.Intent
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.glance.Button
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.GlanceTheme
+import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.provideContent
-import androidx.glance.background
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.padding
+import androidx.glance.layout.height
 import androidx.glance.layout.width
-import com.fearmikey.garage.MainActivity
-import com.fearmikey.garage.R
-import dagger.hilt.android.EntryPointAccessors
-import kotlinx.coroutines.flow.first
 
+/**
+ * Quick actions widget: log fuel, update the odometer or log service. Icons only when narrow,
+ * icon + label when there's room, stacked vertically on tall narrow placements.
+ */
 class QuickActionsWidget : GlanceAppWidget() {
 
+    override val sizeMode = SizeMode.Responsive(
+        setOf(
+            DpSize(57.dp, 180.dp),
+            DpSize(110.dp, 50.dp),
+            DpSize(380.dp, 50.dp),
+            DpSize(110.dp, 110.dp),
+            DpSize(380.dp, 110.dp),
+            DpSize(110.dp, 180.dp),
+            DpSize(150.dp, 180.dp),
+            DpSize(250.dp, 180.dp),
+        ),
+    )
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val entryPoint = EntryPointAccessors.fromApplication<GarageWidgetEntryPoint>(context)
-        val vehicleRepository = entryPoint.vehicleRepository()
-        val preferencesRepository = entryPoint.preferencesRepository()
+        provideWidgetContent(context, id, ReminderScope.NONE, includeFuel = false) { snapshot ->
+            QuickActionsWidgetContent(snapshot)
+        }
+    }
+}
 
-        val vehicles = vehicleRepository.getAllVehicles().first()
-        val defaultVehicleId = preferencesRepository.defaultVehicleId.first()
-        val targetVehicleId = (vehicles.find { it.id == defaultVehicleId } ?: vehicles.firstOrNull())?.id
+/** Width a row of three labeled buttons needs before the labels stop getting cut off. */
+private val LABELED_ROW_WIDTH = 380.dp
 
-        provideContent {
-            GlanceTheme {
-                QuickActionsWidgetContent(
-                    context = context,
-                    targetVehicleId = targetVehicleId,
-                )
+@Composable
+private fun QuickActionsWidgetContent(snapshot: WidgetSnapshot) {
+    val size = LocalSize.current
+    val vehicleId = snapshot.vehicle?.id
+    val tier = widgetTier(size.width.value, size.height.value)
+
+    when {
+        tier == WidgetTier.TINY -> WidgetFrame(padding = 6.dp) {
+            ActionColumn(vehicleId, labeled = false)
+        }
+        tier == WidgetTier.ROW -> WidgetFrame(padding = 6.dp, verticalAlignment = Alignment.CenterVertically) {
+            ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH)
+        }
+        else -> WidgetFrame(padding = 8.dp) {
+            val vehicle = snapshot.vehicle
+            if (vehicle != null) {
+                WidgetHeader(title = vehicle.label, kind = WidgetKind.QUICK_ACTIONS, canSwitch = snapshot.canSwitchVehicle)
+                Spacer(GlanceModifier.height(6.dp))
+            }
+            if ((tier == WidgetTier.FULL) && (size.width < LABELED_ROW_WIDTH)) {
+                ActionColumn(vehicleId, labeled = size.width >= NARROW_WIDTH)
+            } else {
+                ActionRow(vehicleId, labeled = size.width >= LABELED_ROW_WIDTH)
             }
         }
     }
 }
 
 @Composable
-private fun QuickActionsWidgetContent(
-    context: Context,
-    targetVehicleId: Long?,
-) {
-    Row(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .background(GlanceTheme.colors.background)
-            .appWidgetBackground()
-            .padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Button(
-            text = context.getString(R.string.widget_log_fuel),
-            onClick = actionStartActivity(
-                actionIntent(context, MainActivity.ACTION_LOG_FUEL, targetVehicleId),
-            ),
-            modifier = GlanceModifier.defaultWeight(),
-        )
-        Spacer(modifier = GlanceModifier.width(4.dp))
-        Button(
-            text = context.getString(R.string.widget_odometer),
-            onClick = actionStartActivity(
-                actionIntent(context, MainActivity.ACTION_UPDATE_ODOMETER, targetVehicleId),
-            ),
-            modifier = GlanceModifier.defaultWeight(),
-        )
-        Spacer(modifier = GlanceModifier.width(4.dp))
-        Button(
-            text = context.getString(R.string.widget_log_service),
-            onClick = actionStartActivity(
-                actionIntent(context, MainActivity.ACTION_LOG_SERVICE, targetVehicleId),
-            ),
-            modifier = GlanceModifier.defaultWeight(),
-        )
+private fun ActionRow(vehicleId: Long?, labeled: Boolean) {
+    Row(modifier = GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+        WidgetAction.entries.forEachIndexed { index, action ->
+            if (index > 0) Spacer(GlanceModifier.width(if (labeled) 6.dp else 4.dp))
+            WidgetActionButton(
+                action = action,
+                vehicleId = vehicleId,
+                labeled = labeled,
+                primary = index == 0,
+                modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
+            )
+        }
     }
 }
 
-private fun actionIntent(context: Context, action: String, vehicleId: Long?): Intent =
-    Intent(context, MainActivity::class.java).apply {
-        setAction(action)
-        vehicleId?.let { putExtra(MainActivity.EXTRA_VEHICLE_ID, it) }
+@Composable
+private fun ActionColumn(vehicleId: Long?, labeled: Boolean) {
+    Column(modifier = GlanceModifier.fillMaxSize()) {
+        WidgetAction.entries.forEachIndexed { index, action ->
+            if (index > 0) Spacer(GlanceModifier.height(6.dp))
+            WidgetActionButton(
+                action = action,
+                vehicleId = vehicleId,
+                labeled = labeled,
+                primary = index == 0,
+                modifier = GlanceModifier.defaultWeight().fillMaxWidth(),
+            )
+        }
     }
+}

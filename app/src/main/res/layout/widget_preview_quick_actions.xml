@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview (Android 12+). Static stand-in for the Glance layout. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_preview_background"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:padding="6dp">
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="3dp"
+        android:background="@drawable/widget_preview_pill"
+        android:importantForAccessibility="no"
+        android:paddingVertical="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_shortcut_fuel"
+        android:tint="?android:attr/colorBackground" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="3dp"
+        android:background="@drawable/widget_preview_pill"
+        android:importantForAccessibility="no"
+        android:paddingVertical="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_shortcut_odometer"
+        android:tint="?android:attr/colorBackground" />
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="3dp"
+        android:background="@drawable/widget_preview_pill"
+        android:importantForAccessibility="no"
+        android:paddingVertical="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_widget_service"
+        android:tint="?android:attr/colorBackground" />
+</LinearLayout>

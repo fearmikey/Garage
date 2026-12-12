@@ -33,8 +33,6 @@
     <string name="recalls_reported">Signalé le %1$s</string>
     <string name="recalls_consequence">Conséquence : %1$s</string>
     <string name="recalls_remedy">Solution : %1$s</string>
-    <string name="widget_recent_tank">Dernier plein : %1$s</string>
-    <string name="widget_recent">Récent : %1$s</string>
     <string name="widget_all_caught_up">Tout est à jour !</string>
     <string name="widget_log_fuel">Plein</string>
     <string name="widget_odometer">Compteur</string>
@@ -42,4 +40,40 @@
     <string name="widget_due">À faire</string>
     <string name="widget_no_mileage">Aucun kilométrage</string>
     <string name="widget_update">Mettre à jour</string>
+    <string name="widget_label_maintenance">Entretien</string>
+    <string name="widget_label_quick_actions">Actions rapides</string>
+    <string name="widget_quick_actions_description">Enregistrez un plein, le kilométrage ou un entretien en un geste</string>
+    <string name="widget_all_vehicles">Tous les véhicules</string>
+    <string name="widget_switch_vehicle">Changer de véhicule</string>
+    <string name="widget_nothing_due">Aucun entretien prévu prochainement</string>
+    <string name="widget_add_vehicle">Ajoutez un véhicule pour commencer</string>
+    <string name="widget_due_today">À faire aujourd’hui</string>
+    <string name="widget_distance_left">Encore %1$s</string>
+    <string name="widget_distance_over">%1$s de retard</string>
+    <string name="widget_last_tank">Dernier plein</string>
+    <string name="widget_average">Moyenne : %1$s</string>
+    <string name="widget_last_fill_up">Dernier plein : %1$s</string>
+    <string name="widget_last_charge">Dernière recharge : %1$s</string>
+    <string name="widget_no_fill_ups">Aucun plein pour l’instant</string>
+    <string name="widget_next_service">Prochain : %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d en retard</item>
+        <item quantity="many">%d en retard</item>
+        <item quantity="other">%d en retard</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d à venir</item>
+        <item quantity="many">%d à venir</item>
+        <item quantity="other">%d à venir</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">dans %d jour</item>
+        <item quantity="many">dans %d jours</item>
+        <item quantity="other">dans %d jours</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d jour de retard</item>
+        <item quantity="many">%d jours de retard</item>
+        <item quantity="other">%d jours de retard</item>
+    </plurals>
 </resources>
