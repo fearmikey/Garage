@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Kilometre %1$s olacak (son okuma %2$s)</string>
     <string name="fuel_trip_last_reading">Son okuma: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Gidilen mesafe için önceki bir kilometre okuması gerekir. Bu kayıt için kilometre değerini girin.</string>
+    <string name="fuel_missed_before">Önceki bir dolumu kaydetmeyi unuttum</string>
+    <string name="fuel_missed_before_hint">Bir dolumu kaydetmeyi unuttuysanız açın. Bu aralık yakıt tüketimine dahil edilmez.</string>
+    <string name="fuel_missed_chip">Kaydedilmemiş dolumdan sonra</string>
+    <string name="fuel_likely_missed">Alışılmadık derecede yüksek. Bundan önce bir dolumu kaydetmeyi unuttunuz mu?</string>
+    <string name="fuel_mark_missed">İşaretle</string>
 </resources>

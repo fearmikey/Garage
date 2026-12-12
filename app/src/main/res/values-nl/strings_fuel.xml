@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Kilometerstand wordt %1$s (laatste stand %2$s)</string>
     <string name="fuel_trip_last_reading">Laatste stand: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Afgelegde afstand vereist een eerdere kilometerstand. Vul hier de kilometerstand in.</string>
+    <string name="fuel_missed_before">Eerdere tankbeurt niet ingevoerd</string>
+    <string name="fuel_missed_before_hint">Zet aan als je bent vergeten een tankbeurt in te voeren. Dit stuk telt niet mee voor het verbruik.</string>
+    <string name="fuel_missed_chip">Na een vergeten tankbeurt</string>
+    <string name="fuel_likely_missed">Ongewoon hoog. Ben je een tankbeurt hiervoor vergeten in te voeren?</string>
+    <string name="fuel_mark_missed">Markeren</string>
 </resources>

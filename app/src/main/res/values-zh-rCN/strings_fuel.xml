@@ -59,4 +59,9 @@
     <string name="fuel_trip_resulting_odometer">里程表将为 %1$s（上次读数 %2$s）</string>
     <string name="fuel_trip_last_reading">上次读数：%1$s</string>
     <string name="fuel_trip_needs_earlier_reading">行驶距离需要一个更早的里程表读数。请为此记录输入里程表读数。</string>
+    <string name="fuel_missed_before">之前漏记了一次加油</string>
+    <string name="fuel_missed_before_hint">如果忘记记录某次加油，请打开。这段里程不计入油耗。</string>
+    <string name="fuel_missed_chip">漏记加油之后</string>
+    <string name="fuel_likely_missed">数值异常偏高。是否在此之前漏记了一次加油？</string>
+    <string name="fuel_mark_missed">标记为漏记</string>
 </resources>

@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Le compteur sera à %1$s (dernier relevé %2$s)</string>
     <string name="fuel_trip_last_reading">Dernier relevé : %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">La distance parcourue nécessite un relevé antérieur. Saisissez le compteur pour cet enregistrement.</string>
+    <string name="fuel_missed_before">Un plein précédent n\'a pas été saisi</string>
+    <string name="fuel_missed_before_hint">Activez si vous avez oublié de saisir un plein. Cet écart est exclu de la consommation.</string>
+    <string name="fuel_missed_chip">Après un plein non saisi</string>
+    <string name="fuel_likely_missed">Valeur anormalement élevée. Avez-vous oublié de saisir un plein avant celui-ci ?</string>
+    <string name="fuel_mark_missed">Marquer</string>
 </resources>
