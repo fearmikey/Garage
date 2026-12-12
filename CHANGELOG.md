@@ -2,6 +2,7 @@
 
 ### Added
 
+* **New App Icon:** The launcher icon is now a gauge whose needle is a wrench, with a V for Vectura, on the same deep navy. Android 13+ themed icons get their own monochrome version.
 * **New Name: Vectura Garage:** Garage is now called Vectura Garage, and Garage Server is now Vectura Garage Server. The new name shows in the app title, About screen, store listing, backup and sync messages, and all 11 languages. Nothing else changes: the app updates in place, and backups, sync, LubeLogger fields and settings keep working as before. The default color palette is now called Vectura Blue (same colors).
 * **Indonesian Rupiah:** IDR (Rp) is now in the currency picker.
 * **Settings Sync with Vectura Garage Server:** Settings that mean the same on the phone and on Vectura Garage Server sync both ways: units, currency, theme, cost totals (mods, purchase price), mileage reimbursement rate, maintenance and document reminder windows, default hidden tabs, dashboard cards and the default vehicle. The newest change wins per setting. Turn it off with "Sync settings" in Garage Server sync settings. Servers without settings support are skipped.

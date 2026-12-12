@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Vectura Garage: gauge whose needle is a wrench (concept G7). Monochrome layer for themed icons. -->
+    <!-- Dial arc -->
+    <path
+        android:pathData="M30.62,73.5 A27,27 0 1,1 77.38,73.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <!-- Tick marks -->
+    <path
+        android:pathData="M35.81,70.5 L41.01,67.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M33,60 L36.5,60"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M35.81,49.5 L41.01,52.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M43.5,41.81 L45.25,44.84"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,39 L54,45"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M64.5,41.81 L62.75,44.84"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M72.19,49.5 L66.99,52.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M75,60 L71.5,60"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M72.19,70.5 L66.99,67.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <!-- Wrench needle -->
+    <group
+        android:pivotX="54"
+        android:pivotY="60"
+        android:rotation="40">
+        <path
+            android:pathData="M51.4,32.04 A6.5,6.5 0 1,0 56.6,32.04 L56.6,38.5 L51.4,38.5 Z"
+            android:fillColor="#FF000000" />
+        <path
+            android:pathData="M51.6,42 L56.4,42 L56.4,60 L51.6,60 Z"
+            android:fillColor="#FF000000" />
+    </group>
+    <!-- Hub -->
+    <path
+        android:pathData="M49,60 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z"
+        android:fillColor="#FF000000" />
+    <!-- V for Vectura -->
+    <path
+        android:pathData="M47,72.5 L54,83.5 L61,72.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
