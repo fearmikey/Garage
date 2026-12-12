@@ -59,6 +59,13 @@ data class FuelRecord(
     /** Last local change, epoch ms; stamped by database triggers (see SyncSchema). */
     @ColumnInfo(defaultValue = "0")
     val updatedAt: Long = 0,
+    /**
+     * True when at least one fill-up between the previous logged fill-up and this one was never
+     * logged (same meaning as LubeLogger's `missedFuelUp`). The segment ending here is left out of
+     * fuel economy, and a full tank here starts a fresh segment; see FuelEconomyCalculator.
+     */
+    @ColumnInfo(defaultValue = "0")
+    val missedFuelUp: Boolean = false,
 )
 
 /**

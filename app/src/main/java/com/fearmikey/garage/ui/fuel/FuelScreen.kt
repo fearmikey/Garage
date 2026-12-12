@@ -155,6 +155,7 @@ fun FuelScreen(
         onDeleteChargingRecord = viewModel::deleteChargingRecord,
         onEditFuelRecord = { editingFuelRecord = it },
         onEditChargingRecord = { editingChargingRecord = it },
+        onMarkMissed = viewModel::markMissedFuelUp,
     )
 
     editingFuelRecord?.let { record ->
@@ -232,6 +233,7 @@ private fun FuelContent(
     onDeleteChargingRecord: (ChargingRecord) -> Unit,
     onEditFuelRecord: (FuelRecord) -> Unit = {},
     onEditChargingRecord: (ChargingRecord) -> Unit = {},
+    onMarkMissed: (FuelRecord) -> Unit = {},
 ) {
     // 0 = Charging, 1 = Fuel
     var selectedEvTab by remember(uiState.isEvOrPhev, uiState.isPureEv) {
@@ -381,6 +383,8 @@ private fun FuelContent(
                             FuelRecordRow(
                                 record = record,
                                 segmentMpg = uiState.mpgByRecordId[record.id],
+                                isLikelyMissed = record.id in uiState.likelyMissedIds,
+                                onMarkMissed = { onMarkMissed(record) },
                                 unitSystem = uiState.unitSystem,
                                 currencySymbol = uiState.currencySymbol,
                                 bestMpg = uiState.bestMpg,
@@ -1127,6 +1131,8 @@ private fun FuelRecordRow(
     currencySymbol: String = "$",
     bestMpg: Double? = null,
     worstMpg: Double? = null,
+    isLikelyMissed: Boolean = false,
+    onMarkMissed: () -> Unit = {},
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -1173,6 +1179,13 @@ private fun FuelRecordRow(
                         AssistChip(onClick = {}, enabled = false, label = { Text(stringResource(R.string.fuel_partial)) })
                     }
                 }
+                if (record.missedFuelUp) {
+                    Text(
+                        stringResource(R.string.fuel_missed_chip),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
                 Text(
                     "${record.date.toDisplayDate()} · ${UnitConverter.formatDistance(record.mileage, unitSystem)}",
                     style = MaterialTheme.typography.bodyMedium,
@@ -1212,9 +1225,30 @@ private fun FuelRecordRow(
                         )
                     }
                 }
+                if (isLikelyMissed && !record.missedFuelUp) {
+                    LikelyMissedHint(onMarkMissed = onMarkMissed)
+                }
             }
             IconButton(onClick = { showDeleteDialog = true }) {
                 Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.fuel_cd_delete_fillup))
+            }
+        }
+    }
+}
+
+/** Offer to mark a fill-up whose economy is far too high, which usually means one wasn't logged. */
+@Composable
+private fun LikelyMissedHint(onMarkMissed: () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 6.dp)) {
+            Text(stringResource(R.string.fuel_likely_missed), style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = onMarkMissed, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.fuel_mark_missed))
             }
         }
     }
@@ -1273,6 +1307,7 @@ internal fun AddEditFuelRecordSheet(
     }
     var totalCost by remember { mutableStateOf(initial?.totalCost?.toString().orEmpty()) }
     var isFullTank by remember { mutableStateOf(initial?.isFullTank ?: true) }
+    var missedFuelUp by remember { mutableStateOf(initial?.missedFuelUp ?: false) }
     val startGrade = if (initial != null) initial.fuelGrade else defaultFuelGrade
     var selectedGrade by remember { mutableStateOf(FuelGrade.fromStored(startGrade)) }
     var isCustomGrade by remember { mutableStateOf(!startGrade.isNullOrBlank() && (FuelGrade.fromStored(startGrade) == null)) }
@@ -1547,6 +1582,24 @@ internal fun AddEditFuelRecordSheet(
                 Switch(checked = isFullTank, onCheckedChange = { isFullTank = it })
             }
 
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { missedFuelUp = !missedFuelUp },
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(stringResource(R.string.fuel_missed_before), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.fuel_missed_before_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = missedFuelUp, onCheckedChange = { missedFuelUp = it })
+            }
+
             Button(
                 onClick = {
                     val inputMileage = effectiveMileage.parseToIntOrNull() ?: 0
@@ -1564,6 +1617,7 @@ internal fun AddEditFuelRecordSheet(
                             totalCost = finalTotalCost,
                             pricePerGallon = if (canonicalGallons > 0.0) finalTotalCost / canonicalGallons else 0.0,
                             isFullTank = isFullTank,
+                            missedFuelUp = missedFuelUp,
                             lubeLoggerId = initial?.lubeLoggerId,
                             lubeLoggerSyncHash = initial?.lubeLoggerSyncHash,
                             fuelGrade = when {

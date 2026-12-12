@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Kilometerstand wird %1$s (letzter Stand %2$s)</string>
     <string name="fuel_trip_last_reading">Letzter Stand: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Für die Strecke wird ein früherer Kilometerstand benötigt. Geben Sie hier den Kilometerstand ein.</string>
+    <string name="fuel_missed_before">Tankvorgang davor nicht erfasst</string>
+    <string name="fuel_missed_before_hint">Einschalten, wenn du vergessen hast, einen Tankvorgang einzutragen. Dieser Abschnitt zählt dann nicht zum Verbrauch.</string>
+    <string name="fuel_missed_chip">Nach vergessenem Tankvorgang</string>
+    <string name="fuel_likely_missed">Ungewöhnlich hoch. Hast du davor einen Tankvorgang vergessen?</string>
+    <string name="fuel_mark_missed">Als vergessen markieren</string>
 </resources>

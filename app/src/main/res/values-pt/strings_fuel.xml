@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">O odômetro ficará em %1$s (última leitura %2$s)</string>
     <string name="fuel_trip_last_reading">Última leitura: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">A distância percorrida precisa de uma leitura anterior. Informe o odômetro para este registro.</string>
+    <string name="fuel_missed_before">Esqueci de registrar um abastecimento anterior</string>
+    <string name="fuel_missed_before_hint">Ative se você esqueceu de registrar um abastecimento. Esse trecho fica fora do consumo.</string>
+    <string name="fuel_missed_chip">Após abastecimento não registrado</string>
+    <string name="fuel_likely_missed">Valor incomumente alto. Você esqueceu de registrar um abastecimento antes deste?</string>
+    <string name="fuel_mark_missed">Marcar</string>
 </resources>

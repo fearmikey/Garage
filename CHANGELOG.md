@@ -20,6 +20,7 @@
   * A first sync interrupted after some batches asked "Replace or Merge" on the next try, and "Replace" deleted the records not sent yet. It now goes on sending them.
   * "Merge" replaced the phone's version of a matched record with a newer server version without a trace. The phone's version is now sent first and shows up on Garage Server's Sync page as a conflict you can restore.
   * A server or reverse proxy refusing a large photo or PDF (HTTP 413) now says so.
+* **Missed Fill-Ups:** If you forgot to log a fill-up, turn on "Missed a fill-up before this one" on the next fill-up you did log. That gap is left out of fuel economy (average, best, worst, widgets and trend charts), so one forgotten fill-up no longer shows a huge MPG spike. Fill-ups whose MPG is far above the vehicle's usual get a "Mark missed" button. The flag syncs with LubeLogger's missed fuel-up field and with Garage Server versions that support it (DB v44 → v45).
 
 ## [1.5.1] - 2026-11-30
 

@@ -73,12 +73,14 @@ class MaintenanceCategoryRefileMigrationTest {
     fun `runs once - a category set back to Other later is kept`() {
         // The re-file is the 43 -> 44 migration, the only registered step leaving v43.
         assertEquals(1, ALL_MANUAL_MIGRATIONS.count { it.startVersion == 43 })
-        assertEquals(44, GARAGE_DATABASE_VERSION)
+        assertTrue(GARAGE_DATABASE_VERSION >= 44)
         migrate()
         // The user moves the record back to Other by hand; nothing re-files it on later opens
         // (no migration runs once the database is at v44).
         exec("UPDATE maintenance_records SET category = 'OTHER' WHERE id = 10")
-        assertTrue(ALL_MANUAL_MIGRATIONS.none { it.startVersion >= 44 })
+        // Later steps never re-file: 44 -> 45 only adds fuel_records.missedFuelUp.
+        assertTrue(ALL_MANUAL_MIGRATIONS.filter { it.startVersion >= 44 }.none { it === MIGRATION_43_44 })
+        assertTrue(MIGRATION_44_45_STATEMENTS.none { "maintenance_records" in it })
         assertEquals("OTHER", category(10))
     }
 
