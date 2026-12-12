@@ -73,6 +73,21 @@ class SyncWireTest {
     }
 
     @Test
+    fun standardDocumentPdfsAreSyncedFiles() {
+        // Registration, insurance and bill of sale slots can hold a PDF (issue #84).
+        val f = JsonObject().apply {
+            addProperty("registrationImageUri", "reg-front.pdf")
+            addProperty("registrationImageUri2", "reg-back.jpg")
+            addProperty("insuranceImageUri", "insurance.pdf")
+            addProperty("purchaseImageUri", "bill-of-sale.pdf")
+        }
+        assertEquals(
+            setOf("reg-front.pdf", "reg-back.jpg", "insurance.pdf", "bill-of-sale.pdf"),
+            SyncWire.referencedFiles(f),
+        )
+    }
+
+    @Test
     fun parentsArePushedBeforeChildren() {
         assertTrue(SyncWire.tableOrder("vehicles") < SyncWire.tableOrder("fuel_records"))
         assertEquals(Int.MAX_VALUE, SyncWire.tableOrder("lubelogger_pending_deletes"))

@@ -6,6 +6,11 @@
 * **Settings Sync with Garage Server:** Settings that mean the same on the phone and on Garage Server sync both ways: units, currency, theme, cost totals (mods, purchase price), mileage reimbursement rate, maintenance and document reminder windows, default hidden tabs, dashboard cards and the default vehicle. The newest change wins per setting. Turn it off with "Sync settings" in Garage Server sync settings. Servers without settings support are skipped.
 * **Custom Service Tasks:** The Specific task list of a service record has "Add custom task…", so tasks like "Manual transmission flush" stay in their category's list for every vehicle, next to the built-in tasks. Rename or delete them in Settings › Custom tasks; saved records keep the name they were logged with. They're in backups and sync with Garage Server versions that support them (DB v41 → v42).
 * **Recurring Costs:** Add insurance, vehicle tax, registration, loan/lease or other payments to a vehicle on its Documents tab (repeat button), with an amount paid monthly, quarterly or annually, a first payment date and an optional last payment date. Cost of Ownership counts every payment made so far in the selected period, grouped by category (a payment on Jan 31 repeats on the last day of shorter months). The existing insurance premium and registration fee fields aren't counted, so nothing is counted twice. Recurring costs are in backups and sync with Garage Server versions that support them; they aren't synced with LubeLogger (DB v42 → v43).
+* **PDFs for Registration, Insurance and Bill of Sale:** The standard Documents slots (registration front and back, insurance card, bill of sale) now take a PDF as well as a photo, like other documents. A PDF shows as a "View PDF" button that opens it in your PDF viewer. PDFs are in backups and sync with Garage Server (#84).
+
+### Fixed
+
+* **Saving Several Document Photos:** Saving the vehicle documents form with several newly picked photos or PDFs could lose the whole form, because leaving the screen stopped the save part way. The save now always finishes.
 
 ## [1.5.1] - 2026-11-30
 

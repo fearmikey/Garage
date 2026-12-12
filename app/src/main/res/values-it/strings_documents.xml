@@ -84,6 +84,8 @@
     <string name="doc_status_expires_in">Scade tra %1$d g</string>
     <string name="doc_status_active">Valido (ancora %1$d g)</string>
     <string name="doc_add_item">Aggiungi %1$s</string>
+    <string name="doc_photo_or_pdf">Foto o PDF</string>
+    <string name="doc_pdf_attached">PDF allegato</string>
     <string name="doc_close_preview">Chiudi anteprima</string>
     <string name="doc_preview">Anteprima documento</string>
 

@@ -87,6 +87,8 @@
     <string name="doc_status_expires_in">Expires in %1$d d</string>
     <string name="doc_status_active">Active (%1$d d left)</string>
     <string name="doc_add_item">Add %1$s</string>
+    <string name="doc_photo_or_pdf">Photo or PDF</string>
+    <string name="doc_pdf_attached">PDF attached</string>
     <string name="doc_close_preview">Close preview</string>
     <string name="doc_preview">Document preview</string>
 

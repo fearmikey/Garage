@@ -84,6 +84,8 @@
     <string name="doc_status_expires_in">%1$d g içinde doluyor</string>
     <string name="doc_status_active">Geçerli (%1$d g kaldı)</string>
     <string name="doc_add_item">Ekle: %1$s</string>
+    <string name="doc_photo_or_pdf">Fotoğraf veya PDF</string>
+    <string name="doc_pdf_attached">PDF eklendi</string>
     <string name="doc_close_preview">Önizlemeyi kapat</string>
     <string name="doc_preview">Belge önizlemesi</string>
 

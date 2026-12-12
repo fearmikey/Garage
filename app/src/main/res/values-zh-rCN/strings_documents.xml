@@ -87,6 +87,8 @@
     <string name="doc_status_expires_in">%1$d 天后到期</string>
     <string name="doc_status_active">有效（剩余 %1$d 天）</string>
     <string name="doc_add_item">添加%1$s</string>
+    <string name="doc_photo_or_pdf">照片或 PDF</string>
+    <string name="doc_pdf_attached">已附加 PDF</string>
     <string name="doc_close_preview">关闭预览</string>
     <string name="doc_preview">证件预览</string>
 

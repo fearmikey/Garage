@@ -2,7 +2,6 @@ package com.fearmikey.garage.ui.vehicle
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -186,19 +185,19 @@ fun EditRegistrationInsuranceScreenContent(
     var selectedSheetSegment by remember { mutableIntStateOf(0) }
 
     val regPhotoPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
+        contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let(onRegistrationImagePicked) }
 
     val regPhoto2PickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
+        contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let(onRegistrationImage2Picked) }
 
     val insPhotoPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
+        contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let(onInsuranceImagePicked) }
 
     val purchasePhotoPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
+        contract = ActivityResultContracts.OpenDocument(),
     ) { uri -> uri?.let(onPurchaseImagePicked) }
     var showPurchaseDatePicker by remember { mutableStateOf(false) }
     var showDeletePurchaseConfirmDialog by remember { mutableStateOf(false) }
@@ -350,11 +349,10 @@ fun EditRegistrationInsuranceScreenContent(
                         existingFilename = uiState.registrationImageFilename,
                         imageFileProvider = imageFileProvider,
                         onPickImage = {
-                            regPhotoPickerLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
+                            regPhotoPickerLauncher.launch(DOCUMENT_SLOT_PICKER_TYPES)
                         },
                         onRemoveImage = onRemoveRegistrationImage,
+                        allowPdf = true,
                     )
 
                     ImagePickerBox(
@@ -363,11 +361,10 @@ fun EditRegistrationInsuranceScreenContent(
                         existingFilename = uiState.registrationImageFilename2,
                         imageFileProvider = imageFileProvider,
                         onPickImage = {
-                            regPhoto2PickerLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
+                            regPhoto2PickerLauncher.launch(DOCUMENT_SLOT_PICKER_TYPES)
                         },
                         onRemoveImage = onRemoveRegistrationImage2,
+                        allowPdf = true,
                     )
 
                     if (uiState.hasRegistrationData) {
@@ -646,11 +643,10 @@ fun EditRegistrationInsuranceScreenContent(
                         existingFilename = uiState.insuranceImageFilename,
                         imageFileProvider = imageFileProvider,
                         onPickImage = {
-                            insPhotoPickerLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
+                            insPhotoPickerLauncher.launch(DOCUMENT_SLOT_PICKER_TYPES)
                         },
                         onRemoveImage = onRemoveInsuranceImage,
+                        allowPdf = true,
                     )
 
                     if (uiState.hasInsuranceData) {
@@ -773,11 +769,10 @@ fun EditRegistrationInsuranceScreenContent(
                         existingFilename = uiState.purchaseImageFilename,
                         imageFileProvider = imageFileProvider,
                         onPickImage = {
-                            purchasePhotoPickerLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
+                            purchasePhotoPickerLauncher.launch(DOCUMENT_SLOT_PICKER_TYPES)
                         },
                         onRemoveImage = onRemovePurchaseImage,
+                        allowPdf = true,
                     )
 
                     if (uiState.hasPurchaseData) {
