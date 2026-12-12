@@ -64,9 +64,9 @@
     <string name="backup_error_local_unknown">Yedek yerel klasöre yazılırken bilinmeyen bir hata oluştu.</string>
     <string name="backup_error_open_file">Seçilen yedek dosyası açılamadı.</string>
     <string name="backup_error_invalid_entry">Yedek dosyası geçersiz bir girdi içeriyor: %1$s</string>
-    <string name="backup_error_missing_db">Bu dosya bir Garage yedeği gibi görünmüyor (veritabanı eksik).</string>
-    <string name="backup_error_unreadable_db">Bu dosya geçerli bir Garage yedeği gibi görünmüyor (veritabanı okunamıyor).</string>
-    <string name="backup_error_newer_version">Bu yedek Garage\'ın daha yeni bir sürümüyle oluşturulmuş ve burada geri yüklenemez. Uygulamayı güncelleyin ve tekrar deneyin.</string>
+    <string name="backup_error_missing_db">Bu dosya bir Vectura Garage yedeği gibi görünmüyor (veritabanı eksik).</string>
+    <string name="backup_error_unreadable_db">Bu dosya geçerli bir Vectura Garage yedeği gibi görünmüyor (veritabanı okunamıyor).</string>
+    <string name="backup_error_newer_version">Bu yedek Vectura Garage\'ın daha yeni bir sürümüyle oluşturulmuş ve burada geri yüklenemez. Uygulamayı güncelleyin ve tekrar deneyin.</string>
     <string name="backup_error_import_unknown">Yedek içe aktarılırken bilinmeyen bir hata oluştu.</string>
 
     <!-- WebDAV / LubeLogger -->

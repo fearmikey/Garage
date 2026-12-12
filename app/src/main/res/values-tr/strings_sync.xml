@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Garage Server eşitleme</string>
-    <string name="sync_entry_summary">Kendi barındırdığınız Garage Server ile iki yönlü eşitleme</string>
-    <string name="sync_intro">Garage çevrimdışı çalışmaya devam eder. Bağlandığınızda bu telefondaki, diğer cihazlarınızdaki ve Garage Server web sitesindeki değişiklikler birleştirilir. İki cihaz aynı kaydı değiştirirse en yeni düzenleme kazanır ve diğer sürüm çakışma günlüğünde saklanır.</string>
+    <string name="sync_entry_title">Vectura Garage Server eşitleme</string>
+    <string name="sync_entry_summary">Kendi barındırdığınız Vectura Garage Server ile iki yönlü eşitleme</string>
+    <string name="sync_intro">Vectura Garage çevrimdışı çalışmaya devam eder. Bağlandığınızda bu telefondaki, diğer cihazlarınızdaki ve Vectura Garage Server web sitesindeki değişiklikler birleştirilir. İki cihaz aynı kaydı değiştirirse en yeni düzenleme kazanır ve diğer sürüm çakışma günlüğünde saklanır.</string>
     <string name="sync_server_url">Sunucu URL\'si</string>
     <string name="sync_username">Kullanıcı adı</string>
     <string name="sync_app_password">Uygulama şifresi</string>
     <string name="sync_device_name">Cihaz adı</string>
     <string name="sync_test">Bağlantıyı test et</string>
-    <string name="sync_test_ok">Garage Server\'a bağlanıldı</string>
+    <string name="sync_test_ok">Vectura Garage Server\'a bağlanıldı</string>
     <string name="sync_saved">Kaydedildi</string>
     <string name="sync_http_warning">Sunucu ev ağınızda veya Tailscale\'de değilse HTTPS kullanın.</string>
     <string name="sync_enable">Otomatik eşitle</string>
     <string name="sync_enable_summary">Her değişiklikten kısa süre sonra, 15 dakikada bir ve uygulama açıldığında</string>
     <string name="sync_settings">Ayarları senkronize et</string>
     <string name="sync_settings_summary">Birimler, para birimi, tema, maliyet toplamları, geri ödeme oranı, hatırlatma aralıkları, gizli sekmeler, pano kartları ve varsayılan araç</string>
-    <string name="sync_settings_unsupported">Bu sunucu henüz ayarları senkronize etmiyor. Garage Server\'ı güncelleyin.</string>
+    <string name="sync_settings_unsupported">Bu sunucu henüz ayarları senkronize etmiyor. Vectura Garage Server\'ı güncelleyin.</string>
     <string name="sync_now">Şimdi eşitle</string>
     <string name="sync_status_never">Hiç eşitlenmedi</string>
     <string name="sync_status_running">Eşitleniyor…</string>

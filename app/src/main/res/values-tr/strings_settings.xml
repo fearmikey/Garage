@@ -22,7 +22,7 @@
     <string name="settings_header_data">Veri ve senkronizasyon</string>
     <string name="settings_data_summary">Yedek dışa/içe aktarma, yerel otomatik yedekleme, WebDAV bulut senkronizasyonu, LubeLogger, verileri silme</string>
     <string name="settings_header_app_info">Uygulama bilgileri</string>
-    <string name="settings_about_title">Garage hakkında</string>
+    <string name="settings_about_title">Vectura Garage hakkında</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_version_full">Sürüm %1$s (%2$d)</string>
     <string name="settings_license">Lisans</string>
@@ -57,7 +57,7 @@
     <string name="settings_password_unchanged">Şifre (değişmedi)</string>
     <string name="settings_test_connection">Bağlantıyı test et</string>
     <string name="settings_local_backup_title">Yerel klasöre otomatik yedekleme</string>
-    <string name="settings_local_backup_description">Garage\'da her değişiklik yapıldığında telefonunuzdaki bir klasöre otomatik olarak yedek (garage-backup.zip) kaydeder. Bu klasörü dilediğiniz bulut depolama uygulamasıyla senkronize edebilirsiniz.</string>
+    <string name="settings_local_backup_description">Vectura Garage\'da her değişiklik yapıldığında telefonunuzdaki bir klasöre otomatik olarak yedek (garage-backup.zip) kaydeder. Bu klasörü dilediğiniz bulut depolama uygulamasıyla senkronize edebilirsiniz.</string>
     <string name="settings_backup_folder_label">Yedek klasörü:</string>
     <string name="settings_select_folder">Klasör seç</string>
     <string name="settings_change_folder">Klasörü değiştir</string>
@@ -72,7 +72,7 @@
     </plurals>
     <string name="settings_doc_window_title">Belge süresi bildirim aralığı</string>
     <string name="settings_select_accent">Vurgu rengini seç</string>
-    <string name="palette_garage_blue">Garage mavisi</string>
+    <string name="palette_garage_blue">Vectura mavisi</string>
     <string name="palette_racing_red">Yarış kırmızısı</string>
     <string name="palette_racing_green">Yarış yeşili</string>
     <string name="palette_tuner_amber">Tuner kehribarı</string>
@@ -134,7 +134,7 @@
     <string name="reminders_header_push">Anlık bildirimler</string>
     <string name="reminders_permission_title">Bildirim izni</string>
     <string name="reminders_permission_granted">Verildi — hatırlatıcılar ve süre uyarıları iletilebilir.</string>
-    <string name="reminders_permission_denied">Verilmedi — Garage\'ın bildirim göndermesine izin vermek için dokunun.</string>
+    <string name="reminders_permission_denied">Verilmedi — Vectura Garage\'ın bildirim göndermesine izin vermek için dokunun.</string>
     <string name="reminders_test_title">Test bildirimi gönder</string>
     <string name="reminders_test_summary">Bildirimlerin doğru çalıştığını doğrulamak için örnek bir bildirim gönder.</string>
     <string name="reminders_overdue_repeat_title">Gecikmiş öğeleri hatırlat</string>
@@ -176,14 +176,14 @@
     <string name="backup_clear">Tüm verileri sil</string>
     <string name="backup_clear_summary">Tüm araçları, kayıtları, hatırlatıcıları ve fotoğrafları kalıcı olarak sil.</string>
     <string name="backup_clear_title">Tüm veriler silinsin mi?</string>
-    <string name="backup_clear_message">Garage\'da saklanan tüm araçlar, bakım kayıtları, hatırlatıcılar ve fotoğraflar kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="backup_clear_message">Vectura Garage\'da saklanan tüm araçlar, bakım kayıtları, hatırlatıcılar ve fotoğraflar kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
     <string name="backup_clear_confirm">Her şeyi sil</string>
     <string name="backup_restart_title">Yeniden başlatma gerekli</string>
-    <string name="backup_restart_message">Verileriniz geri yüklendi. Bunları yüklemek için Garage\'ın yeniden başlaması gerekiyor.</string>
+    <string name="backup_restart_message">Verileriniz geri yüklendi. Bunları yüklemek için Vectura Garage\'ın yeniden başlaması gerekiyor.</string>
     <string name="backup_restart_now">Şimdi yeniden başlat</string>
 
     <string name="ll_config_title">LubeLogger bağlantısı</string>
-    <string name="ll_config_description">Kayıtları otomatik senkronize etmek için Garage\'ı kendi barındırdığınız LubeLogger sunucusuna bağlayın.</string>
+    <string name="ll_config_description">Kayıtları otomatik senkronize etmek için Vectura Garage\'ı kendi barındırdığınız LubeLogger sunucusuna bağlayın.</string>
     <string name="ll_server_units">LubeLogger sunucu birimleri</string>
     <string name="ll_units_imperial">İngiliz (mi/gal)</string>
     <string name="ll_units_metric">Metrik (km/L)</string>
@@ -204,7 +204,7 @@
     <string name="msg_ll_sync_done">LubeLogger senkronizasyonu tamamlandı.</string>
     <string name="msg_ll_sync_failed">LubeLogger senkronizasyonu başarısız: %1$s</string>
     <string name="msg_test_sent">Test bildirimi gönderildi.</string>
-    <string name="msg_notifications_disabled">Garage için bildirimler kapalı. Test bildirimleri ve hatırlatıcılar almak için bildirimleri açın.</string>
+    <string name="msg_notifications_disabled">Vectura Garage için bildirimler kapalı. Test bildirimleri ve hatırlatıcılar almak için bildirimleri açın.</string>
     <string name="msg_ble_scan_failed">Bluetooth LE taraması başarısız. Bluetooth\'un açık olduğundan emin olun.</string>
     <string name="msg_export_ok">Yedek başarıyla dışa aktarıldı.</string>
     <string name="msg_export_failed">Dışa aktarma başarısız: %1$s</string>

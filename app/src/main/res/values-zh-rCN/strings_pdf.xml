@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — 车辆保养与历史手册</string>
+    <string name="pdf_footer">Vectura Garage — 车辆保养与历史手册</string>
     <string name="pdf_page_of">第 %1$d 页，共 %2$d 页</string>
     <string name="pdf_header_continued_title">车辆保养与历史手册 — %1$s</string>
     <string name="pdf_continued">续</string>

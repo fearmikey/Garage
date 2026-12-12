@@ -64,9 +64,9 @@
     <string name="backup_error_local_unknown">Unbekannter Fehler beim Schreiben der Sicherung in den lokalen Ordner.</string>
     <string name="backup_error_open_file">Die gewählte Sicherungsdatei konnte nicht geöffnet werden.</string>
     <string name="backup_error_invalid_entry">Die Sicherungsdatei enthält einen ungültigen Eintrag: %1$s</string>
-    <string name="backup_error_missing_db">Diese Datei scheint keine Garage-Sicherung zu sein (Datenbank fehlt).</string>
-    <string name="backup_error_unreadable_db">Diese Datei scheint keine gültige Garage-Sicherung zu sein (Datenbank nicht lesbar).</string>
-    <string name="backup_error_newer_version">Diese Sicherung wurde mit einer neueren Garage-Version erstellt und kann hier nicht wiederhergestellt werden. Aktualisieren Sie die App und versuchen Sie es dann erneut.</string>
+    <string name="backup_error_missing_db">Diese Datei scheint keine Vectura-Garage-Sicherung zu sein (Datenbank fehlt).</string>
+    <string name="backup_error_unreadable_db">Diese Datei scheint keine gültige Vectura-Garage-Sicherung zu sein (Datenbank nicht lesbar).</string>
+    <string name="backup_error_newer_version">Diese Sicherung wurde mit einer neueren Vectura-Garage-Version erstellt und kann hier nicht wiederhergestellt werden. Aktualisieren Sie die App und versuchen Sie es dann erneut.</string>
     <string name="backup_error_import_unknown">Unbekannter Fehler beim Importieren der Sicherung.</string>
 
     <!-- WebDAV / LubeLogger -->

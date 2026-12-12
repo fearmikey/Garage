@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and sign the Garage release APK for a pushed tag, exactly the way
+# Build and sign the Vectura Garage release APK for a pushed tag, exactly the way
 # F-Droid builds it, so F-Droid's reproducible-build check can copy this
 # APK's signature onto its own build and ship it with our key.
 #

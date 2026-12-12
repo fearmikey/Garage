@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Importeren uit andere apps</string>
     <string name="import_entry_summary">Tankbeurten en onderhoudskosten uit Spritmonitor, Fuelly, Fuelio of elk CSV-bestand</string>
-    <string name="import_intro">Kies een CSV-export uit een andere app. Garage herkent Spritmonitor-exports (tankbeurten en kosten), Fuelly-exports en CSV-back-ups van Fuelio; bij elk ander CSV-bestand koppel je zelf de kolommen. De gegevens worden toegevoegd aan het gekozen voertuig; er wordt niets verwijderd en items die al in Garage staan worden overgeslagen.</string>
+    <string name="import_intro">Kies een CSV-export uit een andere app. Vectura Garage herkent Spritmonitor-exports (tankbeurten en kosten), Fuelly-exports en CSV-back-ups van Fuelio; bij elk ander CSV-bestand koppel je zelf de kolommen. De gegevens worden toegevoegd aan het gekozen voertuig; er wordt niets verwijderd en items die al in Vectura Garage staan worden overgeslagen.</string>
     <string name="import_choose_file">Bestand kiezen</string>
     <string name="import_file">Bestand: %1$s</string>
     <string name="import_detected">Indeling: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Voorbeeld</string>
     <string name="import_preview_fuel">Toe te voegen tankbeurten: %1$d</string>
     <string name="import_preview_maintenance">Toe te voegen onderhoudsitems: %1$d</string>
-    <string name="import_preview_duplicates">Al in Garage (overgeslagen): %1$d</string>
+    <string name="import_preview_duplicates">Al in Vectura Garage (overgeslagen): %1$d</string>
     <string name="import_preview_other_costs">Weggelaten andere kosten: %1$d</string>
     <string name="import_preview_skipped">Overgeslagen onleesbare of niet-brandstofregels: %1$d</string>
     <string name="import_preview_range">Datums: %1$s – %2$s</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <!-- Vectura Garage Server sync: first sync when the phone and the server both have data -->
     <string name="sync_first_title">Handy und Server haben beide Daten</string>
     <string name="sync_first_message">Das ist die erste Synchronisierung mit diesem Server, und beide haben Einträge. Wie sollen sie zusammengeführt werden?</string>
     <string name="sync_first_replace">Daten auf dem Handy ersetzen</string>

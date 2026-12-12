@@ -60,7 +60,7 @@
     <string name="trip_empty">尚未记录任何行程。\n点按“开始 GPS 行程”或 + 按钮添加。</string>
     <string name="trip_deduction">可抵扣：%1$s</string>
     <string name="trip_start_gps">开始 GPS 行程</string>
-    <string name="trip_precise_location_required">GPS 行程记录需要精确位置。请在应用设置中为 Garage 开启“使用精确位置”。</string>
+    <string name="trip_precise_location_required">GPS 行程记录需要精确位置。请在应用设置中为 Vectura Garage 开启“使用精确位置”。</string>
     <string name="trip_paused">行程已暂停</string>
     <string name="trip_tracking">正在记录行程…</string>
     <string name="trip_resume">继续</string>

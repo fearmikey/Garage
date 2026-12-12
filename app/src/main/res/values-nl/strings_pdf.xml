@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — Onderhouds- en historieboekje</string>
+    <string name="pdf_footer">Vectura Garage — Onderhouds- en historieboekje</string>
     <string name="pdf_page_of">Pagina %1$d van %2$d</string>
     <string name="pdf_header_continued_title">ONDERHOUDS- EN HISTORIEBOEKJE — %1$s</string>
     <string name="pdf_continued">Vervolg</string>

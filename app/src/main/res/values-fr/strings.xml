@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Par défaut du système</string>
@@ -77,7 +77,7 @@
     <string name="task_clutch_throttle_cable">Réglage des câbles d\'embrayage et d\'accélérateur</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Bienvenue sur Garage</string>
+    <string name="startup_welcome_title">Bienvenue sur Vectura Garage</string>
     <string name="startup_measurement_system_title">Système de mesure</string>
     <string name="startup_measurement_system_subtitle">Choisissez l\'affichage des distances, volumes de carburant et consommation.</string>
     <string name="startup_metric_title">Système métrique</string>
@@ -101,7 +101,7 @@
     <string name="startup_permission_granted">Autorisation accordée</string>
     <string name="startup_grant_permission">Accorder l\'autorisation</string>
     <string name="startup_support_title">Soutenir le développement</string>
-    <string name="startup_support_subtitle">Garage est un logiciel libre et open-source. Si vous l\'appréciez, soutenez le projet !</string>
+    <string name="startup_support_subtitle">Vectura Garage est un logiciel libre et open-source. Si vous l\'appréciez, soutenez le projet !</string>
     <string name="startup_buy_coffee_title">Offrir un café</string>
     <string name="startup_buy_coffee_button">Soutenir sur Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Activer les liens d\'affiliation</string>
@@ -216,10 +216,10 @@
     <string name="obd_clear_codes_confirm_title">Effacer les codes d\'erreur ?</string>
     <string name="obd_clear_codes_confirm_message">Pour de meilleurs résultats, coupez le moteur mais laissez le contact mis.\n\nCeci éteint le voyant moteur et réinitialise tous les tests d\'émissions. Si le problème sous-jacent n\'est pas résolu, les codes reviendront.</string>
     <string name="obd_permission_title">Permission Bluetooth requise</string>
-    <string name="obd_permission_message">Garage a besoin de la permission Bluetooth pour communiquer avec votre adaptateur OBD2. Rien ne quitte votre appareil.</string>
+    <string name="obd_permission_message">Vectura Garage a besoin de la permission Bluetooth pour communiquer avec votre adaptateur OBD2. Rien ne quitte votre appareil.</string>
     <string name="obd_permission_action">Accorder la permission</string>
     <string name="obd_no_adapter_title">Aucun adaptateur OBD2 sélectionné</string>
-    <string name="obd_no_adapter_message">Branchez un adaptateur Bluetooth OBD2 sur la prise diagnostic de votre véhicule et associez-le avec votre téléphone. Garage s\'en souviendra et se connectera automatiquement à chaque ouverture du scanner.\n\nLisez et effacez les codes d\'erreur, vérifiez les tests d\'émissions et suivez les données moteur en direct.</string>
+    <string name="obd_no_adapter_message">Branchez un adaptateur Bluetooth OBD2 sur la prise diagnostic de votre véhicule et associez-le avec votre téléphone. Vectura Garage s\'en souviendra et se connectera automatiquement à chaque ouverture du scanner.\n\nLisez et effacez les codes d\'erreur, vérifiez les tests d\'émissions et suivez les données moteur en direct.</string>
     <string name="obd_no_adapter_action">Associer un adaptateur OBD2</string>
     <string name="obd_status_connected">Connecté</string>
     <string name="obd_status_connecting">Connexion en cours…</string>
@@ -291,14 +291,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Oublier l\'adaptateur</string>
-    <string name="obd_picker_classic_permission_hint">Garage a besoin de la permission Bluetooth pour lister vos adaptateurs associés.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage a besoin de la permission Bluetooth pour lister vos adaptateurs associés.</string>
     <string name="obd_picker_allow_bluetooth">Autoriser l\'accès Bluetooth</string>
     <string name="obd_picker_classic_empty">Aucun appareil Bluetooth associé trouvé. Branchez votre adaptateur OBD2, mettez le contact, puis associez-le dans les paramètres Bluetooth de votre téléphone (le code PIN est généralement 1234 ou 0000).</string>
     <string name="obd_picker_classic_hint">Choisissez l\'adaptateur branché sur votre véhicule. Les adaptateurs OBD2 probables sont affichés en premier.</string>
     <string name="obd_picker_pair_new">Associer un nouvel appareil</string>
     <string name="obd_picker_refresh_list">Actualiser la liste</string>
     <string name="obd_picker_ble_hint">Les adaptateurs Bluetooth LE n\'ont pas besoin d\'être associés. Branchez l\'adaptateur, mettez le contact et scannez.</string>
-    <string name="obd_picker_ble_location_hint">Sous Android 11 et versions antérieures, la recherche nécessite l\'autorisation de localisation et la localisation activée. Garage ne s\'en sert que pour trouver les adaptateurs.</string>
+    <string name="obd_picker_ble_location_hint">Sous Android 11 et versions antérieures, la recherche nécessite l\'autorisation de localisation et la localisation activée. Vectura Garage ne s\'en sert que pour trouver les adaptateurs.</string>
     <string name="obd_picker_ble_empty">Aucun appareil Bluetooth LE trouvé pour le moment.</string>
     <string name="obd_picker_scanning">Recherche en cours…</string>
     <string name="obd_picker_scan_for_adapters">Rechercher des adaptateurs</string>

@@ -1,4 +1,4 @@
-# Agent & Assistant Rules for Garage
+# Agent & Assistant Rules for Vectura Garage
 
 Before attempting any code modification, you must consult .agent_manifest.json to identify the architectural pattern and the specific files responsible for data flow. Do not guess file paths.
 

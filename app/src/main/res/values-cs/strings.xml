@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Podle systému</string>
@@ -80,7 +80,7 @@
     <string name="task_clutch_throttle_cable">Seřízení lanka spojky a plynu</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Vítejte v aplikaci Garage</string>
+    <string name="startup_welcome_title">Vítejte v aplikaci Vectura Garage</string>
     <string name="startup_measurement_system_title">Systém jednotek</string>
     <string name="startup_measurement_system_subtitle">Zvolte, jak se v aplikaci zobrazují vzdálenosti, objem paliva a spotřeba.</string>
     <string name="startup_metric_title">Metrický systém</string>
@@ -104,7 +104,7 @@
     <string name="startup_permission_granted">Oprávnění uděleno</string>
     <string name="startup_grant_permission">Udělit oprávnění</string>
     <string name="startup_support_title">Podpořte vývoj</string>
-    <string name="startup_support_subtitle">Garage je zcela bezplatný software s otevřeným zdrojovým kódem. Pokud vám pomáhá, zvažte podporu vývoje!</string>
+    <string name="startup_support_subtitle">Vectura Garage je zcela bezplatný software s otevřeným zdrojovým kódem. Pokud vám pomáhá, zvažte podporu vývoje!</string>
     <string name="startup_buy_coffee_title">Buy Me a Coffee</string>
     <string name="startup_buy_coffee_button">Podpořit přes Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Povolit affiliate odkazy</string>
@@ -219,10 +219,10 @@
     <string name="obd_clear_codes_confirm_title">Smazat chybové kódy?</string>
     <string name="obd_clear_codes_confirm_message">Pro nejlepší výsledek vypněte motor, ale nechte zapnuté zapalování.\n\nTím zhasne kontrolka motoru a vynulují se všechny monitory připravenosti emisního systému. Pokud příčina problému není odstraněna, kódy se vrátí a vozidlo může neuspět v emisní kontrole, dokud neujede dost na to, aby se monitory dokončily.</string>
     <string name="obd_permission_title">Je potřeba oprávnění Bluetooth</string>
-    <string name="obd_permission_message">Garage potřebuje oprávnění Bluetooth ke komunikaci s vaším adaptérem OBD2. Nic neopouští vaše zařízení.</string>
+    <string name="obd_permission_message">Vectura Garage potřebuje oprávnění Bluetooth ke komunikaci s vaším adaptérem OBD2. Nic neopouští vaše zařízení.</string>
     <string name="obd_permission_action">Udělit oprávnění</string>
     <string name="obd_no_adapter_title">Není vybrán žádný adaptér OBD2</string>
-    <string name="obd_no_adapter_message">Zapojte adaptér Bluetooth OBD2 do diagnostické zásuvky vozidla a spárujte jej s telefonem. Garage si ho zapamatuje a při každém otevření skeneru se k němu automaticky připojí.\n\nČtěte a mažte chybové kódy, kontrolujte připravenost emisního systému, zapisujte stav tachometru a sledujte živá data motoru.</string>
+    <string name="obd_no_adapter_message">Zapojte adaptér Bluetooth OBD2 do diagnostické zásuvky vozidla a spárujte jej s telefonem. Vectura Garage si ho zapamatuje a při každém otevření skeneru se k němu automaticky připojí.\n\nČtěte a mažte chybové kódy, kontrolujte připravenost emisního systému, zapisujte stav tachometru a sledujte živá data motoru.</string>
     <string name="obd_no_adapter_action">Spárovat adaptér OBD2</string>
     <string name="obd_status_connected">Připojeno</string>
     <string name="obd_status_connecting">Připojování…</string>
@@ -296,14 +296,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Zapomenout adaptér</string>
-    <string name="obd_picker_classic_permission_hint">Garage potřebuje oprávnění Bluetooth, aby mohla zobrazit vaše spárované adaptéry.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage potřebuje oprávnění Bluetooth, aby mohla zobrazit vaše spárované adaptéry.</string>
     <string name="obd_picker_allow_bluetooth">Povolit přístup k Bluetooth</string>
     <string name="obd_picker_classic_empty">Nenalezena žádná spárovaná zařízení Bluetooth. Zapojte adaptér OBD2, zapněte zapalování a spárujte ho v nastavení Bluetooth telefonu (PIN je obvykle 1234 nebo 0000).</string>
     <string name="obd_picker_classic_hint">Vyberte adaptér zapojený ve vozidle. Pravděpodobné adaptéry OBD2 jsou uvedeny jako první.</string>
     <string name="obd_picker_pair_new">Spárovat nové zařízení</string>
     <string name="obd_picker_refresh_list">Obnovit seznam</string>
     <string name="obd_picker_ble_hint">Adaptéry Bluetooth LE (např. Vgate iCar Pro BLE, OBDLink CX, Veepeak BLE+) není nutné párovat. Zapojte adaptér, zapněte zapalování a spusťte vyhledávání.</string>
-    <string name="obd_picker_ble_location_hint">V Androidu 11 a starším vyžaduje vyhledávání oprávnění k poloze a zapnuté určování polohy. Garage je používá jen k nalezení adaptérů.</string>
+    <string name="obd_picker_ble_location_hint">V Androidu 11 a starším vyžaduje vyhledávání oprávnění k poloze a zapnuté určování polohy. Vectura Garage je používá jen k nalezení adaptérů.</string>
     <string name="obd_picker_ble_empty">Zatím nebyla nalezena žádná zařízení Bluetooth LE.</string>
     <string name="obd_picker_scanning">Vyhledávání…</string>
     <string name="obd_picker_scan_for_adapters">Vyhledat adaptéry</string>

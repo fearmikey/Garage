@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Import from other apps</string>
     <string name="import_entry_summary">Fuel logs and service costs from Spritmonitor, Fuelly, Fuelio or any CSV file</string>
-    <string name="import_intro">Pick a CSV export from another app. Garage recognizes Spritmonitor fuelings and costs exports, Fuelly exports and Fuelio CSV backups, and lets you map the columns of any other CSV fuel log. Records are added to the vehicle you choose; nothing is deleted, and entries already in Garage are skipped.</string>
+    <string name="import_intro">Pick a CSV export from another app. Vectura Garage recognizes Spritmonitor fuelings and costs exports, Fuelly exports and Fuelio CSV backups, and lets you map the columns of any other CSV fuel log. Records are added to the vehicle you choose; nothing is deleted, and entries already in Vectura Garage are skipped.</string>
     <string name="import_choose_file">Choose file</string>
     <string name="import_file">File: %1$s</string>
     <string name="import_detected">Format: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Preview</string>
     <string name="import_preview_fuel">Fill-ups to add: %1$d</string>
     <string name="import_preview_maintenance">Service records to add: %1$d</string>
-    <string name="import_preview_duplicates">Already in Garage (skipped): %1$d</string>
+    <string name="import_preview_duplicates">Already in Vectura Garage (skipped): %1$d</string>
     <string name="import_preview_other_costs">Other costs left out: %1$d</string>
     <string name="import_preview_skipped">Unreadable or non-fuel rows skipped: %1$d</string>
     <string name="import_preview_range">Dates: %1$s – %2$s</string>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Синхронизация с Garage Server</string>
-    <string name="sync_entry_summary">Двусторонняя синхронизация с вашим собственным Garage Server</string>
-    <string name="sync_intro">Garage по-прежнему работает офлайн. При подключении изменения с этого телефона, других устройств и сайта Garage Server объединяются. Если два устройства изменили одну и ту же запись, побеждает самое новое изменение, а другая версия сохраняется в журнале конфликтов.</string>
+    <string name="sync_entry_title">Синхронизация с Vectura Garage Server</string>
+    <string name="sync_entry_summary">Двусторонняя синхронизация с вашим собственным Vectura Garage Server</string>
+    <string name="sync_intro">Vectura Garage по-прежнему работает офлайн. При подключении изменения с этого телефона, других устройств и сайта Vectura Garage Server объединяются. Если два устройства изменили одну и ту же запись, побеждает самое новое изменение, а другая версия сохраняется в журнале конфликтов.</string>
     <string name="sync_server_url">Адрес сервера</string>
     <string name="sync_username">Имя пользователя</string>
     <string name="sync_app_password">Пароль приложения</string>
     <string name="sync_device_name">Название устройства</string>
     <string name="sync_test">Проверить подключение</string>
-    <string name="sync_test_ok">Подключено к Garage Server</string>
+    <string name="sync_test_ok">Подключено к Vectura Garage Server</string>
     <string name="sync_saved">Сохранено</string>
     <string name="sync_http_warning">Используйте HTTPS, если сервер не в домашней сети и не в Tailscale.</string>
     <string name="sync_enable">Синхронизировать автоматически</string>
     <string name="sync_enable_summary">Вскоре после каждого изменения, каждые 15 минут и при запуске приложения</string>
     <string name="sync_settings">Синхронизировать настройки</string>
     <string name="sync_settings_summary">Единицы, валюта, тема, итоги расходов, ставка компенсации, окна напоминаний, скрытые вкладки, карточки панели и автомобиль по умолчанию</string>
-    <string name="sync_settings_unsupported">Этот сервер пока не синхронизирует настройки. Обновите Garage Server.</string>
+    <string name="sync_settings_unsupported">Этот сервер пока не синхронизирует настройки. Обновите Vectura Garage Server.</string>
     <string name="sync_now">Синхронизировать сейчас</string>
     <string name="sync_status_never">Ещё не синхронизировано</string>
     <string name="sync_status_running">Синхронизация…</string>

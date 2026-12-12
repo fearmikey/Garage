@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Garage Server-synchronisatie</string>
-    <string name="sync_entry_summary">Tweerichtingssynchronisatie met je eigen Garage Server</string>
-    <string name="sync_intro">Garage blijft offline werken. Zodra je verbonden bent, worden wijzigingen van deze telefoon, je andere apparaten en de Garage Server-website samengevoegd. Als twee apparaten hetzelfde record wijzigen, wint de nieuwste wijziging en komt de andere versie in het conflictlogboek.</string>
+    <string name="sync_entry_title">Vectura Garage Server-synchronisatie</string>
+    <string name="sync_entry_summary">Tweerichtingssynchronisatie met je eigen Vectura Garage Server</string>
+    <string name="sync_intro">Vectura Garage blijft offline werken. Zodra je verbonden bent, worden wijzigingen van deze telefoon, je andere apparaten en de Vectura Garage Server-website samengevoegd. Als twee apparaten hetzelfde record wijzigen, wint de nieuwste wijziging en komt de andere versie in het conflictlogboek.</string>
     <string name="sync_server_url">Server-URL</string>
     <string name="sync_username">Gebruikersnaam</string>
     <string name="sync_app_password">App-wachtwoord</string>
     <string name="sync_device_name">Apparaatnaam</string>
     <string name="sync_test">Verbinding testen</string>
-    <string name="sync_test_ok">Verbonden met Garage Server</string>
+    <string name="sync_test_ok">Verbonden met Vectura Garage Server</string>
     <string name="sync_saved">Opgeslagen</string>
     <string name="sync_http_warning">Gebruik HTTPS, tenzij de server in je thuisnetwerk of op Tailscale staat.</string>
     <string name="sync_enable">Automatisch synchroniseren</string>
     <string name="sync_enable_summary">Kort na elke wijziging, elke 15 minuten en bij het starten van de app</string>
     <string name="sync_settings">Instellingen synchroniseren</string>
     <string name="sync_settings_summary">Eenheden, valuta, thema, kostentotalen, vergoedingstarief, herinneringsvensters, verborgen tabbladen, dashboardkaarten en standaardvoertuig</string>
-    <string name="sync_settings_unsupported">Deze server synchroniseert nog geen instellingen. Werk Garage Server bij.</string>
+    <string name="sync_settings_unsupported">Deze server synchroniseert nog geen instellingen. Werk Vectura Garage Server bij.</string>
     <string name="sync_now">Nu synchroniseren</string>
     <string name="sync_status_never">Nooit gesynchroniseerd</string>
     <string name="sync_status_running">Synchroniseren…</string>

@@ -64,7 +64,7 @@
     <string name="trip_empty">ابھی تک کوئی سفر درج نہیں۔\nسفر شامل کرنے کے لیے \'GPS سفر شروع کریں\' یا + بٹن ٹیپ کریں۔</string>
     <string name="trip_deduction">کٹوتی: %1$s</string>
     <string name="trip_start_gps">GPS سفر شروع کریں</string>
-    <string name="trip_precise_location_required">GPS سفر ریکارڈنگ کے لیے درست مقام درکار ہے۔ ایپ کی ترتیبات میں Garage کے لیے \"درست مقام استعمال کریں\" آن کریں۔</string>
+    <string name="trip_precise_location_required">GPS سفر ریکارڈنگ کے لیے درست مقام درکار ہے۔ ایپ کی ترتیبات میں Vectura Garage کے لیے \"درست مقام استعمال کریں\" آن کریں۔</string>
     <string name="trip_paused">سفر موقوف</string>
     <string name="trip_tracking">سفر ٹریک ہو رہا ہے…</string>
     <string name="trip_resume">دوبارہ شروع کریں</string>

@@ -20,7 +20,7 @@
     <string name="settings_header_data">ڈیٹا اور سنک</string>
     <string name="settings_data_summary">بیک اپ برآمد/درآمد، مقامی خودکار بیک اپ، WebDAV کلاؤڈ سنک، LubeLogger، ڈیٹا صاف کریں</string>
     <string name="settings_header_app_info">ایپ کی معلومات</string>
-    <string name="settings_about_title">Garage کے بارے میں</string>
+    <string name="settings_about_title">Vectura Garage کے بارے میں</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="settings_version_full">ورژن %1$s (%2$d)</string>
     <string name="settings_license">لائسنس</string>
@@ -56,7 +56,7 @@
     <string name="settings_password_unchanged">پاس ورڈ (غیر تبدیل شدہ)</string>
     <string name="settings_test_connection">کنکشن آزمائیں</string>
     <string name="settings_local_backup_title">مقامی فولڈر خودکار بیک اپ</string>
-    <string name="settings_local_backup_description">جب بھی Garage میں تبدیلیاں ہوں، آپ کے فون کے ایک فولڈر میں بیک اپ zip (garage-backup.zip) خود بخود محفوظ ہو جاتا ہے۔ آپ اس فولڈر کو اپنی پسند کی کلاؤڈ اسٹوریج ایپس سے سنک کر سکتے ہیں۔</string>
+    <string name="settings_local_backup_description">جب بھی Vectura Garage میں تبدیلیاں ہوں، آپ کے فون کے ایک فولڈر میں بیک اپ zip (garage-backup.zip) خود بخود محفوظ ہو جاتا ہے۔ آپ اس فولڈر کو اپنی پسند کی کلاؤڈ اسٹوریج ایپس سے سنک کر سکتے ہیں۔</string>
     <string name="settings_backup_folder_label">بیک اپ فولڈر:</string>
     <string name="settings_select_folder">فولڈر منتخب کریں</string>
     <string name="settings_change_folder">فولڈر تبدیل کریں</string>
@@ -136,7 +136,7 @@
     <string name="reminders_header_push">پش اطلاعات</string>
     <string name="reminders_permission_title">اطلاعات کی اجازت</string>
     <string name="reminders_permission_granted">اجازت ہے — یاد دہانیاں اور میعاد کے انتباہات بھیجے جا سکتے ہیں۔</string>
-    <string name="reminders_permission_denied">اجازت نہیں — Garage کو اطلاعات بھیجنے کی اجازت دینے کے لیے ٹیپ کریں۔</string>
+    <string name="reminders_permission_denied">اجازت نہیں — Vectura Garage کو اطلاعات بھیجنے کی اجازت دینے کے لیے ٹیپ کریں۔</string>
     <string name="reminders_test_title">آزمائشی اطلاع بھیجیں</string>
     <string name="reminders_test_summary">پش اطلاعات کے درست کام کرنے کی تصدیق کے لیے ایک نمونہ اطلاع بھیجیں۔</string>
     <string name="reminders_overdue_repeat_title">تاخیر شدہ اشیاء کی یاد دہانی کرائیں</string>
@@ -180,15 +180,15 @@
     <string name="backup_clear">تمام ڈیٹا صاف کریں</string>
     <string name="backup_clear_summary">تمام گاڑیاں، ریکارڈز، یاد دہانیاں اور تصاویر مستقل طور پر حذف کریں۔</string>
     <string name="backup_clear_title">تمام ڈیٹا صاف کریں؟</string>
-    <string name="backup_clear_message">اس سے Garage میں محفوظ تمام گاڑیاں، دیکھ بھال کے ریکارڈز، یاد دہانیاں اور تصاویر مستقل طور پر حذف ہو جائیں گی۔ یہ عمل واپس نہیں ہو سکتا۔</string>
+    <string name="backup_clear_message">اس سے Vectura Garage میں محفوظ تمام گاڑیاں، دیکھ بھال کے ریکارڈز، یاد دہانیاں اور تصاویر مستقل طور پر حذف ہو جائیں گی۔ یہ عمل واپس نہیں ہو سکتا۔</string>
     <string name="backup_clear_confirm">سب کچھ حذف کریں</string>
     <string name="backup_restart_title">ری اسٹارٹ ضروری ہے</string>
-    <string name="backup_restart_message">آپ کا ڈیٹا بحال ہو گیا ہے۔ اسے لوڈ کرنے کے لیے Garage کو دوبارہ شروع کرنا ہوگا۔</string>
+    <string name="backup_restart_message">آپ کا ڈیٹا بحال ہو گیا ہے۔ اسے لوڈ کرنے کے لیے Vectura Garage کو دوبارہ شروع کرنا ہوگا۔</string>
     <string name="backup_restart_now">ابھی ری اسٹارٹ کریں</string>
 
     <!-- Settings: LubeLogger -->
     <string name="ll_config_title">LubeLogger کنکشن</string>
-    <string name="ll_config_description">ریکارڈز خود بخود سنک کرنے کے لیے Garage کو اپنی سیلف ہوسٹڈ LubeLogger انسٹینس سے جوڑیں۔</string>
+    <string name="ll_config_description">ریکارڈز خود بخود سنک کرنے کے لیے Vectura Garage کو اپنی سیلف ہوسٹڈ LubeLogger انسٹینس سے جوڑیں۔</string>
     <string name="ll_server_units">LubeLogger سرور کی اکائیاں</string>
     <string name="ll_units_imperial">امپیریل (mi/gal)</string>
     <string name="ll_units_metric">میٹرک (km/L)</string>
@@ -210,7 +210,7 @@
     <string name="msg_ll_sync_done">LubeLogger سنک مکمل ہو گیا۔</string>
     <string name="msg_ll_sync_failed">LubeLogger سنک ناکام: %1$s</string>
     <string name="msg_test_sent">آزمائشی اطلاع بھیج دی گئی۔</string>
-    <string name="msg_notifications_disabled">Garage کے لیے اطلاعات غیر فعال ہیں۔ آزمائشی اطلاعات اور یاد دہانیاں حاصل کرنے کے لیے انہیں فعال کریں۔</string>
+    <string name="msg_notifications_disabled">Vectura Garage کے لیے اطلاعات غیر فعال ہیں۔ آزمائشی اطلاعات اور یاد دہانیاں حاصل کرنے کے لیے انہیں فعال کریں۔</string>
     <string name="msg_ble_scan_failed">بلوٹوتھ LE اسکین ناکام۔ یقینی بنائیں کہ بلوٹوتھ آن ہے۔</string>
     <string name="msg_export_ok">بیک اپ کامیابی سے برآمد ہو گیا۔</string>
     <string name="msg_export_failed">برآمد ناکام: %1$s</string>

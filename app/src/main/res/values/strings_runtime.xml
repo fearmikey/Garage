@@ -66,9 +66,9 @@
     <string name="backup_error_local_unknown">Unknown error writing backup to local folder.</string>
     <string name="backup_error_open_file">Could not open the selected backup file.</string>
     <string name="backup_error_invalid_entry">Backup file contains an invalid entry: %1$s</string>
-    <string name="backup_error_missing_db">This file doesn\'t look like a Garage backup (missing database).</string>
-    <string name="backup_error_unreadable_db">This file doesn\'t look like a valid Garage backup (unreadable database).</string>
-    <string name="backup_error_newer_version">This backup was created by a newer version of Garage and can\'t be restored here. Update the app, then try restoring this backup again.</string>
+    <string name="backup_error_missing_db">This file doesn\'t look like a Vectura Garage backup (missing database).</string>
+    <string name="backup_error_unreadable_db">This file doesn\'t look like a valid Vectura Garage backup (unreadable database).</string>
+    <string name="backup_error_newer_version">This backup was created by a newer version of Vectura Garage and can\'t be restored here. Update the app, then try restoring this backup again.</string>
     <string name="backup_error_import_unknown">Unknown error while importing backup.</string>
 
     <!-- WebDAV / LubeLogger -->

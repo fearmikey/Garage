@@ -1,4 +1,4 @@
-Garage è un'app per la gestione dei veicoli su Android, attenta alla privacy. Tieni traccia di manutenzione, rifornimenti e ricariche, costi, modifiche, documenti e viaggi di tutti i tuoi veicoli in un unico posto. Niente pubblicità, niente tracker, nessun account e funziona completamente offline.
+Vectura Garage è un'app per la gestione dei veicoli su Android, attenta alla privacy. Tieni traccia di manutenzione, rifornimenti e ricariche, costi, modifiche, documenti e viaggi di tutti i tuoi veicoli in un unico posto. Niente pubblicità, niente tracker, nessun account e funziona completamente offline.
 
 <b>Veicoli</b>
 <ul>
@@ -57,4 +57,4 @@ Garage è un'app per la gestione dei veicoli su Android, attenta alla privacy. T
 <li>Disponibile in italiano, inglese, tedesco, francese, spagnolo, portoghese, olandese, polacco, russo, turco e cinese semplificato</li>
 </ul>
 
-Garage è software 100% libero e open source con licenza MIT. Se ti è utile, puoi sostenerne lo sviluppo tramite Buy Me a Coffee.
+Vectura Garage è software 100% libero e open source con licenza MIT. Se ti è utile, puoi sostenerne lo sviluppo tramite Buy Me a Coffee.

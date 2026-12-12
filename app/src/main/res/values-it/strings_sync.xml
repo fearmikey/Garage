@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Sincronizzazione Garage Server</string>
-    <string name="sync_entry_summary">Sincronizzazione bidirezionale con il tuo Garage Server self-hosted</string>
-    <string name="sync_intro">Garage continua a funzionare offline. Quando sei connesso, le modifiche da questo telefono, dagli altri dispositivi e dal sito di Garage Server vengono unite. Se due dispositivi modificano lo stesso record, vince la modifica più recente e l\'altra versione resta nel registro dei conflitti.</string>
+    <string name="sync_entry_title">Sincronizzazione Vectura Garage Server</string>
+    <string name="sync_entry_summary">Sincronizzazione bidirezionale con il tuo Vectura Garage Server self-hosted</string>
+    <string name="sync_intro">Vectura Garage continua a funzionare offline. Quando sei connesso, le modifiche da questo telefono, dagli altri dispositivi e dal sito di Vectura Garage Server vengono unite. Se due dispositivi modificano lo stesso record, vince la modifica più recente e l\'altra versione resta nel registro dei conflitti.</string>
     <string name="sync_server_url">URL del server</string>
     <string name="sync_username">Nome utente</string>
     <string name="sync_app_password">Password app</string>
     <string name="sync_device_name">Nome dispositivo</string>
     <string name="sync_test">Prova connessione</string>
-    <string name="sync_test_ok">Connesso a Garage Server</string>
+    <string name="sync_test_ok">Connesso a Vectura Garage Server</string>
     <string name="sync_saved">Salvato</string>
     <string name="sync_http_warning">Usa HTTPS, a meno che il server non sia nella tua rete di casa o su Tailscale.</string>
     <string name="sync_enable">Sincronizza automaticamente</string>
     <string name="sync_enable_summary">Poco dopo ogni modifica, ogni 15 minuti e all\'avvio dell\'app</string>
     <string name="sync_settings">Sincronizza impostazioni</string>
     <string name="sync_settings_summary">Unità, valuta, tema, totali dei costi, tariffa di rimborso, finestre dei promemoria, schede nascoste, schede della dashboard e veicolo predefinito</string>
-    <string name="sync_settings_unsupported">Questo server non sincronizza ancora le impostazioni. Aggiorna Garage Server.</string>
+    <string name="sync_settings_unsupported">Questo server non sincronizza ancora le impostazioni. Aggiorna Vectura Garage Server.</string>
     <string name="sync_now">Sincronizza ora</string>
     <string name="sync_status_never">Mai sincronizzato</string>
     <string name="sync_status_running">Sincronizzazione…</string>

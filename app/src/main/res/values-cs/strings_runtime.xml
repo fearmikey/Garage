@@ -72,9 +72,9 @@
     <string name="backup_error_local_unknown">Neznámá chyba při zápisu zálohy do místní složky.</string>
     <string name="backup_error_open_file">Vybraný soubor zálohy nelze otevřít.</string>
     <string name="backup_error_invalid_entry">Soubor zálohy obsahuje neplatnou položku: %1$s</string>
-    <string name="backup_error_missing_db">Tento soubor nevypadá jako záloha Garage (chybí databáze).</string>
-    <string name="backup_error_unreadable_db">Tento soubor nevypadá jako platná záloha Garage (nečitelná databáze).</string>
-    <string name="backup_error_newer_version">Tato záloha byla vytvořena novější verzí Garage a zde ji nelze obnovit. Aktualizujte aplikaci a zkuste zálohu obnovit znovu.</string>
+    <string name="backup_error_missing_db">Tento soubor nevypadá jako záloha Vectura Garage (chybí databáze).</string>
+    <string name="backup_error_unreadable_db">Tento soubor nevypadá jako platná záloha Vectura Garage (nečitelná databáze).</string>
+    <string name="backup_error_newer_version">Tato záloha byla vytvořena novější verzí Vectura Garage a zde ji nelze obnovit. Aktualizujte aplikaci a zkuste zálohu obnovit znovu.</string>
     <string name="backup_error_import_unknown">Neznámá chyba při importu zálohy.</string>
 
     <!-- WebDAV / LubeLogger -->

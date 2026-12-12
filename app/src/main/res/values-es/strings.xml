@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Predeterminado del sistema</string>
@@ -20,7 +20,7 @@
     <string name="language_selection">Idioma</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Bienvenido a Garage</string>
+    <string name="startup_welcome_title">Bienvenido a Vectura Garage</string>
     <string name="startup_measurement_system_title">Sistema de medida</string>
     <string name="startup_measurement_system_subtitle">Elige cómo se muestran las distancias, volumen de combustible y consumo.</string>
     <string name="startup_metric_title">Sistema métrico</string>
@@ -44,7 +44,7 @@
     <string name="startup_permission_granted">Permiso concedido</string>
     <string name="startup_grant_permission">Conceder permiso</string>
     <string name="startup_support_title">Apoyar el desarrollo</string>
-    <string name="startup_support_subtitle">Garage es software libre y de código abierto. Si te resulta útil, ¡considera apoyar el desarrollo!</string>
+    <string name="startup_support_subtitle">Vectura Garage es software libre y de código abierto. Si te resulta útil, ¡considera apoyar el desarrollo!</string>
     <string name="startup_buy_coffee_title">Invítame un café</string>
     <string name="startup_buy_coffee_button">Apoyar en Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Habilitar enlaces de afiliados</string>
@@ -216,7 +216,7 @@
     <string name="obd_clear_codes_confirm_title">¿Borrar códigos de error?</string>
     <string name="obd_clear_codes_confirm_message">Para obtener los mejores resultados, apaga el motor pero deja el contacto encendido.\n\nEsto apaga la luz de fallo de motor y reinicia los monitores de emisiones.</string>
     <string name="obd_permission_title">Permiso de Bluetooth necesario</string>
-    <string name="obd_permission_message">Garage necesita permiso de Bluetooth para comunicarse con tu adaptador OBD2. Ningún dato sale de tu dispositivo.</string>
+    <string name="obd_permission_message">Vectura Garage necesita permiso de Bluetooth para comunicarse con tu adaptador OBD2. Ningún dato sale de tu dispositivo.</string>
     <string name="obd_permission_action">Conceder permiso</string>
     <string name="obd_no_adapter_title">Ningún adaptador OBD2 seleccionado</string>
     <string name="obd_no_adapter_message">Conecta un adaptador Bluetooth OBD2 en el puerto de diagnóstico de tu vehículo y emparéjalo con tu teléfono.\n\nLee y borra códigos de error, comprueba emisiones y observa datos en tiempo real.</string>
@@ -291,14 +291,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Olvidar adaptador</string>
-    <string name="obd_picker_classic_permission_hint">Garage necesita permiso de Bluetooth para listar tus adaptadores emparejados.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage necesita permiso de Bluetooth para listar tus adaptadores emparejados.</string>
     <string name="obd_picker_allow_bluetooth">Permitir acceso a Bluetooth</string>
     <string name="obd_picker_classic_empty">No se encontraron dispositivos Bluetooth emparejados. Conecta tu adaptador OBD2, enciende el contacto y emparéjalo en los ajustes del teléfono (PIN suele ser 1234 o 0000).</string>
     <string name="obd_picker_classic_hint">Elige el adaptador conectado. Los adaptadores OBD2 más probables aparecen primero.</string>
     <string name="obd_picker_pair_new">Emparejar nuevo dispositivo</string>
     <string name="obd_picker_refresh_list">Actualizar lista</string>
     <string name="obd_picker_ble_hint">Los adaptadores Bluetooth LE no necesitan emparejamiento. Conéctalo, enciende el contacto y escanea.</string>
-    <string name="obd_picker_ble_location_hint">En Android 11 y versiones anteriores, el escaneo necesita el permiso de ubicación y la ubicación activada. Garage solo lo usa para encontrar adaptadores.</string>
+    <string name="obd_picker_ble_location_hint">En Android 11 y versiones anteriores, el escaneo necesita el permiso de ubicación y la ubicación activada. Vectura Garage solo lo usa para encontrar adaptadores.</string>
     <string name="obd_picker_ble_empty">Aún no se encontraron dispositivos Bluetooth LE.</string>
     <string name="obd_picker_scanning">Buscando…</string>
     <string name="obd_picker_scan_for_adapters">Buscar adaptadores</string>

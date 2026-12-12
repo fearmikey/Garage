@@ -1,4 +1,9 @@
-# Garage - Guidelines for AI Agents & Developers
+# Vectura Garage - Guidelines for AI Agents & Developers
+
+## PRODUCT NAME
+* The app is **Vectura Garage** (companion server: **Vectura Garage Server**). Use that name in UI text, `app_name`, the fastlane title, docs, and release titles.
+* **Launcher label split (owner decision):** `<application android:label="@string/app_name">` is "Vectura Garage" (app info, system settings, title bar). The launcher activity (`MainActivity`) and the widget receivers use `@string/launcher_name` = "Garage" (untranslatable) so the home-screen icon and widget picker stay short. Quick Settings tile and widget labels never get "Vectura".
+* Identifiers keep the old name: package `com.fearmikey.garage`, class names, `Theme.Garage`, `X-Garage-*` headers, LubeLogger "Garage ..." extra fields, `appearance.json` `"app": "Garage"`, `garage-backup.zip`, and GitHub URLs.
 
 ## AGENT WORKFLOW & CODE MAP (.agent_manifest.json)
 
@@ -14,7 +19,7 @@ At the end of each session, if any files, features, data flows, or package struc
 ## CRITICAL ARCHITECTURAL CONSTRAINTS
 
 ### 1. STRICT 100% FOSS POLICY (F-DROID COMPLIANCE)
-* **Zero Proprietary SDKs:** Garage is strictly Free and Open Source Software (FOSS), targeted for distribution on F-Droid and other open-source Android repositories.
+* **Zero Proprietary SDKs:** Vectura Garage is strictly Free and Open Source Software (FOSS), targeted for distribution on F-Droid and other open-source Android repositories.
 * **FORBIDDEN DEPENDENCIES:**
   * **NO** Google Play Services (`com.google.android.gms:*`)
   * **NO** Google Mobile Ads / AdMob (`com.google.android.gms:play-services-ads`)
@@ -61,7 +66,7 @@ The user saying "do a release" or "new release build" approves committing, taggi
 7. `git push origin master && git push origin vX.Y.Z`
 8. Run `scripts/build-release.sh vX.Y.Z` in the background (about 5-10 min). It clones the pushed tag from GitHub into a temp dir, runs `git clean -dffx`, builds with `./gradlew --no-daemon assembleRelease` using Android Studio's JBR, signs with `apksigner`, and writes `dist/vX.Y.Z/app-release.apk`.
 9. Check the printed `Certificate SHA-256`: it must equal `AllowedAPKSigningKeys`. The script deletes the APK and fails if it doesn't. Stop if anything differs.
-10. Create the GitHub release: write the version's CHANGELOG section to a temp file, then run `gh release create vX.Y.Z dist/vX.Y.Z/app-release.apk --title "Garage X.Y.Z" --notes-file <file>`. If `gh` is unavailable, ask the user to upload `app-release.apk` in the browser, keeping that exact file name.
+10. Create the GitHub release: write the version's CHANGELOG section to a temp file, then run `gh release create vX.Y.Z dist/vX.Y.Z/app-release.apk --title "Vectura Garage X.Y.Z" --notes-file <file>`. If `gh` is unavailable, ask the user to upload `app-release.apk` in the browser, keeping that exact file name.
 11. F-Droid follow-up: **none.** The checkupdates bot picks up the tag. Don't open version-bump MRs or edit fdroiddata.
 
 ### Signing secrets

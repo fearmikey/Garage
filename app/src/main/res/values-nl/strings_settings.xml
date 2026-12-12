@@ -22,7 +22,7 @@
     <string name="settings_header_data">Gegevens &amp; synchronisatie</string>
     <string name="settings_data_summary">Back-ups exporteren/importeren, lokale auto-back-up, WebDAV-cloudsync, LubeLogger, gegevens wissen</string>
     <string name="settings_header_app_info">App-informatie</string>
-    <string name="settings_about_title">Over Garage</string>
+    <string name="settings_about_title">Over Vectura Garage</string>
     <string name="settings_version">Versie %1$s</string>
     <string name="settings_version_full">Versie %1$s (%2$d)</string>
     <string name="settings_license">Licentie</string>
@@ -57,7 +57,7 @@
     <string name="settings_password_unchanged">Wachtwoord (ongewijzigd)</string>
     <string name="settings_test_connection">Verbinding testen</string>
     <string name="settings_local_backup_title">Auto-back-up naar lokale map</string>
-    <string name="settings_local_backup_description">Slaat automatisch een back-up (garage-backup.zip) op in een map op je telefoon wanneer je iets wijzigt in Garage. Je kunt deze map synchroniseren met een cloudopslag-app naar keuze.</string>
+    <string name="settings_local_backup_description">Slaat automatisch een back-up (garage-backup.zip) op in een map op je telefoon wanneer je iets wijzigt in Vectura Garage. Je kunt deze map synchroniseren met een cloudopslag-app naar keuze.</string>
     <string name="settings_backup_folder_label">Back-upmap:</string>
     <string name="settings_select_folder">Map kiezen</string>
     <string name="settings_change_folder">Map wijzigen</string>
@@ -72,7 +72,7 @@
     </plurals>
     <string name="settings_doc_window_title">Meldingstermijn voor vervallende documenten</string>
     <string name="settings_select_accent">Accentkleur kiezen</string>
-    <string name="palette_garage_blue">Garage-blauw</string>
+    <string name="palette_garage_blue">Vectura-blauw</string>
     <string name="palette_racing_red">Racerood</string>
     <string name="palette_racing_green">Racegroen</string>
     <string name="palette_tuner_amber">Tuner-amber</string>
@@ -134,7 +134,7 @@
     <string name="reminders_header_push">Pushmeldingen</string>
     <string name="reminders_permission_title">Meldingsrecht</string>
     <string name="reminders_permission_granted">Verleend — herinneringen en vervalmeldingen kunnen worden bezorgd.</string>
-    <string name="reminders_permission_denied">Niet verleend — tik om Garage meldingen te laten sturen.</string>
+    <string name="reminders_permission_denied">Niet verleend — tik om Vectura Garage meldingen te laten sturen.</string>
     <string name="reminders_test_title">Testmelding sturen</string>
     <string name="reminders_test_summary">Stuur een voorbeeldmelding om te controleren of pushmeldingen werken.</string>
     <string name="reminders_overdue_repeat_title">Herinner me aan achterstallige items</string>
@@ -176,14 +176,14 @@
     <string name="backup_clear">Alle gegevens wissen</string>
     <string name="backup_clear_summary">Alle voertuigen, records, herinneringen en foto\'s definitief verwijderen.</string>
     <string name="backup_clear_title">Alle gegevens wissen?</string>
-    <string name="backup_clear_message">Hiermee worden alle voertuigen, onderhoudsrecords, herinneringen en foto\'s in Garage definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="backup_clear_message">Hiermee worden alle voertuigen, onderhoudsrecords, herinneringen en foto\'s in Vectura Garage definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="backup_clear_confirm">Alles verwijderen</string>
     <string name="backup_restart_title">Herstart vereist</string>
-    <string name="backup_restart_message">Je gegevens zijn hersteld. Garage moet opnieuw opstarten om ze te laden.</string>
+    <string name="backup_restart_message">Je gegevens zijn hersteld. Vectura Garage moet opnieuw opstarten om ze te laden.</string>
     <string name="backup_restart_now">Nu herstarten</string>
 
     <string name="ll_config_title">LubeLogger-verbinding</string>
-    <string name="ll_config_description">Verbind Garage met je zelf gehoste LubeLogger-installatie om records automatisch te synchroniseren.</string>
+    <string name="ll_config_description">Verbind Vectura Garage met je zelf gehoste LubeLogger-installatie om records automatisch te synchroniseren.</string>
     <string name="ll_server_units">Eenheden van LubeLogger-server</string>
     <string name="ll_units_imperial">Imperiaal (mi/gal)</string>
     <string name="ll_units_metric">Metrisch (km/L)</string>
@@ -204,7 +204,7 @@
     <string name="msg_ll_sync_done">LubeLogger-synchronisatie voltooid.</string>
     <string name="msg_ll_sync_failed">LubeLogger-synchronisatie mislukt: %1$s</string>
     <string name="msg_test_sent">Testmelding verstuurd.</string>
-    <string name="msg_notifications_disabled">Meldingen zijn uitgeschakeld voor Garage. Schakel ze in om testmeldingen en herinneringen te ontvangen.</string>
+    <string name="msg_notifications_disabled">Meldingen zijn uitgeschakeld voor Vectura Garage. Schakel ze in om testmeldingen en herinneringen te ontvangen.</string>
     <string name="msg_ble_scan_failed">Bluetooth LE-scan mislukt. Controleer of Bluetooth aan staat.</string>
     <string name="msg_export_ok">Back-up geëxporteerd.</string>
     <string name="msg_export_failed">Exporteren mislukt: %1$s</string>

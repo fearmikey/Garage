@@ -29,7 +29,7 @@ class AppearanceExportTest {
         assertEquals("1.2.3", o["appVersion"].asString)
         assertEquals(1_700_000_000_000, o["generatedAt"].asLong)
         assertEquals("default", o["paletteId"].asString)
-        assertEquals("Garage Blue", o["paletteName"].asString)
+        assertEquals("Vectura Blue", o["paletteName"].asString)
         assertFalse(o["dynamicColor"].asBoolean)
         assertFalse(o["dynamicColorActive"].asBoolean)
         assertTrue(o["vehicleTheming"].asBoolean)
@@ -75,6 +75,6 @@ class AppearanceExportTest {
     @Test
     fun `unknown palette ids are reported as the palette actually used`() {
         val o = JsonParser.parseString(AppearanceExport.toJson(input().copy(paletteId = "gone"), "", 0)).asJsonObject
-        assertEquals("Garage Blue", o["paletteName"].asString)
+        assertEquals("Vectura Blue", o["paletteName"].asString)
     }
 }

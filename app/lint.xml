@@ -6,7 +6,7 @@
         <ignore path="src/main/res/drawable/brand_*.xml" />
     </issue>
 
-    <!-- "Garage" is the app's name (not Spanish "garaje"), "Seit dem letzten Scan" is correct German,
+    <!-- "Garage" (in "Vectura Garage") is the app's name (not Spanish "garaje"), "Seit dem letzten Scan" is correct German,
          and "ABC1D23" is an example licence plate. -->
     <issue id="Typos">
         <ignore regexp="&quot;Garage&quot;" />

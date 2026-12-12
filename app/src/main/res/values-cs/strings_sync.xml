@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Synchronizace s Garage Server</string>
-    <string name="sync_entry_summary">Obousměrná synchronizace s vlastním serverem Garage Server</string>
-    <string name="sync_intro">Garage dál funguje offline. Po připojení se sloučí změny z tohoto telefonu, ostatních zařízení a webu Garage Server. Pokud dvě zařízení změní stejný záznam, vyhraje nejnovější úprava a druhá verze zůstane v protokolu konfliktů.</string>
+    <string name="sync_entry_title">Synchronizace s Vectura Garage Server</string>
+    <string name="sync_entry_summary">Obousměrná synchronizace s vlastním serverem Vectura Garage Server</string>
+    <string name="sync_intro">Vectura Garage dál funguje offline. Po připojení se sloučí změny z tohoto telefonu, ostatních zařízení a webu Vectura Garage Server. Pokud dvě zařízení změní stejný záznam, vyhraje nejnovější úprava a druhá verze zůstane v protokolu konfliktů.</string>
     <string name="sync_server_url">Adresa serveru</string>
     <string name="sync_username">Uživatelské jméno</string>
     <string name="sync_app_password">Heslo aplikace</string>
     <string name="sync_device_name">Název zařízení</string>
     <string name="sync_test">Otestovat připojení</string>
-    <string name="sync_test_ok">Připojeno ke Garage Server</string>
+    <string name="sync_test_ok">Připojeno k Vectura Garage Server</string>
     <string name="sync_saved">Uloženo</string>
     <string name="sync_http_warning">Používejte HTTPS, pokud server není v domácí síti nebo v Tailscale.</string>
     <string name="sync_enable">Synchronizovat automaticky</string>
     <string name="sync_enable_summary">Krátce po každé změně, každých 15 minut a při spuštění aplikace</string>
     <string name="sync_settings">Synchronizovat nastavení</string>
     <string name="sync_settings_summary">Jednotky, měna, motiv, celkové náklady, sazba náhrady, okna připomínek, skryté karty, karty přehledu a výchozí vozidlo</string>
-    <string name="sync_settings_unsupported">Tento server zatím nastavení nesynchronizuje. Aktualizujte Garage Server.</string>
+    <string name="sync_settings_unsupported">Tento server zatím nastavení nesynchronizuje. Aktualizujte Vectura Garage Server.</string>
     <string name="sync_now">Synchronizovat nyní</string>
     <string name="sync_status_never">Zatím nesynchronizováno</string>
     <string name="sync_status_running">Synchronizace…</string>

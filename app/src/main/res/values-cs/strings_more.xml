@@ -72,7 +72,7 @@
     <string name="trip_empty">Zatím žádné zaznamenané jízdy.\nPřidejte jízdu klepnutím na „Spustit jízdu s GPS“ nebo na tlačítko +.</string>
     <string name="trip_deduction">Odpočet: %1$s</string>
     <string name="trip_start_gps">Spustit jízdu s GPS</string>
-    <string name="trip_precise_location_required">Záznam jízd přes GPS vyžaduje přesnou polohu. V nastavení aplikace Garage zapněte „Používat přesnou polohu“.</string>
+    <string name="trip_precise_location_required">Záznam jízd přes GPS vyžaduje přesnou polohu. V nastavení aplikace Vectura Garage zapněte „Používat přesnou polohu“.</string>
     <string name="trip_paused">Jízda pozastavena</string>
     <string name="trip_tracking">Sledování jízdy…</string>
     <string name="trip_resume">Pokračovat</string>

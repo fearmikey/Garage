@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Системный по умолчанию</string>
@@ -20,7 +20,7 @@
     <string name="language_selection">Язык</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Добро пожаловать в Garage</string>
+    <string name="startup_welcome_title">Добро пожаловать в Vectura Garage</string>
     <string name="startup_measurement_system_title">Система измерения</string>
     <string name="startup_measurement_system_subtitle">Выберите способ отображения расстояния, объема топлива и расхода.</string>
     <string name="startup_metric_title">Метрическая система</string>
@@ -44,7 +44,7 @@
     <string name="startup_permission_granted">Разрешение предоставлено</string>
     <string name="startup_grant_permission">Предоставить разрешение</string>
     <string name="startup_support_title">Поддержать разработку</string>
-    <string name="startup_support_subtitle">Garage — бесплатное приложение с открытым исходным кодом. Если оно вам полезно, поддержайте проект!</string>
+    <string name="startup_support_subtitle">Vectura Garage — бесплатное приложение с открытым исходным кодом. Если оно вам полезно, поддержайте проект!</string>
     <string name="startup_buy_coffee_title">Угостить кофе</string>
     <string name="startup_buy_coffee_button">Поддержать на Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Включить партнерские ссылки</string>
@@ -216,7 +216,7 @@
     <string name="obd_clear_codes_confirm_title">Сбросить коды ошибок?</string>
     <string name="obd_clear_codes_confirm_message">Для лучших результатов заглушите двигатель, но оставьте зажигание включенным.\n\nЭто погасит индикатор Check Engine и сбросит мониторы готовности.</string>
     <string name="obd_permission_title">Требуется разрешение Bluetooth</string>
-    <string name="obd_permission_message">Garage требуется разрешение Bluetooth для связи с OBD2-адаптером. Данные не покидают ваше устройство.</string>
+    <string name="obd_permission_message">Vectura Garage требуется разрешение Bluetooth для связи с OBD2-адаптером. Данные не покидают ваше устройство.</string>
     <string name="obd_permission_action">Предоставить разрешение</string>
     <string name="obd_no_adapter_title">OBD2-адаптер не выбран</string>
     <string name="obd_no_adapter_message">Подключите Bluetooth OBD2-адаптер к диагностическому разъему автомобиля и выполните сопряжение с телефоном.\n\nЧитайте и сбрасывайте ошибки, проверяйте готовность систем и смотрите параметры в реальном времени.</string>
@@ -293,14 +293,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Забыть адаптер</string>
-    <string name="obd_picker_classic_permission_hint">Garage требуется разрешение Bluetooth для отображения сопряженных адаптеров.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage требуется разрешение Bluetooth для отображения сопряженных адаптеров.</string>
     <string name="obd_picker_allow_bluetooth">Разрешить доступ к Bluetooth</string>
     <string name="obd_picker_classic_empty">Сопряженных Bluetooth-устройств не найдено. Вставьте OBD2-адаптер, включите зажигание и выполните сопряжение в настройках Bluetooth телефона (PIN обычно 1234 или 0000).</string>
     <string name="obd_picker_classic_hint">Выберите подключенный адаптер. Наиболее вероятные OBD2-адаптеры находятся вверху.</string>
     <string name="obd_picker_pair_new">Сопрячь новое устройство</string>
     <string name="obd_picker_refresh_list">Обновить список</string>
     <string name="obd_picker_ble_hint">Адаптеры Bluetooth LE не требуют сопряжения. Вставьте адаптер, включите зажигание и сканируйте.</string>
-    <string name="obd_picker_ble_location_hint">На Android 11 и более ранних версиях для сканирования нужны разрешение на доступ к геолокации и включённая геолокация. Garage использует это только для поиска адаптеров.</string>
+    <string name="obd_picker_ble_location_hint">На Android 11 и более ранних версиях для сканирования нужны разрешение на доступ к геолокации и включённая геолокация. Vectura Garage использует это только для поиска адаптеров.</string>
     <string name="obd_picker_ble_empty">Устройства Bluetooth LE пока не найдены.</string>
     <string name="obd_picker_scanning">Поиск…</string>
     <string name="obd_picker_scan_for_adapters">Искать адаптеры</string>

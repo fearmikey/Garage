@@ -111,7 +111,7 @@ class GarageSyncRepository @Inject constructor(
     suspend fun syncNow(firstSyncChoice: FirstSyncChoice? = null, background: Boolean = false): GarageSyncResult = withContext(Dispatchers.IO) {
         mutex.withLock {
             val s = preferences.current()
-            if (!s.enabled || !s.configured) return@withLock GarageSyncResult.Failure("Garage Server sync is not set up.", retryable = false)
+            if (!s.enabled || !s.configured) return@withLock GarageSyncResult.Failure("Vectura Garage Server sync is not set up.", retryable = false)
             if (background && s.firstSyncChoicePending && engine.cursor() == null) return@withLock GarageSyncResult.FirstSyncChoiceNeeded(0)
             if (engine.consumeClearedFlag()) {
                 // "Delete all data" wiped this phone; syncing now would pull everything back.
@@ -137,10 +137,10 @@ class GarageSyncRepository @Inject constructor(
             when (result) {
                 is GarageSyncResult.Failure -> preferences.recordFailure(result.message)
                 is GarageSyncResult.DeletesNeedConfirmation -> preferences.recordFailure(
-                    "${result.deletes} deletions are waiting. Confirm them in Garage Server sync settings.",
+                    "${result.deletes} deletions are waiting. Confirm them in Vectura Garage Server sync settings.",
                 )
                 is GarageSyncResult.FirstSyncChoiceNeeded -> preferences.recordFailure(
-                    "This phone and the server both have data. Choose how to combine them in Garage Server sync settings.",
+                    "This phone and the server both have data. Choose how to combine them in Vectura Garage Server sync settings.",
                 )
                 is GarageSyncResult.Success -> Unit
             }
@@ -294,19 +294,19 @@ class GarageSyncRepository @Inject constructor(
     }
 
     private fun compatibilityProblem(info: ServerInfo): String? = when {
-        info.minApiVersion > CLIENT_API_VERSION -> "This Garage Server (${info.serverVersion}) needs a newer Garage app. Update the app."
-        info.apiVersion < CLIENT_API_VERSION -> "This Garage Server (${info.serverVersion}) is too old for this app. Update the server."
+        info.minApiVersion > CLIENT_API_VERSION -> "This Vectura Garage Server (${info.serverVersion}) needs a newer Vectura Garage app. Update the app."
+        info.apiVersion < CLIENT_API_VERSION -> "This Vectura Garage Server (${info.serverVersion}) is too old for this app. Update the server."
         else -> null
     }
 
     private fun failure(e: Throwable): GarageSyncResult.Failure = when (e) {
         is SyncHttpException -> when (e.code) {
-            401, 403 -> GarageSyncResult.Failure("Garage Server rejected the username or app password (HTTP ${e.code}).", retryable = false)
-            404 -> GarageSyncResult.Failure("No Garage Server sync API at this address (HTTP 404). Check the URL and update the server.", retryable = false)
+            401, 403 -> GarageSyncResult.Failure("Vectura Garage Server rejected the username or app password (HTTP ${e.code}).", retryable = false)
+            404 -> GarageSyncResult.Failure("No Vectura Garage Server sync API at this address (HTTP 404). Check the URL and update the server.", retryable = false)
             // Nothing is lost (the changes stay queued), but sync can't go on until the limit is raised.
             413 -> GarageSyncResult.Failure("A photo or PDF is larger than the server accepts (HTTP 413). Raise the upload limit of the server or its reverse proxy.", retryable = true)
             429 -> GarageSyncResult.Failure("Too many failed sign-ins. Try again later.", retryable = true)
-            else -> GarageSyncResult.Failure("Garage Server error (HTTP ${e.code}).", retryable = true)
+            else -> GarageSyncResult.Failure("Vectura Garage Server error (HTTP ${e.code}).", retryable = true)
         }
         is UnknownHostException -> GarageSyncResult.Failure("Server not found. Check the URL and your connection.", retryable = true)
         is ConnectException -> GarageSyncResult.Failure("Can't reach the server.", retryable = true)

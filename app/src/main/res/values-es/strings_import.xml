@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Importar desde otras apps</string>
     <string name="import_entry_summary">Repostajes y gastos de mantenimiento de Spritmonitor, Fuelly, Fuelio o cualquier CSV</string>
-    <string name="import_intro">Elige una exportación CSV de otra app. Garage reconoce las exportaciones de Spritmonitor (repostajes y gastos), las de Fuelly y las copias CSV de Fuelio; en cualquier otro CSV asignas tú las columnas. Los registros se añaden al vehículo que elijas; no se borra nada y se omiten los que ya están en Garage.</string>
+    <string name="import_intro">Elige una exportación CSV de otra app. Vectura Garage reconoce las exportaciones de Spritmonitor (repostajes y gastos), las de Fuelly y las copias CSV de Fuelio; en cualquier otro CSV asignas tú las columnas. Los registros se añaden al vehículo que elijas; no se borra nada y se omiten los que ya están en Vectura Garage.</string>
     <string name="import_choose_file">Elegir archivo</string>
     <string name="import_file">Archivo: %1$s</string>
     <string name="import_detected">Formato: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Vista previa</string>
     <string name="import_preview_fuel">Repostajes a añadir: %1$d</string>
     <string name="import_preview_maintenance">Mantenimientos a añadir: %1$d</string>
-    <string name="import_preview_duplicates">Ya en Garage (omitidos): %1$d</string>
+    <string name="import_preview_duplicates">Ya en Vectura Garage (omitidos): %1$d</string>
     <string name="import_preview_other_costs">Otros gastos omitidos: %1$d</string>
     <string name="import_preview_skipped">Filas ilegibles o sin combustible omitidas: %1$d</string>
     <string name="import_preview_range">Fechas: %1$s – %2$s</string>

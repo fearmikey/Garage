@@ -19,7 +19,7 @@
     <string name="settings_header_data">数据与同步</string>
     <string name="settings_data_summary">导出/导入备份、本地自动备份、WebDAV 云同步、LubeLogger、清除数据</string>
     <string name="settings_header_app_info">应用信息</string>
-    <string name="settings_about_title">关于 Garage</string>
+    <string name="settings_about_title">关于 Vectura Garage</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_version_full">版本 %1$s（%2$d）</string>
     <string name="settings_license">许可证</string>
@@ -55,7 +55,7 @@
     <string name="settings_password_unchanged">密码（未更改）</string>
     <string name="settings_test_connection">测试连接</string>
     <string name="settings_local_backup_title">本地文件夹自动备份</string>
-    <string name="settings_local_backup_description">每当 Garage 中有更改时，自动将备份压缩包 (garage-backup.zip) 保存到手机上的某个文件夹。您可以使用自定义或第三方云存储应用同步此文件夹。</string>
+    <string name="settings_local_backup_description">每当 Vectura Garage 中有更改时，自动将备份压缩包 (garage-backup.zip) 保存到手机上的某个文件夹。您可以使用自定义或第三方云存储应用同步此文件夹。</string>
     <string name="settings_backup_folder_label">备份文件夹：</string>
     <string name="settings_select_folder">选择文件夹</string>
     <string name="settings_change_folder">更改文件夹</string>
@@ -134,7 +134,7 @@
     <string name="reminders_header_push">推送通知</string>
     <string name="reminders_permission_title">通知权限</string>
     <string name="reminders_permission_granted">已授予 — 可以发送提醒和到期通知。</string>
-    <string name="reminders_permission_denied">未授予 — 点按以允许 Garage 发送通知。</string>
+    <string name="reminders_permission_denied">未授予 — 点按以允许 Vectura Garage 发送通知。</string>
     <string name="reminders_test_title">发送测试通知</string>
     <string name="reminders_test_summary">发送一条示例通知，以验证推送通知是否正常工作。</string>
     <string name="reminders_overdue_repeat_title">提醒我逾期项目</string>
@@ -178,15 +178,15 @@
     <string name="backup_clear">清除所有数据</string>
     <string name="backup_clear_summary">永久删除所有车辆、记录、提醒和照片。</string>
     <string name="backup_clear_title">清除所有数据？</string>
-    <string name="backup_clear_message">这将永久删除 Garage 中存储的所有车辆、保养记录、提醒和照片。此操作无法撤销。</string>
+    <string name="backup_clear_message">这将永久删除 Vectura Garage 中存储的所有车辆、保养记录、提醒和照片。此操作无法撤销。</string>
     <string name="backup_clear_confirm">全部删除</string>
     <string name="backup_restart_title">需要重启</string>
-    <string name="backup_restart_message">您的数据已恢复。Garage 需要重启才能加载数据。</string>
+    <string name="backup_restart_message">您的数据已恢复。Vectura Garage 需要重启才能加载数据。</string>
     <string name="backup_restart_now">立即重启</string>
 
     <!-- Settings: LubeLogger -->
     <string name="ll_config_title">LubeLogger 连接</string>
-    <string name="ll_config_description">将 Garage 连接到您自托管的 LubeLogger 实例，自动同步记录。</string>
+    <string name="ll_config_description">将 Vectura Garage 连接到您自托管的 LubeLogger 实例，自动同步记录。</string>
     <string name="ll_server_units">LubeLogger 服务器单位</string>
     <string name="ll_units_imperial">英制 (mi/gal)</string>
     <string name="ll_units_metric">公制 (km/L)</string>
@@ -207,7 +207,7 @@
     <string name="msg_ll_sync_done">LubeLogger 同步完成。</string>
     <string name="msg_ll_sync_failed">LubeLogger 同步失败：%1$s</string>
     <string name="msg_test_sent">测试通知已发送。</string>
-    <string name="msg_notifications_disabled">Garage 的通知已被关闭。请开启通知以接收测试通知和提醒。</string>
+    <string name="msg_notifications_disabled">Vectura Garage 的通知已被关闭。请开启通知以接收测试通知和提醒。</string>
     <string name="msg_ble_scan_failed">低功耗蓝牙扫描失败。请确认蓝牙已开启。</string>
     <string name="msg_export_ok">备份导出成功。</string>
     <string name="msg_export_failed">导出失败：%1$s</string>

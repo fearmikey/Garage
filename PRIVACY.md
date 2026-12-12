@@ -1,14 +1,14 @@
 # Privacy Policy
 
-**Last Updated: September 19, 2026**
+**Last Updated: December 12, 2026**
 
 ## 1. Introduction
-Garage ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains our practices regarding the collection, use, and disclosure of information when you use the Garage Android application.
+Vectura Garage ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains our practices regarding the collection, use, and disclosure of information when you use the Vectura Garage Android application.
 
 ## 2. Data Collection and Usage
 **We do not collect, transmit, or store your personal data.**
 
-Garage is designed as an offline-first, privacy-respecting application. All data you enter into the application—including vehicle details, maintenance logs, fuel records, and any other personal information—is stored locally on your device using a local SQLite database (Room).
+Vectura Garage is designed as an offline-first, privacy-respecting application. All data you enter into the application—including vehicle details, maintenance logs, fuel records, and any other personal information—is stored locally on your device using a local SQLite database (Room).
 
 ### Camera Permission
 The app requests access to your device's camera strictly for the purpose of scanning Vehicle Identification Numbers (VINs) and taking photos of your vehicles. All image processing (such as text recognition for VIN scanning) is performed on-device. Images and extracted text are stored locally on your device and are never transmitted to any external servers.

@@ -2,7 +2,7 @@
 <resources>
     <!-- Seller report PDF body (drawn in MaintenanceExportScreen.generatePdf). Long text is ellipsized
          to fit fixed-width columns, so keep table headers and labels short. -->
-    <string name="pdf_footer">Garage — Vehicle Service &amp; History Book</string>
+    <string name="pdf_footer">Vectura Garage — Vehicle Service &amp; History Book</string>
     <string name="pdf_page_of">Page %1$d of %2$d</string>
     <!-- %1$s: vehicle, e.g. "2023 Toyota Tacoma SR5" -->
     <string name="pdf_header_continued_title">VEHICLE SERVICE &amp; HISTORY BOOK — %1$s</string>

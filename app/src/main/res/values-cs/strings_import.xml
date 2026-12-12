@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Import z jiných aplikací</string>
     <string name="import_entry_summary">Záznamy o tankování a nákladech na servis ze Spritmonitoru, Fuelly, Fuelio nebo libovolného souboru CSV</string>
-    <string name="import_intro">Vyberte export CSV z jiné aplikace. Garage rozpozná exporty tankování a nákladů ze Spritmonitoru, exporty z Fuelly a zálohy CSV z Fuelio a u jakéhokoli jiného záznamu tankování ve formátu CSV vám umožní přiřadit sloupce. Záznamy se přidají k vybranému vozidlu; nic se nesmaže a položky, které už v Garage jsou, se přeskočí.</string>
+    <string name="import_intro">Vyberte export CSV z jiné aplikace. Vectura Garage rozpozná exporty tankování a nákladů ze Spritmonitoru, exporty z Fuelly a zálohy CSV z Fuelio a u jakéhokoli jiného záznamu tankování ve formátu CSV vám umožní přiřadit sloupce. Záznamy se přidají k vybranému vozidlu; nic se nesmaže a položky, které už ve Vectura Garage jsou, se přeskočí.</string>
     <string name="import_choose_file">Vybrat soubor</string>
     <string name="import_file">Soubor: %1$s</string>
     <string name="import_detected">Formát: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Náhled</string>
     <string name="import_preview_fuel">Tankování k přidání: %1$d</string>
     <string name="import_preview_maintenance">Servisní záznamy k přidání: %1$d</string>
-    <string name="import_preview_duplicates">Už v Garage (přeskočeno): %1$d</string>
+    <string name="import_preview_duplicates">Už ve Vectura Garage (přeskočeno): %1$d</string>
     <string name="import_preview_other_costs">Vynechané ostatní náklady: %1$d</string>
     <string name="import_preview_skipped">Přeskočené nečitelné řádky nebo řádky bez paliva: %1$d</string>
     <string name="import_preview_range">Data: %1$s – %2$s</string>

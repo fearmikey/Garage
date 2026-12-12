@@ -22,7 +22,7 @@
     <string name="settings_header_data">Daten &amp; Synchronisierung</string>
     <string name="settings_data_summary">Sicherungen exportieren/importieren, lokale Auto-Sicherung, WebDAV-Cloud-Sync, LubeLogger, Daten löschen</string>
     <string name="settings_header_app_info">App-Informationen</string>
-    <string name="settings_about_title">Über Garage</string>
+    <string name="settings_about_title">Über Vectura Garage</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_version_full">Version %1$s (%2$d)</string>
     <string name="settings_license">Lizenz</string>
@@ -57,7 +57,7 @@
     <string name="settings_password_unchanged">Passwort (unverändert)</string>
     <string name="settings_test_connection">Verbindung testen</string>
     <string name="settings_local_backup_title">Lokale Ordner-Sicherung</string>
-    <string name="settings_local_backup_description">Speichert automatisch eine Sicherung (garage-backup.zip) in einem Ordner auf Ihrem Gerät, sobald Sie in Garage etwas ändern. Diesen Ordner können Sie mit eigenen oder Drittanbieter-Cloud-Apps synchronisieren.</string>
+    <string name="settings_local_backup_description">Speichert automatisch eine Sicherung (garage-backup.zip) in einem Ordner auf Ihrem Gerät, sobald Sie in Vectura Garage etwas ändern. Diesen Ordner können Sie mit eigenen oder Drittanbieter-Cloud-Apps synchronisieren.</string>
     <string name="settings_backup_folder_label">Sicherungsordner:</string>
     <string name="settings_select_folder">Ordner wählen</string>
     <string name="settings_change_folder">Ordner ändern</string>
@@ -72,7 +72,7 @@
     </plurals>
     <string name="settings_doc_window_title">Vorlaufzeit für Dokumentablauf</string>
     <string name="settings_select_accent">Akzentfarbe wählen</string>
-    <string name="palette_garage_blue">Garage-Blau</string>
+    <string name="palette_garage_blue">Vectura-Blau</string>
     <string name="palette_racing_red">Rennrot</string>
     <string name="palette_racing_green">Renngrün</string>
     <string name="palette_tuner_amber">Tuner-Bernstein</string>
@@ -134,7 +134,7 @@
     <string name="reminders_header_push">Push-Benachrichtigungen</string>
     <string name="reminders_permission_title">Benachrichtigungsberechtigung</string>
     <string name="reminders_permission_granted">Erteilt – Erinnerungen und Ablaufhinweise können zugestellt werden.</string>
-    <string name="reminders_permission_denied">Nicht erteilt – tippen, um Garage Benachrichtigungen zu erlauben.</string>
+    <string name="reminders_permission_denied">Nicht erteilt – tippen, um Vectura Garage Benachrichtigungen zu erlauben.</string>
     <string name="reminders_test_title">Testbenachrichtigung senden</string>
     <string name="reminders_test_summary">Eine Beispielbenachrichtigung senden, um zu prüfen, ob Push-Benachrichtigungen funktionieren.</string>
     <string name="reminders_overdue_repeat_title">An überfällige Einträge erinnern</string>
@@ -176,14 +176,14 @@
     <string name="backup_clear">Alle Daten löschen</string>
     <string name="backup_clear_summary">Alle Fahrzeuge, Einträge, Erinnerungen und Fotos dauerhaft löschen.</string>
     <string name="backup_clear_title">Alle Daten löschen?</string>
-    <string name="backup_clear_message">Dadurch werden alle in Garage gespeicherten Fahrzeuge, Wartungseinträge, Erinnerungen und Fotos dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="backup_clear_message">Dadurch werden alle in Vectura Garage gespeicherten Fahrzeuge, Wartungseinträge, Erinnerungen und Fotos dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="backup_clear_confirm">Alles löschen</string>
     <string name="backup_restart_title">Neustart erforderlich</string>
-    <string name="backup_restart_message">Ihre Daten wurden wiederhergestellt. Garage muss neu starten, um sie zu laden.</string>
+    <string name="backup_restart_message">Ihre Daten wurden wiederhergestellt. Vectura Garage muss neu starten, um sie zu laden.</string>
     <string name="backup_restart_now">Jetzt neu starten</string>
 
     <string name="ll_config_title">LubeLogger-Verbindung</string>
-    <string name="ll_config_description">Verbinden Sie Garage mit Ihrer selbst gehosteten LubeLogger-Instanz, um Einträge automatisch zu synchronisieren.</string>
+    <string name="ll_config_description">Verbinden Sie Vectura Garage mit Ihrer selbst gehosteten LubeLogger-Instanz, um Einträge automatisch zu synchronisieren.</string>
     <string name="ll_server_units">Einheiten des LubeLogger-Servers</string>
     <string name="ll_units_imperial">Imperial (mi/gal)</string>
     <string name="ll_units_metric">Metrisch (km/L)</string>
@@ -204,7 +204,7 @@
     <string name="msg_ll_sync_done">LubeLogger-Synchronisierung abgeschlossen.</string>
     <string name="msg_ll_sync_failed">LubeLogger-Synchronisierung fehlgeschlagen: %1$s</string>
     <string name="msg_test_sent">Testbenachrichtigung gesendet.</string>
-    <string name="msg_notifications_disabled">Benachrichtigungen sind für Garage deaktiviert. Aktivieren Sie sie, um Testbenachrichtigungen und Erinnerungen zu erhalten.</string>
+    <string name="msg_notifications_disabled">Benachrichtigungen sind für Vectura Garage deaktiviert. Aktivieren Sie sie, um Testbenachrichtigungen und Erinnerungen zu erhalten.</string>
     <string name="msg_ble_scan_failed">Bluetooth-LE-Suche fehlgeschlagen. Stellen Sie sicher, dass Bluetooth eingeschaltet ist.</string>
     <string name="msg_export_ok">Sicherung erfolgreich exportiert.</string>
     <string name="msg_export_failed">Export fehlgeschlagen: %1$s</string>

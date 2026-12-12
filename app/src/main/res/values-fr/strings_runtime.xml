@@ -67,9 +67,9 @@
     <string name="backup_error_local_unknown">Erreur inconnue lors de l\'écriture de la sauvegarde dans le dossier local.</string>
     <string name="backup_error_open_file">Impossible d\'ouvrir le fichier de sauvegarde sélectionné.</string>
     <string name="backup_error_invalid_entry">Le fichier de sauvegarde contient une entrée non valide : %1$s</string>
-    <string name="backup_error_missing_db">Ce fichier ne semble pas être une sauvegarde Garage (base de données manquante).</string>
-    <string name="backup_error_unreadable_db">Ce fichier ne semble pas être une sauvegarde Garage valide (base de données illisible).</string>
-    <string name="backup_error_newer_version">Cette sauvegarde a été créée par une version plus récente de Garage et ne peut pas être restaurée ici. Mettez l\'application à jour, puis réessayez.</string>
+    <string name="backup_error_missing_db">Ce fichier ne semble pas être une sauvegarde Vectura Garage (base de données manquante).</string>
+    <string name="backup_error_unreadable_db">Ce fichier ne semble pas être une sauvegarde Vectura Garage valide (base de données illisible).</string>
+    <string name="backup_error_newer_version">Cette sauvegarde a été créée par une version plus récente de Vectura Garage et ne peut pas être restaurée ici. Mettez l\'application à jour, puis réessayez.</string>
     <string name="backup_error_import_unknown">Erreur inconnue lors de l\'importation de la sauvegarde.</string>
 
     <!-- WebDAV / LubeLogger -->

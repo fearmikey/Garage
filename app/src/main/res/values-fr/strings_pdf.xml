@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — Carnet d\'entretien et d\'historique</string>
+    <string name="pdf_footer">Vectura Garage — Carnet d\'entretien et d\'historique</string>
     <string name="pdf_page_of">Page %1$d sur %2$d</string>
     <string name="pdf_header_continued_title">CARNET D\'ENTRETIEN ET D\'HISTORIQUE — %1$s</string>
     <string name="pdf_continued">Suite</string>

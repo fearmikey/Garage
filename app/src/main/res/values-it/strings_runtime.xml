@@ -67,9 +67,9 @@
     <string name="backup_error_local_unknown">Errore sconosciuto durante la scrittura del backup nella cartella locale.</string>
     <string name="backup_error_open_file">Impossibile aprire il file di backup selezionato.</string>
     <string name="backup_error_invalid_entry">Il file di backup contiene una voce non valida: %1$s</string>
-    <string name="backup_error_missing_db">Questo file non sembra un backup di Garage (database mancante).</string>
-    <string name="backup_error_unreadable_db">Questo file non sembra un backup valido di Garage (database illeggibile).</string>
-    <string name="backup_error_newer_version">Questo backup è stato creato con una versione più recente di Garage e non può essere ripristinato qui. Aggiorna l\'app e riprova.</string>
+    <string name="backup_error_missing_db">Questo file non sembra un backup di Vectura Garage (database mancante).</string>
+    <string name="backup_error_unreadable_db">Questo file non sembra un backup valido di Vectura Garage (database illeggibile).</string>
+    <string name="backup_error_newer_version">Questo backup è stato creato con una versione più recente di Vectura Garage e non può essere ripristinato qui. Aggiorna l\'app e riprova.</string>
     <string name="backup_error_import_unknown">Errore sconosciuto durante l\'importazione del backup.</string>
 
     <!-- WebDAV / LubeLogger -->

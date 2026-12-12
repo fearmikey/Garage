@@ -11,8 +11,8 @@
     <string name="currency_select_title">Wybierz walutę</string>
     <string name="currency_search">Szukaj walut…</string>
     <string name="currency_none_found">Nie znaleziono pasujących walut.</string>
-    <string name="bmac_title">Wesprzyj Garage</string>
-    <string name="bmac_message">Podoba Ci się Garage? Jeśli aplikacja jest pomocna, rozważ wsparcie jej otwartego rozwoju!</string>
+    <string name="bmac_title">Wesprzyj Vectura Garage</string>
+    <string name="bmac_message">Podoba Ci się Vectura Garage? Jeśli aplikacja jest pomocna, rozważ wsparcie jej otwartego rozwoju!</string>
     <string name="bmac_dont_ask">Nie pytaj ponownie</string>
     <string name="bmac_later">Może później</string>
     <string name="status_overdue">Zaległe</string>

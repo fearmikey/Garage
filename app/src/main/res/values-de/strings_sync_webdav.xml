@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- WebDAV backups pause while Garage Server sync is on for the same server -->
-    <string name="webdav_paused_for_sync_short">Pausiert, solange die Garage-Server-Synchronisierung an ist</string>
-    <string name="webdav_paused_for_sync">Die Garage-Server-Synchronisierung ist für diesen Server an, er hat deine Daten also schon. Backups dorthin sind pausiert und laufen wieder, wenn du die Synchronisierung ausschaltest. Lokale Backups laufen weiter.</string>
+    <string name="webdav_paused_for_sync_short">Pausiert, solange die Vectura-Garage-Server-Synchronisierung an ist</string>
+    <string name="webdav_paused_for_sync">Die Vectura-Garage-Server-Synchronisierung ist für diesen Server an, er hat deine Daten also schon. Backups dorthin sind pausiert und laufen wieder, wenn du die Synchronisierung ausschaltest. Lokale Backups laufen weiter.</string>
 </resources>

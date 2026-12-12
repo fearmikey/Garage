@@ -1,4 +1,4 @@
-# Garage
+# Vectura Garage
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-1.5.1-blue.svg)](CHANGELOG.md)
@@ -6,7 +6,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-purple.svg?logo=kotlin)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material3-4285F4.svg?logo=android)](https://developer.android.com/jetpack/compose)
 
-**Garage** is a modern, privacy-focused, comprehensive vehicle management application for Android. Built using Clean Architecture and Jetpack Compose, Garage enables vehicle owners to track maintenance schedules, monitor fuel efficiency, analyze cost of ownership, check safety recalls, and maintain detailed service records for all their vehicles in one centralized hub.
+**Vectura Garage** is a modern, privacy-focused, comprehensive vehicle management application for Android. Built using Clean Architecture and Jetpack Compose, Vectura Garage enables vehicle owners to track maintenance schedules, monitor fuel efficiency, analyze cost of ownership, check safety recalls, and maintain detailed service records for all their vehicles in one centralized hub.
 
 ---
 
@@ -14,7 +14,7 @@
 
 - [Features](#features)
 - [100% FOSS & F-Droid First](#100-foss--f-droid-first)
-- [How Garage Works](#how-garage-works)
+- [How Vectura Garage Works](#how-vectura-garage-works)
 - [Technical Stack & Architecture](#technical-stack--architecture)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
@@ -26,7 +26,7 @@
 
 ## 100% FOSS & F-Droid First
 
-Garage is strictly **Free and Open Source Software (FOSS)** built for distribution on F-Droid and open-source app repositories:
+Vectura Garage is strictly **Free and Open Source Software (FOSS)** built for distribution on F-Droid and open-source app repositories:
 * **Zero Google Play Services:** No `com.google.android.gms` dependencies.
 * **Zero Ads or Analytics:** No AdMob, tracking, or proprietary telemetry.
 * **100% Open Source:** Built exclusively with Android Jetpack, Kotlin, and permissively licensed open-source libraries.
@@ -36,7 +36,7 @@ Garage is strictly **Free and Open Source Software (FOSS)** built for distributi
 ## Features
 
 ### Vehicle Management & VIN Lookup
-* **Comprehensive Garage Profiles:** Maintain complete specs for every vehicle in your fleet—including make, model, year, trim, license plate, VIN, fuel type, custom vehicle images, initial mileage, and purchase status (new/used). Current mileage is derived automatically from your logs (see [How Garage Works](#how-garage-works)).
+* **Comprehensive Garage Profiles:** Maintain complete specs for every vehicle in your fleet—including make, model, year, trim, license plate, VIN, fuel type, custom vehicle images, initial mileage, and purchase status (new/used). Current mileage is derived automatically from your logs (see [How Vectura Garage Works](#how-vectura-garage-works)).
 * **NHTSA VIN Decoder & Barcode Scanner:** Automatically populate vehicle specifications using official NHTSA web service integrations or scan VIN barcodes directly with the camera.
 * **Customizable Dashboard:** Personalize your fleet overview by toggling the visibility of fuel trend graphs and aggregate fleet metrics.
 
@@ -60,7 +60,7 @@ Garage is strictly **Free and Open Source Software (FOSS)** built for distributi
 
 ### NHTSA Safety Recalls & Campaign Management
 * **Recall Lookup & Status Tracking:** Query the official **NHTSA Recall API** for safety recalls matching your vehicle's **year, make, and model**, and track campaign resolution status (Open, Serviced/Completed, Does Not Affect) per vehicle.
-* **VIN Verification on NHTSA.gov:** NHTSA's public API does not support VIN-specific recall lookups, so results cover the general year/make/model. If a VIN is saved, Garage provides a one-tap link to NHTSA.gov's VIN lookup to confirm which recalls actually apply to your vehicle.
+* **VIN Verification on NHTSA.gov:** NHTSA's public API does not support VIN-specific recall lookups, so results cover the general year/make/model. If a VIN is saved, Vectura Garage provides a one-tap link to NHTSA.gov's VIN lookup to confirm which recalls actually apply to your vehicle.
 
 ### OBD2 Vehicle Diagnostics
 * **Bluetooth OBD2 Scanner:** Connect to standard Bluetooth OBD2 adapters to read live engine telemetry (RPM, speed, coolant temperature, fuel level, VIN) and scan diagnostic trouble codes (DTCs).
@@ -85,7 +85,7 @@ Garage is strictly **Free and Open Source Software (FOSS)** built for distributi
 
 ---
 
-## How Garage Works
+## How Vectura Garage Works
 
 A few behaviors that aren't obvious from the UI alone:
 
@@ -98,7 +98,7 @@ A few behaviors that aren't obvious from the UI alone:
 
 ## Technical Stack & Architecture
 
-Garage is engineered according to modern Android development standards following Clean Architecture and MVVM patterns:
+Vectura Garage is engineered according to modern Android development standards following Clean Architecture and MVVM patterns:
 
 | Layer / Library | Technology | Description |
 | :--- | :--- | :--- |
