@@ -59,4 +59,9 @@
     <string name="fuel_trip_resulting_odometer">Odometer will be %1$s (last reading %2$s)</string>
     <string name="fuel_trip_last_reading">Last reading: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Trip distance needs an earlier odometer reading. Enter the odometer for this one.</string>
+    <string name="fuel_missed_before">Missed a fill-up before this one</string>
+    <string name="fuel_missed_before_hint">Turn on if you forgot to log a fill-up. The gap is left out of fuel economy.</string>
+    <string name="fuel_missed_chip">After a missed fill-up</string>
+    <string name="fuel_likely_missed">Unusually high. Did you forget to log a fill-up before this one?</string>
+    <string name="fuel_mark_missed">Mark missed</string>
 </resources>

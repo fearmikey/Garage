@@ -59,4 +59,9 @@
     <string name="fuel_trip_resulting_odometer">Stav tachometru bude %1$s (poslední stav %2$s)</string>
     <string name="fuel_trip_last_reading">Poslední stav: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Ujetá vzdálenost vyžaduje dřívější stav tachometru. Zadejte stav tachometru pro tento záznam.</string>
+    <string name="fuel_missed_before">Předtím jsem zapomněl zapsat tankování</string>
+    <string name="fuel_missed_before_hint">Zapněte, pokud jste zapomněli zapsat tankování. Tento úsek se nezapočítá do spotřeby.</string>
+    <string name="fuel_missed_chip">Po nezapsaném tankování</string>
+    <string name="fuel_likely_missed">Neobvykle vysoká hodnota. Nezapomněli jste předtím zapsat tankování?</string>
+    <string name="fuel_mark_missed">Označit</string>
 </resources>

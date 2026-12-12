@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">El cuentakilómetros quedará en %1$s (última lectura %2$s)</string>
     <string name="fuel_trip_last_reading">Última lectura: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">La distancia recorrida necesita una lectura anterior. Introduce el cuentakilómetros para este registro.</string>
+    <string name="fuel_missed_before">Olvidé registrar un repostaje anterior</string>
+    <string name="fuel_missed_before_hint">Actívalo si olvidaste registrar un repostaje. Ese tramo no cuenta para el consumo.</string>
+    <string name="fuel_missed_chip">Tras un repostaje sin registrar</string>
+    <string name="fuel_likely_missed">Inusualmente alto. ¿Olvidaste registrar un repostaje antes de este?</string>
+    <string name="fuel_mark_missed">Marcar</string>
 </resources>

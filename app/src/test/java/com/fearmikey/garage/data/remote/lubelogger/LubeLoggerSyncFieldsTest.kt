@@ -56,12 +56,15 @@ class LubeLoggerSyncFieldsTest {
     }
 
     @Test
-    fun `fuel update keeps missed fuel-up, notes, tags and attachments`() {
+    fun `fuel update sends the local missed fuel-up and keeps notes, tags and attachments`() {
         val server = LubeLoggerGasRecordDto(
-            id = 3, date = "2025-03-01", missedFuelUp = "True", notes = "Road trip", tags = "trip",
+            id = 3, date = "2025-03-01", missedFuelUp = "False", notes = "Road trip", tags = "trip",
             files = listOf(attachment), extraFields = listOf(userField),
         )
-        val local = FuelRecord(vehicleId = 1, date = day, mileage = 1000.0, gallons = 10.0, totalCost = 35.0, pricePerGallon = 3.5, lubeLoggerId = 3)
+        val local = FuelRecord(
+            vehicleId = 1, date = day, mileage = 1000.0, gallons = 10.0, totalCost = 35.0, pricePerGallon = 3.5,
+            lubeLoggerId = 3, missedFuelUp = true,
+        )
 
         val dto = local.toLubeLoggerDto(42, remote = server)
 
@@ -70,6 +73,18 @@ class LubeLoggerSyncFieldsTest {
         assertEquals("trip", dto.tags)
         assertEquals(listOf(attachment), dto.files)
         assertEquals(listOf(userField), dto.extraFields)
+    }
+
+    @Test
+    fun `missed fuel-up is read from LubeLogger and changes the fingerprint only when set`() {
+        val dto = LubeLoggerGasRecordDto(id = 4, date = "2025-03-01", odometer = "1000", fuelConsumed = "10", cost = "35", missedFuelUp = "True")
+        val missed = dto.toFuelRecord(1)!!
+        val notMissed = dto.copy(missedFuelUp = "False").toFuelRecord(1)!!
+        assertEquals(true, missed.missedFuelUp)
+        assertEquals(false, notMissed.missedFuelUp)
+        // Unflagged records keep the fingerprint they had before the flag existed (no mass re-upload).
+        assertEquals(false, notMissed.syncFingerprint().endsWith("|missed"))
+        assertEquals(notMissed.syncFingerprint() + "|missed", missed.syncFingerprint())
     }
 
     @Test

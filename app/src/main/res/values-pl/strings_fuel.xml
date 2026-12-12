@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Stan licznika wyniesie %1$s (ostatni odczyt %2$s)</string>
     <string name="fuel_trip_last_reading">Ostatni odczyt: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Przejechany dystans wymaga wcześniejszego odczytu licznika. Wpisz stan licznika dla tego wpisu.</string>
+    <string name="fuel_missed_before">Pominięto wcześniejsze tankowanie</string>
+    <string name="fuel_missed_before_hint">Włącz, jeśli zapomniałeś zapisać tankowanie. Ten odcinek nie będzie liczony do spalania.</string>
+    <string name="fuel_missed_chip">Po pominiętym tankowaniu</string>
+    <string name="fuel_likely_missed">Nietypowo wysoka wartość. Czy zapomniałeś zapisać wcześniejsze tankowanie?</string>
+    <string name="fuel_mark_missed">Oznacz</string>
 </resources>

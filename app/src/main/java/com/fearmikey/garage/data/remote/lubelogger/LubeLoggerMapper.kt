@@ -180,8 +180,8 @@ fun FuelRecord.toLubeLoggerDto(
         fuelConsumed = "%.3f".format(Locale.US, convertedGallons),
         cost = "%.2f".format(Locale.US, this.totalCost),
         isFillToFull = lubeLoggerBool(this.isFullTank),
-        // Garage doesn't track missed fuel-ups, notes or tags on fill-ups: keep the server's.
-        missedFuelUp = lubeLoggerBool(parseLubeLoggerBoolean(remote?.missedFuelUp) == true),
+        missedFuelUp = lubeLoggerBool(this.missedFuelUp),
+        // Garage doesn't track notes or tags on fill-ups: keep the server's.
         notes = remote?.notes.orEmpty(),
         tags = remote?.tags,
         extraFields = mergeExtraFields(remote?.extraFields, garageFields, FUEL_FIELDS),
@@ -212,6 +212,7 @@ fun LubeLoggerGasRecordDto.toFuelRecord(localVehicleId: Long, lubeLoggerUnitSyst
         totalCost = parsedCost,
         pricePerGallon = ppg,
         isFullTank = parsedIsFillToFull,
+        missedFuelUp = parseLubeLoggerBoolean(missedFuelUp) == true,
         lubeLoggerId = recordId,
         // LubeLogger has no fuel grade column; Garage keeps it in an extra field. Records created
         // in LubeLogger keep whatever grade was entered locally.
@@ -785,7 +786,9 @@ fun FuelRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): Strin
     val base = "${formatDate(date)}|${toLubeLoggerOdometer(mileage, isMetricUnits(lubeLoggerUnitSystem))}|" +
         "${"%.2f".format(Locale.US, gallons)}|${"%.2f".format(Locale.US, totalCost)}|$isFullTank"
     val grade = fuelGrade?.trim().orEmpty()
-    return if (grade.isEmpty()) base else "$base|$grade"
+    // Appended only when set, so existing records keep their fingerprint (no mass re-upload).
+    val withGrade = if (grade.isEmpty()) base else "$base|$grade"
+    return if (missedFuelUp) "$withGrade|missed" else withGrade
 }
 
 fun MaintenanceRecord.syncFingerprint(lubeLoggerUnitSystem: String = "imperial"): String {

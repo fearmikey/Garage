@@ -59,4 +59,9 @@
     <string name="fuel_trip_resulting_odometer">اوڈومیٹر %1$s ہو جائے گا (آخری ریڈنگ %2$s)</string>
     <string name="fuel_trip_last_reading">آخری ریڈنگ: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">طے شدہ فاصلے کے لیے پچھلی اوڈومیٹر ریڈنگ درکار ہے۔ اس ریکارڈ کے لیے اوڈومیٹر درج کریں۔</string>
+    <string name="fuel_missed_before">اس سے پہلے ایک فیول بھروانا درج نہیں ہوا</string>
+    <string name="fuel_missed_before_hint">اگر آپ فیول بھروانا درج کرنا بھول گئے ہیں تو آن کریں۔ یہ وقفہ فیول اوسط میں شامل نہیں ہوگا۔</string>
+    <string name="fuel_missed_chip">چھوٹے ہوئے اندراج کے بعد</string>
+    <string name="fuel_likely_missed">غیر معمولی طور پر زیادہ۔ کیا آپ اس سے پہلے کا اندراج بھول گئے؟</string>
+    <string name="fuel_mark_missed">نشان لگائیں</string>
 </resources>

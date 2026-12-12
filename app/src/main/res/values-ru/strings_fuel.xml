@@ -57,4 +57,9 @@
     <string name="fuel_trip_resulting_odometer">Одометр будет %1$s (последнее показание %2$s)</string>
     <string name="fuel_trip_last_reading">Последнее показание: %1$s</string>
     <string name="fuel_trip_needs_earlier_reading">Для пробега нужно более раннее показание одометра. Введите показание одометра для этой записи.</string>
+    <string name="fuel_missed_before">Пропущена предыдущая заправка</string>
+    <string name="fuel_missed_before_hint">Включите, если забыли записать заправку. Этот отрезок не учитывается в расходе.</string>
+    <string name="fuel_missed_chip">После пропущенной заправки</string>
+    <string name="fuel_likely_missed">Необычно высокое значение. Вы не забыли записать заправку перед этой?</string>
+    <string name="fuel_mark_missed">Отметить</string>
 </resources>

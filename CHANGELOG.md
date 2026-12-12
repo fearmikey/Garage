@@ -12,6 +12,18 @@
 ### Fixed
 
 * **Saving Several Document Photos:** Saving the vehicle documents form with several newly picked photos or PDFs could lose the whole form, because leaving the screen stopped the save part way. The save now always finishes.
+* **Garage Server Sync Integrity:** Several ways a sync could lose data are closed:
+  * Records on an earlier page of the server's change list than their vehicle (for example after the vehicle was edited on the web) were skipped for good on a first sync, a "Replace" or a large catch-up. They now wait for their vehicle, and the sync position never moves past a record that wasn't saved.
+  * A photo, scan or PDF whose download failed (or a sync interrupted before its downloads) was never downloaded again. Every sync now fetches any file a record points to that the phone doesn't have yet.
+  * An edit made while a sync was sending the previous version of the same record could be overwritten by the server's answer. The newer edit now stays queued and is sent next.
+  * An edit saved from a screen opened before the sync adjusted the record's time stamp (phones whose clock runs ahead) wasn't queued for sync at all. Every edit is queued now.
+  * Merging duplicate vehicles on Garage Server could delete a record on the phone that still had an unsent edit. The record now moves to the kept vehicle with the edit.
+  * A first sync interrupted after some batches asked "Replace or Merge" on the next try, and "Replace" deleted the records not sent yet. It now goes on sending them.
+  * "Merge" replaced the phone's version of a matched record with a newer server version without a trace. The phone's version is now sent first and shows up on Garage Server's Sync page as a conflict you can restore.
+  * A server or reverse proxy refusing a large photo or PDF (HTTP 413) now says so.
+* **Missed Fill-Ups:** If you forgot to log a fill-up, turn on "Missed a fill-up before this one" on the next fill-up you did log. That gap is left out of fuel economy (average, best, worst, widgets and trend charts), so one forgotten fill-up no longer shows a huge MPG spike. Fill-ups whose MPG is far above the vehicle's usual get a "Mark missed" button. The flag syncs with LubeLogger's missed fuel-up field and with Garage Server versions that support it (DB v44 → v45).
+* **Redesigned Home Screen Widgets:** All four widgets (Maintenance, Log Fuel, Odometer, Quick Actions) adapt their layout to any size from 1×1 up, follow the app's colors (wallpaper colors or the chosen palette, light and dark), and have rounded corners on every Android version. The Maintenance widget lists every overdue and upcoming task in a scrollable list sorted by urgency, with how far off each one is ("300 mi left · in 12 days", "2 days overdue"), and tapping a task opens that vehicle's schedule. Log Fuel shows the last tank and average economy and the last fill-up or charge; Odometer shows the next service due. With more than one vehicle, tap the vehicle name on a widget to switch it (the Maintenance widget also has "All vehicles"); each widget remembers its own choice. The widget picker now shows each widget's name and a preview instead of the app icon.
+* **Widgets:** The Maintenance widget no longer shows engine-only tasks (oil changes) for electric vehicles, matching the Schedule tab, and no longer stops at five reminders.
 
 ## [1.5.1] - 2026-11-30
 

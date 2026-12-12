@@ -33,8 +33,6 @@
     <string name="recalls_reported">Gemeld op %1$s</string>
     <string name="recalls_consequence">Gevolg: %1$s</string>
     <string name="recalls_remedy">Oplossing: %1$s</string>
-    <string name="widget_recent_tank">Laatste tankbeurt: %1$s</string>
-    <string name="widget_recent">Recent: %1$s</string>
     <string name="widget_all_caught_up">Alles bijgewerkt!</string>
     <string name="widget_log_fuel">Tanken</string>
     <string name="widget_odometer">Kilometerstand</string>
@@ -42,4 +40,36 @@
     <string name="widget_due">Te doen</string>
     <string name="widget_no_mileage">Geen kilometerstand</string>
     <string name="widget_update">Bijwerken</string>
+    <string name="widget_label_maintenance">Onderhoud</string>
+    <string name="widget_label_quick_actions">Snelle acties</string>
+    <string name="widget_quick_actions_description">Log tanken, kilometerstand of onderhoud met één tik</string>
+    <string name="widget_all_vehicles">Alle voertuigen</string>
+    <string name="widget_switch_vehicle">Wissel van voertuig</string>
+    <string name="widget_nothing_due">Binnenkort geen onderhoud</string>
+    <string name="widget_add_vehicle">Voeg een voertuig toe om te beginnen</string>
+    <string name="widget_due_today">Vandaag</string>
+    <string name="widget_distance_left">Nog %1$s</string>
+    <string name="widget_distance_over">%1$s te laat</string>
+    <string name="widget_last_tank">Laatste tank</string>
+    <string name="widget_average">Gemiddeld: %1$s</string>
+    <string name="widget_last_fill_up">Laatst getankt: %1$s</string>
+    <string name="widget_last_charge">Laatst geladen: %1$s</string>
+    <string name="widget_no_fill_ups">Nog geen tankbeurten</string>
+    <string name="widget_next_service">Volgende: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d achterstallig</item>
+        <item quantity="other">%d achterstallig</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d binnenkort</item>
+        <item quantity="other">%d binnenkort</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">over %d dag</item>
+        <item quantity="other">over %d dagen</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d dag te laat</item>
+        <item quantity="other">%d dagen te laat</item>
+    </plurals>
 </resources>

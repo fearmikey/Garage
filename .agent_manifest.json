@@ -118,7 +118,7 @@
       ]
     },
     "fuel_and_charging": {
-      "description": "Logging gas fill-ups and EV charging sessions, calculating fuel economy / efficiency, and showing trend graphs. FuelRecord.fuelGrade (DB v35) stores a FuelGrade enum name (REGULAR/MIDGRADE/PREMIUM/DIESEL/E85) or custom text; the add sheet pre-selects the last-used grade, and LubeLogger pulls keep the local grade (LubeLogger has no grade field). EV/PHEV UI is chosen by VehicleSpecs.isEvOrPhev() or isVehicleEvByDetails() in FuelViewModel.kt (short words like 'ev'/'bolt' match whole words only). FuelUiState.isLoaded gates the widget/tile auto-open so it picks the fuel or charging sheet from real data. Tapping a fuel or charging list row (or a trend-chart point) opens the same add/edit sheet with the record. The fuel sheet's total cost is optional (canSaveFuelRecord in FuelScreen.kt: blank or 0 saves as 0), so zero-cost/imported fill-ups stay editable; trend charts already skip zero-cost records. The fuel sheet has an Odometer / Trip distance segmented toggle (issue #57): trip mode stores odometer = base + distance, where the base comes from tripBaseMileage() in ui/fuel/TripDistanceEntry.kt over FuelUiState.odometerReadings (maintenance + fuel + charging, same set as getLatestMileageForVehicle): highest reading on/before the sheet date's day for a new record; for an edit, before that day plus same-day readings below the record's own odometer, never the record itself. No earlier reading disables trip mode. The last chosen mode is the 'fuel_trip_distance_mode' preference (PreferencesRepository.fuelTripDistanceMode, default odometer). No schema change; the charging sheet still takes an odometer reading only. The charging sheet has an optional price-per-kWh field (not stored) that fills totalCost = price x kWh and is recomputed from a typed total; a new charge pre-fills it from ChargingCalculator.lastHomePricePerKwh (newest HOME charge with cost).",
+      "description": "Logging gas fill-ups and EV charging sessions, calculating fuel economy / efficiency, and showing trend graphs. FuelRecord.fuelGrade (DB v35) stores a FuelGrade enum name (REGULAR/MIDGRADE/PREMIUM/DIESEL/E85) or custom text; the add sheet pre-selects the last-used grade, and LubeLogger pulls keep the local grade (LubeLogger has no grade field). EV/PHEV UI is chosen by VehicleSpecs.isEvOrPhev() or isVehicleEvByDetails() in FuelViewModel.kt (short words like 'ev'/'bolt' match whole words only). FuelUiState.isLoaded gates the widget/tile auto-open so it picks the fuel or charging sheet from real data. Tapping a fuel or charging list row (or a trend-chart point) opens the same add/edit sheet with the record. The fuel sheet's total cost is optional (canSaveFuelRecord in FuelScreen.kt: blank or 0 saves as 0), so zero-cost/imported fill-ups stay editable; trend charts already skip zero-cost records. The fuel sheet has an Odometer / Trip distance segmented toggle (issue #57): trip mode stores odometer = base + distance, where the base comes from tripBaseMileage() in ui/fuel/TripDistanceEntry.kt over FuelUiState.odometerReadings (maintenance + fuel + charging, same set as getLatestMileageForVehicle): highest reading on/before the sheet date's day for a new record; for an edit, before that day plus same-day readings below the record's own odometer, never the record itself. No earlier reading disables trip mode. The last chosen mode is the 'fuel_trip_distance_mode' preference (PreferencesRepository.fuelTripDistanceMode, default odometer). No schema change; the charging sheet still takes an odometer reading only. The charging sheet has an optional price-per-kWh field (not stored) that fills totalCost = price x kWh and is recomputed from a typed total; a new charge pre-fills it from ChargingCalculator.lastHomePricePerKwh (newest HOME charge with cost). Missed fill-ups (DB v45, MIGRATION_44_45): FuelRecord.missedFuelUp means a fill-up before this one was never logged. FuelEconomyCalculator.entriesFor drops the segment ending at such a record (and gallons pending since the last full tank); a full tank marked missed becomes the next baseline, a partial one leaves none until the next full tank, so average/best/worst, widgets and trend charts all skip the gap. likelyMissedRecordIds() flags high-side MPG outliers (TrendStats.outlierIndices above the median); FuelScreen shows a 'Mark missed' hint on those rows (FuelViewModel.markMissedFuelUp) and the add/edit sheet has a 'Missed a fill-up before this one' switch. LubeLogger missedFuelUp maps both ways; FuelRecord.syncFingerprint appends '|missed' only when set. Garage Server gets the column through generic sync fields and advertises the 'missedFuelUp' feature.",
       "entities": [
         "app/src/main/java/com/fearmikey/garage/data/local/entity/FuelRecord.kt",
         "app/src/main/java/com/fearmikey/garage/data/local/entity/ChargingRecord.kt"
@@ -393,13 +393,20 @@
       ]
     },
     "widgets_and_tiles": {
-      "description": "Android Glance home screen widgets and Quick Settings status bar tiles.",
+      "description": "Android Glance home screen widgets and Quick Settings status bar tiles. Widgets use SizeMode.Responsive; widget/WidgetLogic.kt holds the pure logic (widgetTier size tiers, vehicle resolution/cycling, due deltas, urgency sort) covered by WidgetLogicTest. widget/WidgetData.kt loads a WidgetSnapshot per widget (GarageWidgetEntryPoint for repositories; isPureEv passed to the schedule engine like the Schedule tab). widget/WidgetUi.kt has the shared theme (app palette, or dynamic color on Android 12+ when enabled), shapes (roundedSurface: cornerRadius on 12+, tinted widget_pill/widget_circle/widget_background drawables on 10/11), PillButton, StatWidget (fuel/odometer layout) and provideWidgetContent, which reloads data when the Glance state changes. widget/WidgetState.kt: per-widget Glance Preferences state (vehicle_id picked with the header chip via SwitchVehicleAction; refresh_tick bumped by WidgetRefresher so a live session reloads). Widget picker previews are res/layout/widget_preview_*.xml (previewLayout, Android 12+); receivers have android:label.",
       "widgets": [
         "app/src/main/java/com/fearmikey/garage/widget/GarageWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/LogFuelWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/QuickActionsWidget.kt",
         "app/src/main/java/com/fearmikey/garage/widget/UpdateOdometerWidget.kt",
-        "app/src/main/java/com/fearmikey/garage/widget/WidgetRefresher.kt"
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetRefresher.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetData.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetLogic.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetState.kt",
+        "app/src/main/java/com/fearmikey/garage/widget/WidgetUi.kt"
+      ],
+      "tests": [
+        "app/src/test/java/com/fearmikey/garage/widget/WidgetLogicTest.kt"
       ],
       "tiles": [
         "app/src/main/java/com/fearmikey/garage/service/LogFuelTileService.kt",
@@ -453,6 +460,10 @@
         "app/src/test/java/com/fearmikey/garage/data/local/SyncSchemaTest.kt",
         "app/src/androidTest/java/com/fearmikey/garage/data/local/SyncMigrationTest.kt",
         "app/src/test/java/com/fearmikey/garage/data/sync/SyncWireTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/SyncRoundTripTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/SyncTriggerCoverageTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/SyncApplyIntegrityTest.kt",
+        "app/src/test/java/com/fearmikey/garage/data/sync/JdbcSupportDatabase.kt",
         "app/src/test/java/com/fearmikey/garage/data/sync/SyncMergeTest.kt",
         "app/src/test/java/com/fearmikey/garage/data/sync/EditSyncPolicyTest.kt",
         "app/src/test/java/com/fearmikey/garage/ui/theme/AppearanceExportTest.kt",

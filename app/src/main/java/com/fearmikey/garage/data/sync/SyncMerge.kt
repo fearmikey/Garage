@@ -170,6 +170,30 @@ object SyncMerge {
         return local.filter { !it.deleted }.all { (it.entity to it.uuid) in keys }
     }
 
+    /**
+     * True when every live server record is one of this phone's rows (by uuid): the server only has
+     * what this phone pushed before (a first sync interrupted after some batches). Nothing to ask:
+     * the first sync just goes on pushing. Asking instead offered "Replace", which would have
+     * deleted the rows the interrupted push hadn't sent yet.
+     */
+    fun serverKnown(local: List<MergeRecord>, server: List<MergeRecord>): Boolean {
+        val keys = local.filter { !it.deleted }.mapTo(HashSet()) { it.entity to it.uuid }
+        return server.filter { !it.deleted }.all { (it.entity to it.uuid) in keys }
+    }
+
+    /**
+     * The local versions a merge overwrites with the server's (matched rows whose server version
+     * is newer, or deleted on the server), from the local rows after re-keying. Pushed before the
+     * server's data is applied, stamped just older than the server's version so they always lose:
+     * Garage Server then logs each as a conflict, and the phone's version stays restorable on the
+     * Sync page instead of being silently replaced.
+     */
+    fun losers(local: List<OutgoingRecord>, plan: MergePlan): List<OutgoingRecord> = local.mapNotNull { r ->
+        if (r.deletedAt != null) return@mapNotNull null
+        val m = plan.match(r.entity, r.uuid)?.takeIf { it.winner == MergeWinner.SERVER } ?: return@mapNotNull null
+        r.copy(updatedAt = minOf(r.updatedAt, m.serverUpdatedAt - 1).coerceAtLeast(0), base = 0, outboxSeq = null)
+    }
+
     internal fun winner(l: MergeRecord, s: MergeRecord): MergeWinner = when {
         s.deleted -> if (l.updatedAt > s.updatedAt) MergeWinner.LOCAL else MergeWinner.SERVER
         sameContent(l.fields, s.fields) -> MergeWinner.SAME

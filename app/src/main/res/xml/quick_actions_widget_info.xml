@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- targetCellWidth/Height are read on Android 12+; older launchers size from minWidth/minHeight. -->
+<!-- targetCellWidth/Height and previewLayout are read on Android 12+; older launchers size from
+     minWidth/minHeight and show previewImage. The Glance layouts adapt to every size down to
+     minResizeWidth/Height (SizeMode.Responsive in the widget class). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     tools:targetApi="s"
     android:minWidth="180dp"
-    android:minHeight="60dp"
+    android:minHeight="50dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
     android:targetCellWidth="3"
     android:targetCellHeight="1"
     android:updatePeriodMillis="1800000"
     android:previewImage="@mipmap/ic_launcher"
+    android:previewLayout="@layout/widget_preview_quick_actions"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen|keyguard"
-    android:description="@string/garage_widget_description" />
+    android:description="@string/widget_quick_actions_description" />

@@ -37,6 +37,8 @@ data class FuelUiState(
     val records: List<FuelRecord> = emptyList(),
     /** Segment MPG for the fill-up that *completed* it, keyed by [FuelRecord.id]. */
     val mpgByRecordId: Map<Long, Double> = emptyMap(),
+    /** Fill-ups whose economy looks like a fill-up before them was never logged (a hint only). */
+    val likelyMissedIds: Set<Long> = emptySet(),
     /** Full-tank economy segments, oldest first; drives the trend chart. */
     val fuelEntries: List<FuelEconomyEntry> = emptyList(),
     val averageMpg: Double? = null,
@@ -109,6 +111,7 @@ class FuelViewModel @Inject constructor(
         FuelUiState(
             records = fuelRecords,
             mpgByRecordId = fuelEntries.associateBy({ it.record.id }) { it.mpg },
+            likelyMissedIds = FuelEconomyCalculator.likelyMissedRecordIds(fuelEntries),
             fuelEntries = fuelEntries,
             averageMpg = FuelEconomyCalculator.averageMpg(fuelEntries),
             bestMpg = FuelEconomyCalculator.bestMpg(fuelEntries),
@@ -141,6 +144,9 @@ class FuelViewModel @Inject constructor(
             WorkScheduler.triggerImmediateLubeLoggerSync(context)
         }
     }
+
+    /** Marks [record] as following a fill-up that was never logged, so its gap leaves the economy math. */
+    fun markMissedFuelUp(record: FuelRecord) = saveRecord(record.copy(missedFuelUp = true))
 
     fun setFuelTripDistanceMode(enabled: Boolean) {
         viewModelScope.launch { preferencesRepository.setFuelTripDistanceMode(enabled) }

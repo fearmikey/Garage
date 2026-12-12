@@ -26,6 +26,12 @@ object SyncWire {
     /** Columns holding a single file name under ImageStorageManager.imagesDir. */
     private val FILE_COLUMN = Regex("(imageUri\\d?|.*ImageUri\\d?)")
 
+    /** The service records' JSON list of attached files (`[{"filename": ...}]`). */
+    const val ATTACHMENTS = "attachments"
+
+    /** True for a column that holds one file name (Garage Server's retention uses the same rule). */
+    fun isFileColumn(name: String): Boolean = FILE_COLUMN.matches(name)
+
     /** The wire fields of a local row (values as read from SQLite). */
     fun fields(row: Map<String, Any?>, vehicleUuid: String?): JsonObject = JsonObject().apply {
         for ((k, v) in row) {
@@ -66,7 +72,8 @@ object SyncWire {
         v.isJsonNull -> if (c.notNull) (c.default?.let(::unquote) ?: emptyValue(c)) else null
         v.isJsonPrimitive && v.asJsonPrimitive.isBoolean -> if (v.asBoolean) 1L else 0L
         v.isJsonPrimitive && v.asJsonPrimitive.isNumber -> when (affinity(c)) {
-            "INTEGER" -> v.asNumber.toDouble().let { d -> if (d % 1.0 == 0.0) d.toLong() else d }
+            // Exact for whole numbers beyond 2^53 too (a round trip through Double isn't).
+            "INTEGER" -> v.asString.toLongOrNull() ?: v.asNumber.toDouble().let { d -> if (d % 1.0 == 0.0) d.toLong() else d }
             "REAL" -> v.asDouble
             else -> v.asJsonPrimitive.asString
         }
@@ -99,7 +106,7 @@ object SyncWire {
             if (v.isJsonNull || !v.isJsonPrimitive) continue
             if (FILE_COLUMN.matches(k)) v.asString.trim().takeIf { isSafeFileName(it) }?.let(::add)
         }
-        val attachments = fields.get("attachments")
+        val attachments = fields.get(ATTACHMENTS)
         val list: JsonArray? = when {
             attachments == null || attachments.isJsonNull -> null
             attachments.isJsonArray -> attachments.asJsonArray

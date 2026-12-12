@@ -190,30 +190,56 @@ class GarageSyncEngine(
 
     // Apply
 
-    /** Outcome counters for the status line and logs. */
-    data class ApplyResult(val applied: Int, val skippedPending: Int, val orphans: Int, val files: Set<String>)
+    /**
+     * Outcome counters for the status line and logs. [orphanRecords] are the records whose vehicle
+     * this phone doesn't have (yet); [pull] retries them.
+     */
+    data class ApplyResult(
+        val applied: Int,
+        val skippedPending: Int,
+        val orphans: Int,
+        val files: Set<String>,
+        val orphanRecords: List<RemoteRecord> = emptyList(),
+    )
 
     /**
      * Writes server records with the triggers off. Rows with an unpushed local change are skipped
      * unless [force] (the server already decided against them: a "stale" push result).
+     *
+     * @param sentSeqs with [force]: the outbox seq each record had when it was pushed. A row the
+     *   user changed again since then (its outbox seq moved on) is skipped, so the newer edit stays
+     *   queued instead of being overwritten by the server's answer to the older one.
+     * @param newCursor saved in the same transaction, but only when no record was an orphan: the
+     *   cursor must never move past a record that wasn't written.
      */
-    fun apply(records: List<RemoteRecord>, force: Boolean, newCursor: Long? = null): ApplyResult {
+    fun apply(
+        records: List<RemoteRecord>,
+        force: Boolean,
+        newCursor: Long? = null,
+        sentSeqs: Map<Pair<String, String>, Long>? = null,
+    ): ApplyResult {
         val d = db()
         var applied = 0
         var skipped = 0
-        var orphans = 0
+        val orphans = ArrayList<RemoteRecord>()
         val files = HashSet<String>()
+        val deletedVehicles = records.filter { it.entity == "vehicles" && it.deletedAt != null }.mapTo(HashSet()) { it.uuid }
         inTransaction {
             setState("applying", "1")
-            for (r in records.sortedBy { SyncWire.tableOrder(it.entity) }) {
+            for (r in applyOrder(records)) {
                 if (r.entity !in SyncSchema.TABLE_NAMES) continue // unknown to this app version
-                val pending = d.query("SELECT 1 FROM sync_outbox WHERE tbl = ? AND uuid = ?", arrayOf(r.entity, r.uuid)).use { it.moveToFirst() }
-                if (pending && !force) { skipped++; continue }
+                val queuedSeq = d.query("SELECT seq FROM sync_outbox WHERE tbl = ? AND uuid = ?", arrayOf(r.entity, r.uuid)).use { if (it.moveToFirst()) it.getLong(0) else null }
+                val changedSincePush = queuedSeq != null && sentSeqs != null && queuedSeq > (sentSeqs[r.entity to r.uuid] ?: Long.MIN_VALUE)
+                if (queuedSeq != null && (!force || changedSincePush)) {
+                    if (r.deletedAt == null && deletedVehicles.isNotEmpty()) followVehicle(d, r, deletedVehicles)
+                    skipped++
+                    continue
+                }
                 if (r.deletedAt != null) {
                     d.delete(r.entity, "uuid = ?", arrayOf(r.uuid))
                 } else {
                     when (upsert(d, r)) {
-                        Upsert.ORPHAN -> { orphans++; continue }
+                        Upsert.ORPHAN -> { orphans += r; continue }
                         Upsert.OK -> files += SyncWire.referencedFiles(r.fields)
                     }
                     d.delete("sync_tombstones", "tbl = ? AND uuid = ?", arrayOf(r.entity, r.uuid))
@@ -221,13 +247,94 @@ class GarageSyncEngine(
                 if (force) d.delete("sync_outbox", "tbl = ? AND uuid = ?", arrayOf(r.entity, r.uuid))
                 applied++
             }
-            if (newCursor != null) setState("cursor", newCursor.toString())
+            if (newCursor != null && orphans.isEmpty()) setState("cursor", newCursor.toString())
             d.delete("sync_state", "k = 'applying'", null)
         }
-        return ApplyResult(applied, skipped, orphans, files)
+        return ApplyResult(applied, skipped, orphans.size, files, orphans)
+    }
+
+    /**
+     * Pulls every change after the saved cursor, page by page ([fetch] is `GET /changes?since=`).
+     *
+     * The server lists each record once, at the sequence number of its latest change, so a record
+     * can come pages before its vehicle (the vehicle was edited later). Such orphans are kept and
+     * retried with every following page, and the cursor stays before them until they are written;
+     * an interrupted pull then starts over from there instead of skipping them for good. Records
+     * still without a vehicle after the last page belong to a vehicle that is deleted, and are
+     * dropped as before.
+     */
+    fun pull(fetch: (since: Long) -> ChangesPage): ApplyResult {
+        var cursor = cursor() ?: 0
+        val parked = LinkedHashMap<Pair<String, String>, RemoteRecord>()
+        var applied = 0
+        var skipped = 0
+        val files = HashSet<String>()
+        while (true) {
+            val page = fetch(cursor)
+            // A newer version of a parked record supersedes it.
+            for (r in page.records) parked.remove(r.entity to r.uuid)
+            val r = apply(parked.values.toList() + page.records, force = false, newCursor = page.next)
+            parked.clear()
+            for (o in r.orphanRecords) parked[o.entity to o.uuid] = o
+            applied += r.applied
+            skipped += r.skippedPending
+            files += r.files
+            cursor = page.next
+            if (!page.more) break
+        }
+        setCursor(cursor)
+        return ApplyResult(applied, skipped, parked.size, files, parked.values.toList())
+    }
+
+    /**
+     * Every file name the synced rows point to (photos, scans, PDFs, service attachments), except
+     * in [excluded] tables. The sync downloads the ones missing on this phone, so a download that
+     * failed (or a cycle interrupted before its downloads) is retried instead of lost.
+     */
+    fun referencedFiles(excluded: Set<String> = emptySet()): Set<String> = buildSet {
+        for (t in SyncSchema.TABLES) {
+            if (t.name in excluded) continue
+            val fileColumns = columns(t.name).map { it.name }.filter { SyncWire.isFileColumn(it) || it == SyncWire.ATTACHMENTS }
+            if (fileColumns.isEmpty()) continue
+            db().query("SELECT ${fileColumns.joinToString { "`$it`" }} FROM `${t.name}`").use { c ->
+                while (c.moveToNext()) {
+                    val fields = JsonObject()
+                    for (i in fileColumns.indices) if (!c.isNull(i)) fields.addProperty(fileColumns[i], c.getString(i))
+                    addAll(SyncWire.referencedFiles(fields))
+                }
+            }
+        }
     }
 
     private enum class Upsert { OK, ORPHAN }
+
+    /**
+     * Writes first (parents first), then deletes (children first). A vehicle's tombstone thus comes
+     * after its records' newer versions: when duplicate vehicles are merged in the browser, the
+     * records are moved to the kept vehicle before the copy (and its FK cascade) goes.
+     */
+    private fun applyOrder(records: List<RemoteRecord>): List<RemoteRecord> {
+        val (deletes, writes) = records.partition { it.deletedAt != null }
+        return writes.sortedBy { SyncWire.tableOrder(it.entity) } + deletes.sortedByDescending { SyncWire.tableOrder(it.entity) }
+    }
+
+    /**
+     * A row with a queued local edit keeps its fields, but when its vehicle is one of the
+     * [deletedVehicles] of this batch and the server moved the record to another vehicle this phone
+     * has (duplicate vehicles merged in the browser), it follows; otherwise deleting the duplicate
+     * would cascade into the row and lose it along with the local edit. The queued edit is pushed
+     * with the new vehicle next. A row the user moved locally isn't touched (its vehicle stays).
+     */
+    private fun followVehicle(d: SupportSQLiteDatabase, r: RemoteRecord, deletedVehicles: Set<String>) {
+        if (SyncSchema.table(r.entity).key != SyncSchema.Key.Random || columns(r.entity).none { it.name == "vehicleId" }) return
+        val vUuid = r.fields.get("vehicleUuid")?.takeIf { it.isJsonPrimitive }?.asString ?: return
+        val vehicleId = d.query("SELECT id FROM vehicles WHERE uuid = ?", arrayOf(vUuid)).use { if (it.moveToFirst()) it.getLong(0) else null } ?: return
+        val marks = deletedVehicles.joinToString { "?" }
+        d.execSQL(
+            "UPDATE `${r.entity}` SET vehicleId = ? WHERE uuid = ? AND vehicleId IN (SELECT id FROM vehicles WHERE uuid IN ($marks))",
+            (listOf<Any?>(vehicleId, r.uuid) + deletedVehicles).toTypedArray(),
+        )
+    }
 
     private fun upsert(d: SupportSQLiteDatabase, r: RemoteRecord): Upsert {
         val cols = columns(r.entity)

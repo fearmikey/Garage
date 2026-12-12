@@ -26,33 +26,60 @@ data class FuelEconomyEntry(
  * since there's no way to know how much fuel was already in the tank when it
  * happened; its gallons are simply rolled forward into the next full-tank
  * segment instead.
+ *
+ * A fill-up marked [FuelRecord.missedFuelUp] (a fill-up before it was never logged) breaks the
+ * chain: the segment that would end there counts miles whose fuel is unknown, so it is dropped
+ * along with any gallons gathered since the last full tank. A full tank marked that way becomes
+ * the start of the next segment; a partial one leaves no start until the next full tank.
  */
 object FuelEconomyCalculator {
 
     /** One entry per full-tank fill-up that completes a measurable segment, oldest first. */
     fun entriesFor(records: List<FuelRecord>): List<FuelEconomyEntry> {
         val sorted = records.sortedBy { it.mileage }
-        val lastFullIndex = sorted.indexOfFirst { it.isFullTank }
-        if (lastFullIndex == -1) return emptyList()
-
         val entries = mutableListOf<FuelEconomyEntry>()
-        var segmentStart = lastFullIndex
+        var segmentStart: FuelRecord? = null
         var gallonsSinceLastFull = 0.0
         var costSinceLastFull = 0.0
-        for (i in (segmentStart + 1) until sorted.size) {
-            gallonsSinceLastFull += sorted[i].gallons
-            costSinceLastFull += sorted[i].totalCost
-            if (sorted[i].isFullTank) {
-                val milesDriven = sorted[i].mileage - sorted[segmentStart].mileage
+        for (record in sorted) {
+            if (record.missedFuelUp) {
+                segmentStart = record.takeIf { it.isFullTank }
+                gallonsSinceLastFull = 0.0
+                costSinceLastFull = 0.0
+                continue
+            }
+            val start = segmentStart
+            if (start == null) {
+                // Nothing to measure from yet: the first full tank becomes the baseline.
+                if (record.isFullTank) segmentStart = record
+                continue
+            }
+            gallonsSinceLastFull += record.gallons
+            costSinceLastFull += record.totalCost
+            if (record.isFullTank) {
+                val milesDriven = record.mileage - start.mileage
                 if ((milesDriven > 0) && (gallonsSinceLastFull > 0.0)) {
-                    entries.add(FuelEconomyEntry(sorted[i], milesDriven, gallonsSinceLastFull, costSinceLastFull))
+                    entries.add(FuelEconomyEntry(record, milesDriven, gallonsSinceLastFull, costSinceLastFull))
                 }
-                segmentStart = i
+                segmentStart = record
                 gallonsSinceLastFull = 0.0
                 costSinceLastFull = 0.0
             }
         }
         return entries
+    }
+
+    /**
+     * Ids of fill-ups whose segment looks like a fill-up was never logged before them: an economy
+     * outlier on the high side (far more miles than the logged fuel could cover). Only a hint for
+     * the UI, which offers to mark the record as [FuelRecord.missedFuelUp]; nothing changes on its own.
+     */
+    fun likelyMissedRecordIds(entries: List<FuelEconomyEntry>): Set<Long> {
+        val values = entries.map { it.mpg }
+        val outliers = TrendStats.outlierIndices(values)
+        if (outliers.isEmpty()) return emptySet()
+        val median = TrendStats.median(values)
+        return outliers.filter { values[it] > median }.map { entries[it].record.id }.toSet()
     }
 
     /**

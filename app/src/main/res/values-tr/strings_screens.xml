@@ -33,8 +33,6 @@
     <string name="recalls_reported">Bildirildi: %1$s</string>
     <string name="recalls_consequence">Sonuç: %1$s</string>
     <string name="recalls_remedy">Çözüm: %1$s</string>
-    <string name="widget_recent_tank">Son depo: %1$s</string>
-    <string name="widget_recent">Son: %1$s</string>
     <string name="widget_all_caught_up">Her şey güncel!</string>
     <string name="widget_log_fuel">Yakıt</string>
     <string name="widget_odometer">Kilometre</string>
@@ -42,4 +40,36 @@
     <string name="widget_due">Zamanı geldi</string>
     <string name="widget_no_mileage">Kilometre yok</string>
     <string name="widget_update">Güncelle</string>
+    <string name="widget_label_maintenance">Bakım</string>
+    <string name="widget_label_quick_actions">Hızlı işlemler</string>
+    <string name="widget_quick_actions_description">Yakıt, kilometre veya bakımı tek dokunuşla kaydedin</string>
+    <string name="widget_all_vehicles">Tüm araçlar</string>
+    <string name="widget_switch_vehicle">Aracı değiştir</string>
+    <string name="widget_nothing_due">Yakında bakım yok</string>
+    <string name="widget_add_vehicle">Başlamak için bir araç ekleyin</string>
+    <string name="widget_due_today">Bugün</string>
+    <string name="widget_distance_left">%1$s kaldı</string>
+    <string name="widget_distance_over">%1$s gecikti</string>
+    <string name="widget_last_tank">Son depo</string>
+    <string name="widget_average">Ortalama: %1$s</string>
+    <string name="widget_last_fill_up">Son yakıt alımı: %1$s</string>
+    <string name="widget_last_charge">Son şarj: %1$s</string>
+    <string name="widget_no_fill_ups">Henüz yakıt kaydı yok</string>
+    <string name="widget_next_service">Sıradaki: %1$s</string>
+    <plurals name="widget_overdue_count">
+        <item quantity="one">%d gecikmiş</item>
+        <item quantity="other">%d gecikmiş</item>
+    </plurals>
+    <plurals name="widget_upcoming_count">
+        <item quantity="one">%d yaklaşıyor</item>
+        <item quantity="other">%d yaklaşıyor</item>
+    </plurals>
+    <plurals name="widget_due_in_days">
+        <item quantity="one">%d gün içinde</item>
+        <item quantity="other">%d gün içinde</item>
+    </plurals>
+    <plurals name="widget_days_overdue">
+        <item quantity="one">%d gün gecikti</item>
+        <item quantity="other">%d gün gecikti</item>
+    </plurals>
 </resources>
