@@ -303,6 +303,8 @@ class GarageSyncRepository @Inject constructor(
         is SyncHttpException -> when (e.code) {
             401, 403 -> GarageSyncResult.Failure("Vectura Garage Server rejected the username or app password (HTTP ${e.code}).", retryable = false)
             404 -> GarageSyncResult.Failure("No Vectura Garage Server sync API at this address (HTTP 404). Check the URL and update the server.", retryable = false)
+            // Nothing is lost (the changes stay queued), but sync can't go on until the limit is raised.
+            413 -> GarageSyncResult.Failure("A photo or PDF is larger than the server accepts (HTTP 413). Raise the upload limit of the server or its reverse proxy.", retryable = true)
             429 -> GarageSyncResult.Failure("Too many failed sign-ins. Try again later.", retryable = true)
             else -> GarageSyncResult.Failure("Vectura Garage Server error (HTTP ${e.code}).", retryable = true)
         }
