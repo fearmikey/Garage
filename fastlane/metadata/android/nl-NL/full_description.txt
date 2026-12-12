@@ -1,4 +1,4 @@
-Garage is een privacyvriendelijke app voor voertuigbeheer op Android. Houd onderhoud, tankbeurten en laadsessies, kosten, aanpassingen, documenten en ritten van al je voertuigen op één plek bij. Geen advertenties, geen trackers, geen account en volledig offline te gebruiken.
+Vectura Garage is een privacyvriendelijke app voor voertuigbeheer op Android. Houd onderhoud, tankbeurten en laadsessies, kosten, aanpassingen, documenten en ritten van al je voertuigen op één plek bij. Geen advertenties, geen trackers, geen account en volledig offline te gebruiken.
 
 <b>Voertuigen</b>
 <ul>
@@ -57,4 +57,4 @@ Garage is een privacyvriendelijke app voor voertuigbeheer op Android. Houd onder
 <li>Beschikbaar in het Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees, Pools, Russisch, Turks en vereenvoudigd Chinees</li>
 </ul>
 
-Garage is 100% vrije en opensourcesoftware onder de MIT-licentie. Vind je de app nuttig? Steun de ontwikkeling dan via Buy Me a Coffee.
+Vectura Garage is 100% vrije en opensourcesoftware onder de MIT-licentie. Vind je de app nuttig? Steun de ontwikkeling dan via Buy Me a Coffee.

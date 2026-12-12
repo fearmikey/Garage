@@ -64,9 +64,9 @@
     <string name="backup_error_local_unknown">Onbekende fout bij het schrijven van de back-up naar de lokale map.</string>
     <string name="backup_error_open_file">Kan het gekozen back-upbestand niet openen.</string>
     <string name="backup_error_invalid_entry">Het back-upbestand bevat een ongeldig item: %1$s</string>
-    <string name="backup_error_missing_db">Dit bestand lijkt geen Garage-back-up (database ontbreekt).</string>
-    <string name="backup_error_unreadable_db">Dit bestand lijkt geen geldige Garage-back-up (database onleesbaar).</string>
-    <string name="backup_error_newer_version">Deze back-up is gemaakt met een nieuwere versie van Garage en kan hier niet worden hersteld. Werk de app bij en probeer het opnieuw.</string>
+    <string name="backup_error_missing_db">Dit bestand lijkt geen Vectura-Garage-back-up (database ontbreekt).</string>
+    <string name="backup_error_unreadable_db">Dit bestand lijkt geen geldige Vectura-Garage-back-up (database onleesbaar).</string>
+    <string name="backup_error_newer_version">Deze back-up is gemaakt met een nieuwere versie van Vectura Garage en kan hier niet worden hersteld. Werk de app bij en probeer het opnieuw.</string>
     <string name="backup_error_import_unknown">Onbekende fout bij het importeren van de back-up.</string>
 
     <!-- WebDAV / LubeLogger -->

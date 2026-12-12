@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Garage Server ہم آہنگی</string>
-    <string name="sync_entry_summary">اپنے خود میزبان Garage Server کے ساتھ دو طرفہ ہم آہنگی</string>
-    <string name="sync_intro">Garage آف لائن کام کرتا رہتا ہے۔ جڑنے پر اس فون، آپ کے دوسرے آلات اور Garage Server ویب سائٹ کی تبدیلیاں ملا دی جاتی ہیں۔ اگر دو آلات ایک ہی ریکارڈ بدلیں تو سب سے نئی ترمیم جیتتی ہے اور دوسرا ورژن تنازعات کے لاگ میں محفوظ رہتا ہے۔</string>
+    <string name="sync_entry_title">Vectura Garage Server ہم آہنگی</string>
+    <string name="sync_entry_summary">اپنے خود میزبان Vectura Garage Server کے ساتھ دو طرفہ ہم آہنگی</string>
+    <string name="sync_intro">Vectura Garage آف لائن کام کرتا رہتا ہے۔ جڑنے پر اس فون، آپ کے دوسرے آلات اور Vectura Garage Server ویب سائٹ کی تبدیلیاں ملا دی جاتی ہیں۔ اگر دو آلات ایک ہی ریکارڈ بدلیں تو سب سے نئی ترمیم جیتتی ہے اور دوسرا ورژن تنازعات کے لاگ میں محفوظ رہتا ہے۔</string>
     <string name="sync_server_url">سرور URL</string>
     <string name="sync_username">صارف نام</string>
     <string name="sync_app_password">ایپ پاس ورڈ</string>
     <string name="sync_device_name">آلے کا نام</string>
     <string name="sync_test">کنکشن جانچیں</string>
-    <string name="sync_test_ok">Garage Server سے منسلک</string>
+    <string name="sync_test_ok">Vectura Garage Server سے منسلک</string>
     <string name="sync_saved">محفوظ ہو گیا</string>
     <string name="sync_http_warning">HTTPS استعمال کریں، جب تک سرور آپ کے گھریلو نیٹ ورک یا Tailscale پر نہ ہو۔</string>
     <string name="sync_enable">خودکار ہم آہنگی</string>
     <string name="sync_enable_summary">ہر تبدیلی کے کچھ دیر بعد، ہر 15 منٹ اور ایپ شروع ہونے پر</string>
     <string name="sync_settings">ترتیبات ہم آہنگ کریں</string>
     <string name="sync_settings_summary">اکائیاں، کرنسی، تھیم، لاگت کے مجموعے، معاوضے کی شرح، یاد دہانی کی مدت، چھپے ہوئے ٹیب، ڈیش بورڈ کارڈز اور طے شدہ گاڑی</string>
-    <string name="sync_settings_unsupported">یہ سرور ابھی ترتیبات ہم آہنگ نہیں کرتا۔ Garage Server کو اپ ڈیٹ کریں۔</string>
+    <string name="sync_settings_unsupported">یہ سرور ابھی ترتیبات ہم آہنگ نہیں کرتا۔ Vectura Garage Server کو اپ ڈیٹ کریں۔</string>
     <string name="sync_now">ابھی ہم آہنگ کریں</string>
     <string name="sync_status_never">کبھی ہم آہنگ نہیں ہوا</string>
     <string name="sync_status_running">ہم آہنگ ہو رہا ہے…</string>

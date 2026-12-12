@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <!-- Vectura Garage Server sync: first sync when the phone and the server both have data -->
     <string name="sync_first_title">手机和服务器上都有数据</string>
     <string name="sync_first_message">这是与此服务器的首次同步，两边都有记录。要如何合并？</string>
     <string name="sync_first_replace">替换此手机上的数据</string>

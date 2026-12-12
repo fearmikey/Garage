@@ -17,7 +17,7 @@ enum class AppThemePalette(
 ) {
     GARAGE_BLUE(
         id = "default",
-        displayName = "Garage Blue",
+        displayName = "Vectura Blue",
         primaryColor = Color(0xFF3D5AFE),
         lightColors = lightColorScheme(
             primary = Color(0xFF3D5AFE),

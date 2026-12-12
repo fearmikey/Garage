@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — گاڑی کی سروس اور تاریخ کی کتاب</string>
+    <string name="pdf_footer">Vectura Garage — گاڑی کی سروس اور تاریخ کی کتاب</string>
     <string name="pdf_page_of">صفحہ %1$d از %2$d</string>
     <string name="pdf_header_continued_title">گاڑی کی سروس اور تاریخ کی کتاب — %1$s</string>
     <string name="pdf_continued">جاری</string>

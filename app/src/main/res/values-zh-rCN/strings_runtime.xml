@@ -61,9 +61,9 @@
     <string name="backup_error_local_unknown">写入本地备份时发生未知错误。</string>
     <string name="backup_error_open_file">无法打开所选的备份文件。</string>
     <string name="backup_error_invalid_entry">备份文件包含无效条目：%1$s</string>
-    <string name="backup_error_missing_db">此文件似乎不是 Garage 备份（缺少数据库）。</string>
-    <string name="backup_error_unreadable_db">此文件似乎不是有效的 Garage 备份（数据库无法读取）。</string>
-    <string name="backup_error_newer_version">此备份由更新版本的 Garage 创建，无法在此恢复。请先更新应用，然后再尝试恢复此备份。</string>
+    <string name="backup_error_missing_db">此文件似乎不是 Vectura Garage 备份（缺少数据库）。</string>
+    <string name="backup_error_unreadable_db">此文件似乎不是有效的 Vectura Garage 备份（数据库无法读取）。</string>
+    <string name="backup_error_newer_version">此备份由更新版本的 Vectura Garage 创建，无法在此恢复。请先更新应用，然后再尝试恢复此备份。</string>
     <string name="backup_error_import_unknown">导入备份时发生未知错误。</string>
 
     <!-- WebDAV / LubeLogger -->

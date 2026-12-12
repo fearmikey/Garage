@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <!-- Vectura Garage Server sync: first sync when the phone and the server both have data -->
     <string name="sync_first_title">El teléfono y el servidor tienen datos</string>
     <string name="sync_first_message">Es la primera sincronización con este servidor y ambos tienen registros. ¿Cómo combinarlos?</string>
     <string name="sync_first_replace">Reemplazar los datos del teléfono</string>

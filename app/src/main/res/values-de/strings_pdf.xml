@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — Fahrzeug-Service- &amp; Historienbuch</string>
+    <string name="pdf_footer">Vectura Garage — Fahrzeug-Service- &amp; Historienbuch</string>
     <string name="pdf_page_of">Seite %1$d von %2$d</string>
     <string name="pdf_header_continued_title">SERVICE- &amp; HISTORIENBUCH — %1$s</string>
     <string name="pdf_continued">Fortsetzung</string>

@@ -301,7 +301,7 @@ fun SettingsScreen(
             title = { Text(stringResource(R.string.settings_about_title)) },
             text = {
                 Column {
-                    Text(text = "Garage", style = MaterialTheme.typography.titleMedium)
+                    Text(text = "Vectura Garage", style = MaterialTheme.typography.titleMedium)
                     Spacer(modifier = Modifier.padding(top = 4.dp))
                     Text(text = stringResource(R.string.settings_version_full, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE))
                     Spacer(modifier = Modifier.padding(top = 12.dp))

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <!-- Vectura Garage Server sync: first sync when the phone and the server both have data -->
     <string name="sync_first_title">Telefoon en server hebben allebei gegevens</string>
     <string name="sync_first_message">Dit is de eerste synchronisatie met deze server en beide hebben gegevens. Hoe moeten ze worden gecombineerd?</string>
     <string name="sync_first_replace">Gegevens op deze telefoon vervangen</string>

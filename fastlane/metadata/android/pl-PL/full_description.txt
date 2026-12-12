@@ -1,4 +1,4 @@
-Garage to dbająca o prywatność aplikacja do zarządzania pojazdami na Androida. Zapisuj serwis, tankowania i ładowania, koszty, modyfikacje, dokumenty i trasy wszystkich swoich pojazdów w jednym miejscu. Bez reklam, bez śledzenia, bez konta i w pełni offline.
+Vectura Garage to dbająca o prywatność aplikacja do zarządzania pojazdami na Androida. Zapisuj serwis, tankowania i ładowania, koszty, modyfikacje, dokumenty i trasy wszystkich swoich pojazdów w jednym miejscu. Bez reklam, bez śledzenia, bez konta i w pełni offline.
 
 <b>Pojazdy</b>
 <ul>
@@ -57,4 +57,4 @@ Garage to dbająca o prywatność aplikacja do zarządzania pojazdami na Android
 <li>Dostępna po polsku, angielsku, niemiecku, francusku, hiszpańsku, włosku, portugalsku, niderlandzku, rosyjsku, turecku i chińsku uproszczonym</li>
 </ul>
 
-Garage to w 100% wolne i otwarte oprogramowanie na licencji MIT. Jeśli aplikacja Ci się przydaje, możesz wesprzeć jej rozwój przez Buy Me a Coffee.
+Vectura Garage to w 100% wolne i otwarte oprogramowanie na licencji MIT. Jeśli aplikacja Ci się przydaje, możesz wesprzeć jej rozwój przez Buy Me a Coffee.

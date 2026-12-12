@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
+    <!-- Home-screen icon and widget picker label: owner decision to keep it short. The full name is app_name. -->
+    <string name="launcher_name" translatable="false">Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">System Default</string>
@@ -79,7 +81,7 @@
     <string name="task_clutch_throttle_cable">Clutch &amp; throttle cable adjustment</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Welcome to Garage</string>
+    <string name="startup_welcome_title">Welcome to Vectura Garage</string>
     <string name="startup_measurement_system_title">Measurement System</string>
     <string name="startup_measurement_system_subtitle">Choose how distances, fuel volume, and fuel economy are displayed throughout the app.</string>
     <string name="startup_metric_title">Metric System</string>
@@ -103,7 +105,7 @@
     <string name="startup_permission_granted">Permission Granted</string>
     <string name="startup_grant_permission">Grant Permission</string>
     <string name="startup_support_title">Support Development</string>
-    <string name="startup_support_subtitle">Garage is strictly free and open-source software. If you find it helpful, consider supporting development!</string>
+    <string name="startup_support_subtitle">Vectura Garage is strictly free and open-source software. If you find it helpful, consider supporting development!</string>
     <string name="startup_buy_coffee_title">Buy Me a Coffee</string>
     <string name="startup_buy_coffee_button">Support on Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Enable Affiliate Links</string>
@@ -218,10 +220,10 @@
     <string name="obd_clear_codes_confirm_title">Clear trouble codes?</string>
     <string name="obd_clear_codes_confirm_message">For best results, turn the engine off but leave the ignition on.\n\nThis turns off the check engine light and resets all emissions readiness monitors. If the underlying problem isn\'t fixed, the codes will come back, and the vehicle may fail an emissions test until it has been driven enough for the monitors to complete.</string>
     <string name="obd_permission_title">Bluetooth Permission Needed</string>
-    <string name="obd_permission_message">Garage needs Bluetooth permission to talk to your OBD2 adapter. Nothing leaves your device.</string>
+    <string name="obd_permission_message">Vectura Garage needs Bluetooth permission to talk to your OBD2 adapter. Nothing leaves your device.</string>
     <string name="obd_permission_action">Grant Permission</string>
     <string name="obd_no_adapter_title">No OBD2 Adapter Selected</string>
-    <string name="obd_no_adapter_message">Plug a Bluetooth OBD2 adapter into your vehicle\'s diagnostic port and pair it with your phone. Garage will remember it and connect automatically every time you open the scanner.\n\nRead &amp; clear trouble codes, check emissions readiness, log your odometer, and watch live engine data.</string>
+    <string name="obd_no_adapter_message">Plug a Bluetooth OBD2 adapter into your vehicle\'s diagnostic port and pair it with your phone. Vectura Garage will remember it and connect automatically every time you open the scanner.\n\nRead &amp; clear trouble codes, check emissions readiness, log your odometer, and watch live engine data.</string>
     <string name="obd_no_adapter_action">Pair OBD2 Adapter</string>
     <string name="obd_status_connected">Connected</string>
     <string name="obd_status_connecting">Connecting…</string>
@@ -291,14 +293,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Forget Adapter</string>
-    <string name="obd_picker_classic_permission_hint">Garage needs Bluetooth permission to list your paired adapters.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage needs Bluetooth permission to list your paired adapters.</string>
     <string name="obd_picker_allow_bluetooth">Allow Bluetooth Access</string>
     <string name="obd_picker_classic_empty">No paired Bluetooth devices found. Plug in your OBD2 adapter, turn on the ignition, then pair it in your phone\'s Bluetooth settings (the PIN is usually 1234 or 0000).</string>
     <string name="obd_picker_classic_hint">Choose the adapter plugged into your vehicle. Likely OBD2 adapters are listed first.</string>
     <string name="obd_picker_pair_new">Pair New Device</string>
     <string name="obd_picker_refresh_list">Refresh List</string>
     <string name="obd_picker_ble_hint">Bluetooth LE adapters (e.g. Vgate iCar Pro BLE, OBDLink CX, Veepeak BLE+) don\'t need to be paired. Plug the adapter in, turn on the ignition, and scan.</string>
-    <string name="obd_picker_ble_location_hint">On Android 11 and older, scanning needs the Location permission and Location turned on. Garage only uses this to find adapters.</string>
+    <string name="obd_picker_ble_location_hint">On Android 11 and older, scanning needs the Location permission and Location turned on. Vectura Garage only uses this to find adapters.</string>
     <string name="obd_picker_ble_empty">No Bluetooth LE devices found yet.</string>
     <string name="obd_picker_scanning">Scanning…</string>
     <string name="obd_picker_scan_for_adapters">Scan for Adapters</string>

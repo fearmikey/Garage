@@ -1,4 +1,4 @@
-Garage je aplikace pro správu vozidel pro Android, která dbá na soukromí. Evidujte údržbu, tankování a nabíjení elektromobilů, náklady, úpravy, doklady a jízdy všech svých vozidel na jednom místě. Bez reklam, bez sledování a bez účtu – a funguje zcela offline.
+Vectura Garage je aplikace pro správu vozidel pro Android, která dbá na soukromí. Evidujte údržbu, tankování a nabíjení elektromobilů, náklady, úpravy, doklady a jízdy všech svých vozidel na jednom místě. Bez reklam, bez sledování a bez účtu – a funguje zcela offline.
 
 <b>Vozidla</b>
 <ul>
@@ -57,4 +57,4 @@ Garage je aplikace pro správu vozidel pro Android, která dbá na soukromí. Ev
 <li>K dispozici v češtině, angličtině, němčině, francouzštině, španělštině, italštině, portugalštině, nizozemštině, polštině, ruštině, turečtině, zjednodušené čínštině a urdštině</li>
 </ul>
 
-Garage je 100% svobodný software s otevřeným zdrojovým kódem pod licencí MIT. Pokud je pro vás užitečný, můžete vývoj podpořit přes Buy Me a Coffee.
+Vectura Garage je 100% svobodný software s otevřeným zdrojovým kódem pod licencí MIT. Pokud je pro vás užitečný, můžete vývoj podpořit přes Buy Me a Coffee.

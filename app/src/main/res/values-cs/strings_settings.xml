@@ -22,7 +22,7 @@
     <string name="settings_header_data">Data a synchronizace</string>
     <string name="settings_data_summary">Export/import záloh, místní automatické zálohování, cloudová synchronizace WebDAV, LubeLogger, vymazání dat</string>
     <string name="settings_header_app_info">Informace o aplikaci</string>
-    <string name="settings_about_title">O aplikaci Garage</string>
+    <string name="settings_about_title">O aplikaci Vectura Garage</string>
     <string name="settings_version">Verze %1$s</string>
     <string name="settings_version_full">Verze %1$s (%2$d)</string>
     <string name="settings_license">Licence</string>
@@ -58,7 +58,7 @@
     <string name="settings_password_unchanged">Heslo (beze změny)</string>
     <string name="settings_test_connection">Otestovat připojení</string>
     <string name="settings_local_backup_title">Automatické zálohování do místní složky</string>
-    <string name="settings_local_backup_description">Při každé změně v aplikaci Garage automaticky uloží zálohu ve formátu zip (garage-backup.zip) do složky v telefonu. Tuto složku můžete synchronizovat pomocí vlastních nebo jiných cloudových aplikací.</string>
+    <string name="settings_local_backup_description">Při každé změně v aplikaci Vectura Garage automaticky uloží zálohu ve formátu zip (garage-backup.zip) do složky v telefonu. Tuto složku můžete synchronizovat pomocí vlastních nebo jiných cloudových aplikací.</string>
     <string name="settings_backup_folder_label">Složka zálohy:</string>
     <string name="settings_select_folder">Vybrat složku</string>
     <string name="settings_change_folder">Změnit složku</string>
@@ -140,7 +140,7 @@
     <string name="reminders_header_push">Push oznámení</string>
     <string name="reminders_permission_title">Oprávnění k oznámením</string>
     <string name="reminders_permission_granted">Uděleno — připomínky a upozornění na vypršení platnosti mohou být doručovány.</string>
-    <string name="reminders_permission_denied">Neuděleno — klepnutím povolíte aplikaci Garage odesílat oznámení.</string>
+    <string name="reminders_permission_denied">Neuděleno — klepnutím povolíte aplikaci Vectura Garage odesílat oznámení.</string>
     <string name="reminders_test_title">Odeslat testovací oznámení</string>
     <string name="reminders_test_summary">Odešle ukázkové oznámení pro ověření, že push oznámení fungují správně.</string>
     <string name="reminders_overdue_repeat_title">Připomínat položky po termínu</string>
@@ -184,15 +184,15 @@
     <string name="backup_clear">Vymazat všechna data</string>
     <string name="backup_clear_summary">Trvale smazat všechna vozidla, záznamy, připomínky a fotky.</string>
     <string name="backup_clear_title">Vymazat všechna data?</string>
-    <string name="backup_clear_message">Trvale smaže všechna vozidla, záznamy o údržbě, připomínky a fotky uložené v aplikaci Garage. Tuto akci nelze vrátit zpět.</string>
+    <string name="backup_clear_message">Trvale smaže všechna vozidla, záznamy o údržbě, připomínky a fotky uložené v aplikaci Vectura Garage. Tuto akci nelze vrátit zpět.</string>
     <string name="backup_clear_confirm">Smazat vše</string>
     <string name="backup_restart_title">Je nutný restart</string>
-    <string name="backup_restart_message">Vaše data byla obnovena. Aplikace Garage se musí restartovat, aby je načetla.</string>
+    <string name="backup_restart_message">Vaše data byla obnovena. Aplikace Vectura Garage se musí restartovat, aby je načetla.</string>
     <string name="backup_restart_now">Restartovat nyní</string>
 
     <!-- Settings: LubeLogger -->
     <string name="ll_config_title">Připojení k LubeLogger</string>
-    <string name="ll_config_description">Propojte Garage s vlastní instancí LubeLogger a automaticky synchronizujte záznamy.</string>
+    <string name="ll_config_description">Propojte Vectura Garage s vlastní instancí LubeLogger a automaticky synchronizujte záznamy.</string>
     <string name="ll_server_units">Jednotky serveru LubeLogger</string>
     <string name="ll_units_imperial">Imperiální (mi/gal)</string>
     <string name="ll_units_metric">Metrické (km/l)</string>
@@ -216,7 +216,7 @@
     <string name="msg_ll_sync_done">Synchronizace LubeLogger dokončena.</string>
     <string name="msg_ll_sync_failed">Synchronizace LubeLogger selhala: %1$s</string>
     <string name="msg_test_sent">Testovací oznámení odesláno.</string>
-    <string name="msg_notifications_disabled">Oznámení jsou pro aplikaci Garage vypnutá. Povolte je, abyste dostávali testovací oznámení a připomínky.</string>
+    <string name="msg_notifications_disabled">Oznámení jsou pro aplikaci Vectura Garage vypnutá. Povolte je, abyste dostávali testovací oznámení a připomínky.</string>
     <string name="msg_ble_scan_failed">Vyhledávání Bluetooth LE selhalo. Ujistěte se, že je Bluetooth zapnuté.</string>
     <string name="msg_export_ok">Záloha byla úspěšně exportována.</string>
     <string name="msg_export_failed">Export selhal: %1$s</string>

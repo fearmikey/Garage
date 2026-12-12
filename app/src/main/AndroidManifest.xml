@@ -81,6 +81,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:label="@string/launcher_name"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Garage">
             <intent-filter>
@@ -94,7 +95,8 @@
 
         <receiver
             android:name=".widget.GarageWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/launcher_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -105,7 +107,8 @@
 
         <receiver
             android:name=".widget.LogFuelWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/launcher_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -116,7 +119,8 @@
 
         <receiver
             android:name=".widget.QuickActionsWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/launcher_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -127,7 +131,8 @@
 
         <receiver
             android:name=".widget.UpdateOdometerWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/launcher_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

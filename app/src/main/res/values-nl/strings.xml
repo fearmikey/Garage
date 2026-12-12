@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Systeemstandaard</string>
@@ -20,7 +20,7 @@
     <string name="language_selection">Taal</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Welkom bij Garage</string>
+    <string name="startup_welcome_title">Welkom bij Vectura Garage</string>
     <string name="startup_measurement_system_title">Meetsysteem</string>
     <string name="startup_measurement_system_subtitle">Kies hoe afstanden, brandstofvolume en verbruik worden weergegeven.</string>
     <string name="startup_metric_title">Metrisch systeem</string>
@@ -44,7 +44,7 @@
     <string name="startup_permission_granted">Machtiging verleend</string>
     <string name="startup_grant_permission">Machtiging verlenen</string>
     <string name="startup_support_title">Ontwikkeling ondersteunen</string>
-    <string name="startup_support_subtitle">Garage is volledig gratis en open-source. Als je de app nuttig vindt, overweeg dan het project te steunen!</string>
+    <string name="startup_support_subtitle">Vectura Garage is volledig gratis en open-source. Als je de app nuttig vindt, overweeg dan het project te steunen!</string>
     <string name="startup_buy_coffee_title">Koop een kop koffie</string>
     <string name="startup_buy_coffee_button">Steun via Buy Me a Coffee</string>
     <string name="startup_affiliate_title">Affiliate-links inschakelen</string>
@@ -216,7 +216,7 @@
     <string name="obd_clear_codes_confirm_title">Foutcodes wissen?</string>
     <string name="obd_clear_codes_confirm_message">Schakel de motor uit maar laat het contact aan voor het beste resultaat.\n\nDit schakelt het motorlampje uit en reset de emissiemonitors.</string>
     <string name="obd_permission_title">Bluetooth-toestemming vereist</string>
-    <string name="obd_permission_message">Garage heeft Bluetooth-toestemming nodig om te communiceren met je OBD2-adapter. Er verlaat geen data je apparaat.</string>
+    <string name="obd_permission_message">Vectura Garage heeft Bluetooth-toestemming nodig om te communiceren met je OBD2-adapter. Er verlaat geen data je apparaat.</string>
     <string name="obd_permission_action">Toestemming verlenen</string>
     <string name="obd_no_adapter_title">Geen OBD2-adapter geselecteerd</string>
     <string name="obd_no_adapter_message">Sluit een Bluetooth OBD2-adapter aan op de diagnosepoort van je voertuig en koppel deze met je telefoon.\n\nLees &amp; wis foutcodes, controleer emissiemonitors en bekijk live gegevens.</string>
@@ -289,14 +289,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Adapter vergeten</string>
-    <string name="obd_picker_classic_permission_hint">Garage heeft Bluetooth-toestemming nodig om gekoppelde adapters te tonen.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage heeft Bluetooth-toestemming nodig om gekoppelde adapters te tonen.</string>
     <string name="obd_picker_allow_bluetooth">Bluetooth-toegang toestaan</string>
     <string name="obd_picker_classic_empty">Geen gekoppelde Bluetooth-apparaten gevonden. Sluit de OBD2-adapter aan, zet het contact aan en koppel in de Bluetooth-instellingen (PIN is meestal 1234 of 0000).</string>
     <string name="obd_picker_classic_hint">Kies de aangesloten adapter. Waarschijnlijke OBD2-adapters staan bovenaan.</string>
     <string name="obd_picker_pair_new">Nieuw apparaat koppelen</string>
     <string name="obd_picker_refresh_list">Lijst vernieuwen</string>
     <string name="obd_picker_ble_hint">Bluetooth LE-adapters hoeven niet te worden gekoppeld. Sluit aan, zet contact aan en scan.</string>
-    <string name="obd_picker_ble_location_hint">Op Android 11 en ouder werkt scannen alleen met de locatietoestemming en met locatie ingeschakeld. Garage gebruikt dit alleen om adapters te vinden.</string>
+    <string name="obd_picker_ble_location_hint">Op Android 11 en ouder werkt scannen alleen met de locatietoestemming en met locatie ingeschakeld. Vectura Garage gebruikt dit alleen om adapters te vinden.</string>
     <string name="obd_picker_ble_empty">Nog geen Bluetooth LE-apparaten gevonden.</string>
     <string name="obd_picker_scanning">Scannen…</string>
     <string name="obd_picker_scan_for_adapters">Zoeken naar adapters</string>

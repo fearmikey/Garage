@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Импорт из других приложений</string>
     <string name="import_entry_summary">Заправки и расходы на обслуживание из Spritmonitor, Fuelly, Fuelio или любого CSV-файла</string>
-    <string name="import_intro">Выберите CSV-экспорт из другого приложения. Garage распознаёт экспорт Spritmonitor (заправки и расходы), экспорт Fuelly и CSV-копии Fuelio; для любого другого CSV вы сами сопоставляете столбцы. Записи добавляются к выбранному автомобилю; ничего не удаляется, а записи, которые уже есть в Garage, пропускаются.</string>
+    <string name="import_intro">Выберите CSV-экспорт из другого приложения. Vectura Garage распознаёт экспорт Spritmonitor (заправки и расходы), экспорт Fuelly и CSV-копии Fuelio; для любого другого CSV вы сами сопоставляете столбцы. Записи добавляются к выбранному автомобилю; ничего не удаляется, а записи, которые уже есть в Vectura Garage, пропускаются.</string>
     <string name="import_choose_file">Выбрать файл</string>
     <string name="import_file">Файл: %1$s</string>
     <string name="import_detected">Формат: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Предпросмотр</string>
     <string name="import_preview_fuel">Заправок к добавлению: %1$d</string>
     <string name="import_preview_maintenance">Записей обслуживания к добавлению: %1$d</string>
-    <string name="import_preview_duplicates">Уже в Garage (пропущено): %1$d</string>
+    <string name="import_preview_duplicates">Уже в Vectura Garage (пропущено): %1$d</string>
     <string name="import_preview_other_costs">Пропущено других расходов: %1$d</string>
     <string name="import_preview_skipped">Пропущено нечитаемых или нетопливных строк: %1$d</string>
     <string name="import_preview_range">Даты: %1$s – %2$s</string>

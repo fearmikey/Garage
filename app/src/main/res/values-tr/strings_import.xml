@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">Diğer uygulamalardan içe aktar</string>
     <string name="import_entry_summary">Spritmonitor, Fuelly, Fuelio veya herhangi bir CSV dosyasından yakıt ve bakım masrafları</string>
-    <string name="import_intro">Başka bir uygulamadan alınmış bir CSV dışa aktarımı seçin. Garage, Spritmonitor dışa aktarımlarını (yakıt alımları ve masraflar), Fuelly dışa aktarımlarını ve Fuelio CSV yedeklerini tanır; diğer CSV dosyalarında sütunları siz eşleştirirsiniz. Kayıtlar seçtiğiniz araca eklenir; hiçbir şey silinmez ve Garage\'da zaten bulunan kayıtlar atlanır.</string>
+    <string name="import_intro">Başka bir uygulamadan alınmış bir CSV dışa aktarımı seçin. Vectura Garage, Spritmonitor dışa aktarımlarını (yakıt alımları ve masraflar), Fuelly dışa aktarımlarını ve Fuelio CSV yedeklerini tanır; diğer CSV dosyalarında sütunları siz eşleştirirsiniz. Kayıtlar seçtiğiniz araca eklenir; hiçbir şey silinmez ve Vectura Garage\'da zaten bulunan kayıtlar atlanır.</string>
     <string name="import_choose_file">Dosya seçin</string>
     <string name="import_file">Dosya: %1$s</string>
     <string name="import_detected">Biçim: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">Önizleme</string>
     <string name="import_preview_fuel">Eklenecek yakıt alımı: %1$d</string>
     <string name="import_preview_maintenance">Eklenecek bakım kaydı: %1$d</string>
-    <string name="import_preview_duplicates">Zaten Garage\'da (atlandı): %1$d</string>
+    <string name="import_preview_duplicates">Zaten Vectura Garage\'da (atlandı): %1$d</string>
     <string name="import_preview_other_costs">Dışarıda bırakılan diğer masraf: %1$d</string>
     <string name="import_preview_skipped">Atlanan okunamayan veya yakıt dışı satır: %1$d</string>
     <string name="import_preview_range">Tarihler: %1$s – %2$s</string>

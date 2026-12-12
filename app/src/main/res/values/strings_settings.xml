@@ -20,7 +20,7 @@
     <string name="settings_header_data">Data &amp; Synchronization</string>
     <string name="settings_data_summary">Export/import backups, local auto-backup, WebDAV cloud sync, LubeLogger, clear data</string>
     <string name="settings_header_app_info">App Information</string>
-    <string name="settings_about_title">About Garage</string>
+    <string name="settings_about_title">About Vectura Garage</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_version_full">Version %1$s (%2$d)</string>
     <string name="settings_license">License</string>
@@ -56,7 +56,7 @@
     <string name="settings_password_unchanged">Password (unchanged)</string>
     <string name="settings_test_connection">Test connection</string>
     <string name="settings_local_backup_title">Local Folder Auto-Backup</string>
-    <string name="settings_local_backup_description">Automatically saves a backup zip (garage-backup.zip) to a folder on your phone whenever changes are made in Garage. You can sync this folder with custom or 3rd-party cloud storage apps.</string>
+    <string name="settings_local_backup_description">Automatically saves a backup zip (garage-backup.zip) to a folder on your phone whenever changes are made in Vectura Garage. You can sync this folder with custom or 3rd-party cloud storage apps.</string>
     <string name="settings_backup_folder_label">Backup Folder:</string>
     <string name="settings_select_folder">Select Folder</string>
     <string name="settings_change_folder">Change Folder</string>
@@ -71,7 +71,7 @@
     </plurals>
     <string name="settings_doc_window_title">Document Expiration Notice Window</string>
     <string name="settings_select_accent">Select Accent Color</string>
-    <string name="palette_garage_blue">Garage Blue</string>
+    <string name="palette_garage_blue">Vectura Blue</string>
     <string name="palette_racing_red">Racing Red</string>
     <string name="palette_racing_green">Racing Green</string>
     <string name="palette_tuner_amber">Tuner Amber</string>
@@ -136,7 +136,7 @@
     <string name="reminders_header_push">Push Notifications</string>
     <string name="reminders_permission_title">Notification Permission</string>
     <string name="reminders_permission_granted">Granted — reminders and expiration alerts can be delivered.</string>
-    <string name="reminders_permission_denied">Not granted — tap to allow Garage to send notifications.</string>
+    <string name="reminders_permission_denied">Not granted — tap to allow Vectura Garage to send notifications.</string>
     <string name="reminders_test_title">Send Test Notification</string>
     <string name="reminders_test_summary">Send a sample notification to verify push notifications are working correctly.</string>
     <string name="reminders_overdue_repeat_title">Remind me about overdue items</string>
@@ -180,15 +180,15 @@
     <string name="backup_clear">Clear All Data</string>
     <string name="backup_clear_summary">Permanently delete all vehicles, records, reminders, and photos.</string>
     <string name="backup_clear_title">Clear All Data?</string>
-    <string name="backup_clear_message">This will permanently delete all vehicles, maintenance records, reminders, and photos stored in Garage. This action cannot be undone.</string>
+    <string name="backup_clear_message">This will permanently delete all vehicles, maintenance records, reminders, and photos stored in Vectura Garage. This action cannot be undone.</string>
     <string name="backup_clear_confirm">Delete Everything</string>
     <string name="backup_restart_title">Restart required</string>
-    <string name="backup_restart_message">Your data has been restored. Garage needs to restart to load it.</string>
+    <string name="backup_restart_message">Your data has been restored. Vectura Garage needs to restart to load it.</string>
     <string name="backup_restart_now">Restart now</string>
 
     <!-- Settings: LubeLogger -->
     <string name="ll_config_title">LubeLogger Connection</string>
-    <string name="ll_config_description">Connect Garage to your self-hosted LubeLogger instance to automatically sync records.</string>
+    <string name="ll_config_description">Connect Vectura Garage to your self-hosted LubeLogger instance to automatically sync records.</string>
     <string name="ll_server_units">LubeLogger Server Units</string>
     <string name="ll_units_imperial">Imperial (mi/gal)</string>
     <string name="ll_units_metric">Metric (km/L)</string>
@@ -210,7 +210,7 @@
     <string name="msg_ll_sync_done">LubeLogger sync completed.</string>
     <string name="msg_ll_sync_failed">LubeLogger sync failed: %1$s</string>
     <string name="msg_test_sent">Test notification sent.</string>
-    <string name="msg_notifications_disabled">Notifications are disabled for Garage. Enable them to receive test notifications and reminders.</string>
+    <string name="msg_notifications_disabled">Notifications are disabled for Vectura Garage. Enable them to receive test notifications and reminders.</string>
     <string name="msg_ble_scan_failed">Bluetooth LE scan failed. Make sure Bluetooth is on.</string>
     <string name="msg_export_ok">Backup exported successfully.</string>
     <string name="msg_export_failed">Export failed: %1$s</string>

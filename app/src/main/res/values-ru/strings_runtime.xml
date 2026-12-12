@@ -70,9 +70,9 @@
     <string name="backup_error_local_unknown">Неизвестная ошибка при записи резервной копии в локальную папку.</string>
     <string name="backup_error_open_file">Не удалось открыть выбранный файл резервной копии.</string>
     <string name="backup_error_invalid_entry">Файл резервной копии содержит недопустимую запись: %1$s</string>
-    <string name="backup_error_missing_db">Этот файл не похож на резервную копию Garage (нет базы данных).</string>
-    <string name="backup_error_unreadable_db">Этот файл не похож на корректную резервную копию Garage (база данных не читается).</string>
-    <string name="backup_error_newer_version">Эта резервная копия создана более новой версией Garage и не может быть восстановлена здесь. Обновите приложение и повторите попытку.</string>
+    <string name="backup_error_missing_db">Этот файл не похож на резервную копию Vectura Garage (нет базы данных).</string>
+    <string name="backup_error_unreadable_db">Этот файл не похож на корректную резервную копию Vectura Garage (база данных не читается).</string>
+    <string name="backup_error_newer_version">Эта резервная копия создана более новой версией Vectura Garage и не может быть восстановлена здесь. Обновите приложение и повторите попытку.</string>
     <string name="backup_error_import_unknown">Неизвестная ошибка при импорте резервной копии.</string>
 
     <!-- WebDAV / LubeLogger -->

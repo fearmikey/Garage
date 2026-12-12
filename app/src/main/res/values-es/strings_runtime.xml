@@ -67,9 +67,9 @@
     <string name="backup_error_local_unknown">Error desconocido al escribir la copia en la carpeta local.</string>
     <string name="backup_error_open_file">No se pudo abrir el archivo de copia seleccionado.</string>
     <string name="backup_error_invalid_entry">El archivo de copia contiene una entrada no válida: %1$s</string>
-    <string name="backup_error_missing_db">Este archivo no parece una copia de Garage (falta la base de datos).</string>
-    <string name="backup_error_unreadable_db">Este archivo no parece una copia válida de Garage (base de datos ilegible).</string>
-    <string name="backup_error_newer_version">Esta copia se creó con una versión más reciente de Garage y no se puede restaurar aquí. Actualiza la aplicación y vuelve a intentarlo.</string>
+    <string name="backup_error_missing_db">Este archivo no parece una copia de Vectura Garage (falta la base de datos).</string>
+    <string name="backup_error_unreadable_db">Este archivo no parece una copia válida de Vectura Garage (base de datos ilegible).</string>
+    <string name="backup_error_newer_version">Esta copia se creó con una versión más reciente de Vectura Garage y no se puede restaurar aquí. Actualiza la aplicación y vuelve a intentarlo.</string>
     <string name="backup_error_import_unknown">Error desconocido al importar la copia de seguridad.</string>
 
     <!-- WebDAV / LubeLogger -->

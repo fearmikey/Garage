@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server two-way sync settings -->
-    <string name="sync_entry_title">Garage Server sync</string>
-    <string name="sync_entry_summary">Two-way sync with your self-hosted Garage Server</string>
-    <string name="sync_intro">Garage keeps working offline. When you\'re connected, changes from this phone, your other devices and the Garage Server website are merged. If two devices change the same record, the newest edit wins and the other version is kept in the conflict log.</string>
+    <!-- Vectura Garage Server two-way sync settings -->
+    <string name="sync_entry_title">Vectura Garage Server sync</string>
+    <string name="sync_entry_summary">Two-way sync with your self-hosted Vectura Garage Server</string>
+    <string name="sync_intro">Vectura Garage keeps working offline. When you\'re connected, changes from this phone, your other devices and the Vectura Garage Server website are merged. If two devices change the same record, the newest edit wins and the other version is kept in the conflict log.</string>
     <string name="sync_server_url">Server URL</string>
     <string name="sync_username">Username</string>
     <string name="sync_app_password">App password</string>
     <string name="sync_device_name">Device name</string>
     <string name="sync_test">Test connection</string>
-    <string name="sync_test_ok">Connected to Garage Server</string>
+    <string name="sync_test_ok">Connected to Vectura Garage Server</string>
     <string name="sync_saved">Saved</string>
     <string name="sync_http_warning">Use HTTPS, unless the server is on your home network or Tailscale.</string>
     <string name="sync_enable">Sync automatically</string>
     <string name="sync_enable_summary">Shortly after each change, every 15 minutes and when the app starts</string>
     <string name="sync_settings">Sync settings</string>
     <string name="sync_settings_summary">Units, currency, theme, cost totals, reimbursement rate, reminder windows, hidden tabs, dashboard cards and default vehicle</string>
-    <string name="sync_settings_unsupported">This server doesn\'t sync settings yet. Update Garage Server.</string>
+    <string name="sync_settings_unsupported">This server doesn\'t sync settings yet. Update Vectura Garage Server.</string>
     <string name="sync_now">Sync now</string>
     <string name="sync_status_never">Never synced</string>
     <string name="sync_status_running">Syncing…</string>

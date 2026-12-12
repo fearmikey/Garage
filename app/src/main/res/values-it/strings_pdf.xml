@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — Libretto di manutenzione e storico</string>
+    <string name="pdf_footer">Vectura Garage — Libretto di manutenzione e storico</string>
     <string name="pdf_page_of">Pagina %1$d di %2$d</string>
     <string name="pdf_header_continued_title">LIBRETTO DI MANUTENZIONE E STORICO — %1$s</string>
     <string name="pdf_continued">Segue</string>

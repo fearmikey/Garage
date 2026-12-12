@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">Sistem Varsayılanı</string>
@@ -20,7 +20,7 @@
     <string name="language_selection">Dil</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Garage\'a Hoş Geldiniz</string>
+    <string name="startup_welcome_title">Vectura Garage\'a Hoş Geldiniz</string>
     <string name="startup_measurement_system_title">Ölçü Sistemi</string>
     <string name="startup_measurement_system_subtitle">Mesafe, yakıt hacmi ve tüketimin nasıl gösterileceğini seçin.</string>
     <string name="startup_metric_title">Metrik Sistem</string>
@@ -44,7 +44,7 @@
     <string name="startup_permission_granted">İzin Verildi</string>
     <string name="startup_grant_permission">İzin Ver</string>
     <string name="startup_support_title">Geliştirmeyi Destekleyin</string>
-    <string name="startup_support_subtitle">Garage tamamen ücretsiz ve açık kaynaklı bir yazılımdır. Faydalı buluyorsanız desteğinizi esirgemeyin!</string>
+    <string name="startup_support_subtitle">Vectura Garage tamamen ücretsiz ve açık kaynaklı bir yazılımdır. Faydalı buluyorsanız desteğinizi esirgemeyin!</string>
     <string name="startup_buy_coffee_title">Kahve Ismarla</string>
     <string name="startup_buy_coffee_button">Buy Me a Coffeeüzerinden Destek Olun</string>
     <string name="startup_affiliate_title">Ortaklık Bağlantılarını Etkinleştir</string>
@@ -216,7 +216,7 @@
     <string name="obd_clear_codes_confirm_title">Arıza kodları silinsin mi?</string>
     <string name="obd_clear_codes_confirm_message">En iyi sonuçlar için motoru kapatın ancak kontağı açık bırakın.\n\nBu işlem motor arıza lambasını söndürür ve emisyon monitörlerini sıfırlar.</string>
     <string name="obd_permission_title">Bluetooth İzni Gerekli</string>
-    <string name="obd_permission_message">Garage, OBD2 adaptörünüzle iletişim kurmak için Bluetooth iznine ihtiyaç duyar. Hiçbir veri cihazınızdan dışarı çıkmaz.</string>
+    <string name="obd_permission_message">Vectura Garage, OBD2 adaptörünüzle iletişim kurmak için Bluetooth iznine ihtiyaç duyar. Hiçbir veri cihazınızdan dışarı çıkmaz.</string>
     <string name="obd_permission_action">İzin Ver</string>
     <string name="obd_no_adapter_title">OBD2 Adaptörü Seçilmedi</string>
     <string name="obd_no_adapter_message">Aracınızın teşhis soketine bir Bluetooth OBD2 adaptörü takın ve telefonunuzla eşleştirin.\n\nArıza kodlarını okuyun ve silin, emisyon durumunu kontrol edin ve canlı verileri izleyin.</string>
@@ -289,14 +289,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">Adaptörü Unut</string>
-    <string name="obd_picker_classic_permission_hint">Garage, eşleşmiş adaptörlerinizi listelemek için Bluetooth iznine ihtiyaç duyar.</string>
+    <string name="obd_picker_classic_permission_hint">Vectura Garage, eşleşmiş adaptörlerinizi listelemek için Bluetooth iznine ihtiyaç duyar.</string>
     <string name="obd_picker_allow_bluetooth">Bluetooth Erişimine İzin Ver</string>
     <string name="obd_picker_classic_empty">Eşleşmiş Bluetooth cihazı bulunamadı. OBD2 adaptörünüzü takın, kontağı açın ve telefonunuzun Bluetooth ayarlarından eşleştirin (PIN genellikle 1234 veya 0000\'dır).</string>
     <string name="obd_picker_classic_hint">Aracınıza takılı adaptörü seçin. Muhtemel OBD2 adaptörleri üstte listelenir.</string>
     <string name="obd_picker_pair_new">Yeni Cihaz Eşleştir</string>
     <string name="obd_picker_refresh_list">Listeyi Yenile</string>
     <string name="obd_picker_ble_hint">Bluetooth LE adaptörlerinin eşleştirilmesine gerek yoktur. Adaptörü takın, kontağı açın ve tarayın.</string>
-    <string name="obd_picker_ble_location_hint">Android 11 ve önceki sürümlerde tarama için konum izni ve konumun açık olması gerekir. Garage bunu yalnızca adaptörleri bulmak için kullanır.</string>
+    <string name="obd_picker_ble_location_hint">Android 11 ve önceki sürümlerde tarama için konum izni ve konumun açık olması gerekir. Vectura Garage bunu yalnızca adaptörleri bulmak için kullanır.</string>
     <string name="obd_picker_ble_empty">Henüz Bluetooth LE cihazı bulunamadı.</string>
     <string name="obd_picker_scanning">Taranıyor…</string>
     <string name="obd_picker_scan_for_adapters">Adaptörleri Ara</string>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="sync_entry_title">Synchronizacja z Garage Server</string>
-    <string name="sync_entry_summary">Dwukierunkowa synchronizacja z własnym serwerem Garage Server</string>
-    <string name="sync_intro">Garage nadal działa offline. Po połączeniu zmiany z tego telefonu, innych urządzeń i strony Garage Server są scalane. Jeśli dwa urządzenia zmienią ten sam wpis, wygrywa najnowsza zmiana, a druga wersja trafia do dziennika konfliktów.</string>
+    <string name="sync_entry_title">Synchronizacja z Vectura Garage Server</string>
+    <string name="sync_entry_summary">Dwukierunkowa synchronizacja z własnym serwerem Vectura Garage Server</string>
+    <string name="sync_intro">Vectura Garage nadal działa offline. Po połączeniu zmiany z tego telefonu, innych urządzeń i strony Vectura Garage Server są scalane. Jeśli dwa urządzenia zmienią ten sam wpis, wygrywa najnowsza zmiana, a druga wersja trafia do dziennika konfliktów.</string>
     <string name="sync_server_url">Adres serwera</string>
     <string name="sync_username">Nazwa użytkownika</string>
     <string name="sync_app_password">Hasło aplikacji</string>
     <string name="sync_device_name">Nazwa urządzenia</string>
     <string name="sync_test">Testuj połączenie</string>
-    <string name="sync_test_ok">Połączono z Garage Server</string>
+    <string name="sync_test_ok">Połączono z Vectura Garage Server</string>
     <string name="sync_saved">Zapisano</string>
     <string name="sync_http_warning">Używaj HTTPS, chyba że serwer jest w sieci domowej lub w Tailscale.</string>
     <string name="sync_enable">Synchronizuj automatycznie</string>
     <string name="sync_enable_summary">Krótko po każdej zmianie, co 15 minut i przy uruchomieniu aplikacji</string>
     <string name="sync_settings">Synchronizuj ustawienia</string>
     <string name="sync_settings_summary">Jednostki, waluta, motyw, sumy kosztów, stawka zwrotu, okna przypomnień, ukryte karty, karty pulpitu i domyślny pojazd</string>
-    <string name="sync_settings_unsupported">Ten serwer nie synchronizuje jeszcze ustawień. Zaktualizuj Garage Server.</string>
+    <string name="sync_settings_unsupported">Ten serwer nie synchronizuje jeszcze ustawień. Zaktualizuj Vectura Garage Server.</string>
     <string name="sync_now">Synchronizuj teraz</string>
     <string name="sync_status_never">Nigdy nie synchronizowano</string>
     <string name="sync_status_running">Synchronizacja…</string>

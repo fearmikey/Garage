@@ -16,8 +16,8 @@
     <string name="currency_select_title">选择货币</string>
     <string name="currency_search">搜索货币…</string>
     <string name="currency_none_found">未找到匹配的货币。</string>
-    <string name="bmac_title">支持 Garage</string>
-    <string name="bmac_message">喜欢 Garage 吗？如果这款应用对您有帮助，欢迎支持它的开源开发！</string>
+    <string name="bmac_title">支持 Vectura Garage</string>
+    <string name="bmac_message">喜欢 Vectura Garage 吗？如果这款应用对您有帮助，欢迎支持它的开源开发！</string>
     <string name="bmac_dont_ask">不再询问</string>
     <string name="bmac_later">以后再说</string>
     <string name="status_overdue">已逾期</string>

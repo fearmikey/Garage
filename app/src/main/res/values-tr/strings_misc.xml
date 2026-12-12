@@ -11,8 +11,8 @@
     <string name="currency_select_title">Para birimi seç</string>
     <string name="currency_search">Para birimi ara…</string>
     <string name="currency_none_found">Eşleşen para birimi bulunamadı.</string>
-    <string name="bmac_title">Garage\'ı destekleyin</string>
-    <string name="bmac_message">Garage\'ı beğendiniz mi? Uygulama işinize yarıyorsa açık kaynak geliştirmesini desteklemeyi düşünün!</string>
+    <string name="bmac_title">Vectura Garage\'ı destekleyin</string>
+    <string name="bmac_message">Vectura Garage\'ı beğendiniz mi? Uygulama işinize yarıyorsa açık kaynak geliştirmesini desteklemeyi düşünün!</string>
     <string name="bmac_dont_ask">Tekrar sorma</string>
     <string name="bmac_later">Belki sonra</string>
     <string name="status_overdue">Gecikmiş</string>

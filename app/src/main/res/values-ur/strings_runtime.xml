@@ -65,9 +65,9 @@
     <string name="backup_error_local_unknown">مقامی فولڈر میں بیک اپ لکھتے وقت نامعلوم خرابی۔</string>
     <string name="backup_error_open_file">منتخب بیک اپ فائل نہیں کھل سکی۔</string>
     <string name="backup_error_invalid_entry">بیک اپ فائل میں ایک غلط اندراج ہے: %1$s</string>
-    <string name="backup_error_missing_db">یہ فائل Garage بیک اپ نہیں لگتی (ڈیٹا بیس موجود نہیں)۔</string>
-    <string name="backup_error_unreadable_db">یہ فائل درست Garage بیک اپ نہیں لگتی (ڈیٹا بیس پڑھا نہیں جا سکتا)۔</string>
-    <string name="backup_error_newer_version">یہ بیک اپ Garage کے نئے ورژن سے بنایا گیا تھا اور یہاں بحال نہیں ہو سکتا۔ ایپ اپ ڈیٹ کریں، پھر یہ بیک اپ دوبارہ بحال کرنے کی کوشش کریں۔</string>
+    <string name="backup_error_missing_db">یہ فائل Vectura Garage بیک اپ نہیں لگتی (ڈیٹا بیس موجود نہیں)۔</string>
+    <string name="backup_error_unreadable_db">یہ فائل درست Vectura Garage بیک اپ نہیں لگتی (ڈیٹا بیس پڑھا نہیں جا سکتا)۔</string>
+    <string name="backup_error_newer_version">یہ بیک اپ Vectura Garage کے نئے ورژن سے بنایا گیا تھا اور یہاں بحال نہیں ہو سکتا۔ ایپ اپ ڈیٹ کریں، پھر یہ بیک اپ دوبارہ بحال کرنے کی کوشش کریں۔</string>
     <string name="backup_error_import_unknown">بیک اپ درآمد کرتے وقت نامعلوم خرابی۔</string>
 
     <!-- WebDAV / LubeLogger -->

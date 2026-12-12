@@ -1,4 +1,4 @@
-Garage ist eine datenschutzfreundliche App zur Fahrzeugverwaltung für Android. Erfassen Sie Wartung, Tankvorgänge und E-Ladevorgänge, Kosten, Umbauten, Dokumente und Fahrten all Ihrer Fahrzeuge an einem Ort. Ohne Werbung, ohne Tracker, ohne Konto – und vollständig offline nutzbar.
+Vectura Garage ist eine datenschutzfreundliche App zur Fahrzeugverwaltung für Android. Erfassen Sie Wartung, Tankvorgänge und E-Ladevorgänge, Kosten, Umbauten, Dokumente und Fahrten all Ihrer Fahrzeuge an einem Ort. Ohne Werbung, ohne Tracker, ohne Konto – und vollständig offline nutzbar.
 
 <b>Fahrzeuge</b>
 <ul>
@@ -57,4 +57,4 @@ Garage ist eine datenschutzfreundliche App zur Fahrzeugverwaltung für Android. 
 <li>Verfügbar auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Russisch, Türkisch und vereinfachtem Chinesisch</li>
 </ul>
 
-Garage ist zu 100 % freie und quelloffene Software unter der MIT-Lizenz. Wenn Ihnen die App gefällt, können Sie die Entwicklung über Buy Me a Coffee unterstützen.
+Vectura Garage ist zu 100 % freie und quelloffene Software unter der MIT-Lizenz. Wenn Ihnen die App gefällt, können Sie die Entwicklung über Buy Me a Coffee unterstützen.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Garage Server sync: first sync when the phone and the server both have data -->
+    <!-- Vectura Garage Server sync: first sync when the phone and the server both have data -->
     <string name="sync_first_title">Telefon i serwer mają już dane</string>
     <string name="sync_first_message">To pierwsza synchronizacja z tym serwerem, a oba mają wpisy. Jak je połączyć?</string>
     <string name="sync_first_replace">Zastąp dane w telefonie</string>

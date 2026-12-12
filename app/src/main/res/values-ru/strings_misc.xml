@@ -11,8 +11,8 @@
     <string name="currency_select_title">Выбор валюты</string>
     <string name="currency_search">Поиск валют…</string>
     <string name="currency_none_found">Подходящих валют не найдено.</string>
-    <string name="bmac_title">Поддержите Garage</string>
-    <string name="bmac_message">Нравится Garage? Если приложение полезно, поддержите его открытую разработку!</string>
+    <string name="bmac_title">Поддержите Vectura Garage</string>
+    <string name="bmac_message">Нравится Vectura Garage? Если приложение полезно, поддержите его открытую разработку!</string>
     <string name="bmac_dont_ask">Больше не спрашивать</string>
     <string name="bmac_later">Может, позже</string>
     <string name="status_overdue">Просрочено</string>

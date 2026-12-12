@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pdf_footer">Garage — Araç bakım ve geçmiş kitapçığı</string>
+    <string name="pdf_footer">Vectura Garage — Araç bakım ve geçmiş kitapçığı</string>
     <string name="pdf_page_of">Sayfa %1$d / %2$d</string>
     <string name="pdf_header_continued_title">ARAÇ BAKIM VE GEÇMİŞ KİTAPÇIĞI — %1$s</string>
     <string name="pdf_continued">Devamı</string>

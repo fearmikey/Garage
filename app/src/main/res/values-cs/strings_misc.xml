@@ -16,8 +16,8 @@
     <string name="currency_select_title">Vybrat měnu</string>
     <string name="currency_search">Hledat měny…</string>
     <string name="currency_none_found">Nebyly nalezeny žádné odpovídající měny.</string>
-    <string name="bmac_title">Podpořte Garage</string>
-    <string name="bmac_message">Líbí se vám Garage? Pokud vám aplikace pomáhá, zvažte podporu jejího open-source vývoje!</string>
+    <string name="bmac_title">Podpořte Vectura Garage</string>
+    <string name="bmac_message">Líbí se vám Vectura Garage? Pokud vám aplikace pomáhá, zvažte podporu jejího open-source vývoje!</string>
     <string name="bmac_dont_ask">Už se neptat</string>
     <string name="bmac_later">Možná později</string>
     <string name="status_overdue">Po termínu</string>

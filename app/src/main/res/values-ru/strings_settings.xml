@@ -24,7 +24,7 @@
     <string name="settings_header_data">Данные и синхронизация</string>
     <string name="settings_data_summary">Экспорт/импорт копий, локальное автокопирование, синхронизация WebDAV, LubeLogger, очистка данных</string>
     <string name="settings_header_app_info">О приложении</string>
-    <string name="settings_about_title">О Garage</string>
+    <string name="settings_about_title">О Vectura Garage</string>
     <string name="settings_version">Версия %1$s</string>
     <string name="settings_version_full">Версия %1$s (%2$d)</string>
     <string name="settings_license">Лицензия</string>
@@ -59,7 +59,7 @@
     <string name="settings_password_unchanged">Пароль (без изменений)</string>
     <string name="settings_test_connection">Проверить соединение</string>
     <string name="settings_local_backup_title">Автокопирование в локальную папку</string>
-    <string name="settings_local_backup_description">Автоматически сохраняет резервную копию (garage-backup.zip) в папку на телефоне при каждом изменении в Garage. Эту папку можно синхронизировать с любым облачным приложением.</string>
+    <string name="settings_local_backup_description">Автоматически сохраняет резервную копию (garage-backup.zip) в папку на телефоне при каждом изменении в Vectura Garage. Эту папку можно синхронизировать с любым облачным приложением.</string>
     <string name="settings_backup_folder_label">Папка для копий:</string>
     <string name="settings_select_folder">Выбрать папку</string>
     <string name="settings_change_folder">Сменить папку</string>
@@ -76,7 +76,7 @@
     </plurals>
     <string name="settings_doc_window_title">Срок уведомления об истечении документов</string>
     <string name="settings_select_accent">Выберите акцентный цвет</string>
-    <string name="palette_garage_blue">Синий Garage</string>
+    <string name="palette_garage_blue">Синий Vectura</string>
     <string name="palette_racing_red">Гоночный красный</string>
     <string name="palette_racing_green">Гоночный зелёный</string>
     <string name="palette_tuner_amber">Янтарный тюнинг</string>
@@ -138,7 +138,7 @@
     <string name="reminders_header_push">Push-уведомления</string>
     <string name="reminders_permission_title">Разрешение на уведомления</string>
     <string name="reminders_permission_granted">Предоставлено — напоминания и предупреждения о сроках будут доставляться.</string>
-    <string name="reminders_permission_denied">Не предоставлено — нажмите, чтобы разрешить Garage отправлять уведомления.</string>
+    <string name="reminders_permission_denied">Не предоставлено — нажмите, чтобы разрешить Vectura Garage отправлять уведомления.</string>
     <string name="reminders_test_title">Отправить тестовое уведомление</string>
     <string name="reminders_test_summary">Отправить пример уведомления, чтобы проверить работу push-уведомлений.</string>
     <string name="reminders_overdue_repeat_title">Напоминать о просроченных пунктах</string>
@@ -180,14 +180,14 @@
     <string name="backup_clear">Удалить все данные</string>
     <string name="backup_clear_summary">Безвозвратно удалить все автомобили, записи, напоминания и фото.</string>
     <string name="backup_clear_title">Удалить все данные?</string>
-    <string name="backup_clear_message">Все автомобили, записи об обслуживании, напоминания и фото в Garage будут удалены безвозвратно. Это действие нельзя отменить.</string>
+    <string name="backup_clear_message">Все автомобили, записи об обслуживании, напоминания и фото в Vectura Garage будут удалены безвозвратно. Это действие нельзя отменить.</string>
     <string name="backup_clear_confirm">Удалить всё</string>
     <string name="backup_restart_title">Требуется перезапуск</string>
-    <string name="backup_restart_message">Данные восстановлены. Чтобы загрузить их, Garage нужно перезапустить.</string>
+    <string name="backup_restart_message">Данные восстановлены. Чтобы загрузить их, Vectura Garage нужно перезапустить.</string>
     <string name="backup_restart_now">Перезапустить</string>
 
     <string name="ll_config_title">Подключение к LubeLogger</string>
-    <string name="ll_config_description">Подключите Garage к своему серверу LubeLogger для автоматической синхронизации записей.</string>
+    <string name="ll_config_description">Подключите Vectura Garage к своему серверу LubeLogger для автоматической синхронизации записей.</string>
     <string name="ll_server_units">Единицы сервера LubeLogger</string>
     <string name="ll_units_imperial">Имперские (mi/gal)</string>
     <string name="ll_units_metric">Метрические (км/л)</string>
@@ -210,7 +210,7 @@
     <string name="msg_ll_sync_done">Синхронизация с LubeLogger завершена.</string>
     <string name="msg_ll_sync_failed">Ошибка синхронизации с LubeLogger: %1$s</string>
     <string name="msg_test_sent">Тестовое уведомление отправлено.</string>
-    <string name="msg_notifications_disabled">Уведомления для Garage отключены. Включите их, чтобы получать тестовые уведомления и напоминания.</string>
+    <string name="msg_notifications_disabled">Уведомления для Vectura Garage отключены. Включите их, чтобы получать тестовые уведомления и напоминания.</string>
     <string name="msg_ble_scan_failed">Не удалось выполнить поиск Bluetooth LE. Убедитесь, что Bluetooth включён.</string>
     <string name="msg_export_ok">Копия успешно экспортирована.</string>
     <string name="msg_export_failed">Ошибка экспорта: %1$s</string>

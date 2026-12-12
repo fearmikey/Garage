@@ -3,7 +3,7 @@
     <!-- Import from other apps (Settings > Data &amp; sync), issue #47 -->
     <string name="import_title">从其他应用导入</string>
     <string name="import_entry_summary">从 Spritmonitor、Fuelly、Fuelio 或任意 CSV 文件导入加油记录和保养费用</string>
-    <string name="import_intro">请选择其他应用导出的 CSV 文件。Garage 可识别 Spritmonitor 导出（加油和费用）、Fuelly 导出以及 Fuelio 的 CSV 备份；其他 CSV 文件可由您自行对应列。记录会添加到您选择的车辆；不会删除任何内容，Garage 中已有的记录会被跳过。</string>
+    <string name="import_intro">请选择其他应用导出的 CSV 文件。Vectura Garage 可识别 Spritmonitor 导出（加油和费用）、Fuelly 导出以及 Fuelio 的 CSV 备份；其他 CSV 文件可由您自行对应列。记录会添加到您选择的车辆；不会删除任何内容，Vectura Garage 中已有的记录会被跳过。</string>
     <string name="import_choose_file">选择文件</string>
     <string name="import_file">文件：%1$s</string>
     <string name="import_detected">格式：%1$s</string>
@@ -36,7 +36,7 @@
     <string name="import_header_preview">预览</string>
     <string name="import_preview_fuel">将添加的加油记录：%1$d</string>
     <string name="import_preview_maintenance">将添加的保养记录：%1$d</string>
-    <string name="import_preview_duplicates">Garage 中已存在（已跳过）：%1$d</string>
+    <string name="import_preview_duplicates">Vectura Garage 中已存在（已跳过）：%1$d</string>
     <string name="import_preview_other_costs">已排除的其他费用：%1$d</string>
     <string name="import_preview_skipped">已跳过的无法读取或非燃油行：%1$d</string>
     <string name="import_preview_range">日期：%1$s – %2$s</string>

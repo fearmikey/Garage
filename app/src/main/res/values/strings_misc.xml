@@ -16,8 +16,8 @@
     <string name="currency_select_title">Select Currency</string>
     <string name="currency_search">Search currencies…</string>
     <string name="currency_none_found">No matching currencies found.</string>
-    <string name="bmac_title">Support Garage</string>
-    <string name="bmac_message">Enjoying Garage? If you find the app helpful, consider supporting its open-source development!</string>
+    <string name="bmac_title">Support Vectura Garage</string>
+    <string name="bmac_message">Enjoying Vectura Garage? If you find the app helpful, consider supporting its open-source development!</string>
     <string name="bmac_dont_ask">Don\'t ask again</string>
     <string name="bmac_later">Maybe later</string>
     <string name="status_overdue">Overdue</string>

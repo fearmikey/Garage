@@ -70,9 +70,9 @@
     <string name="backup_error_local_unknown">Nieznany błąd podczas zapisu kopii do folderu lokalnego.</string>
     <string name="backup_error_open_file">Nie można otworzyć wybranego pliku kopii zapasowej.</string>
     <string name="backup_error_invalid_entry">Plik kopii zapasowej zawiera nieprawidłowy wpis: %1$s</string>
-    <string name="backup_error_missing_db">Ten plik nie wygląda na kopię zapasową Garage (brak bazy danych).</string>
-    <string name="backup_error_unreadable_db">Ten plik nie wygląda na prawidłową kopię zapasową Garage (nieczytelna baza danych).</string>
-    <string name="backup_error_newer_version">Ta kopia została utworzona w nowszej wersji Garage i nie można jej tu przywrócić. Zaktualizuj aplikację i spróbuj ponownie.</string>
+    <string name="backup_error_missing_db">Ten plik nie wygląda na kopię zapasową Vectura Garage (brak bazy danych).</string>
+    <string name="backup_error_unreadable_db">Ten plik nie wygląda na prawidłową kopię zapasową Vectura Garage (nieczytelna baza danych).</string>
+    <string name="backup_error_newer_version">Ta kopia została utworzona w nowszej wersji Vectura Garage i nie można jej tu przywrócić. Zaktualizuj aplikację i spróbuj ponownie.</string>
     <string name="backup_error_import_unknown">Nieznany błąd podczas importu kopii zapasowej.</string>
 
     <!-- WebDAV / LubeLogger -->

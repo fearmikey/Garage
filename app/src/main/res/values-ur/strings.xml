@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Garage</string>
+    <string name="app_name">Vectura Garage</string>
 
     <!-- Language -->
     <string name="language_system_default">سسٹم ڈیفالٹ</string>
@@ -80,7 +80,7 @@
     <string name="task_clutch_throttle_cable">کلچ اور تھروٹل کیبل کی ایڈجسٹمنٹ</string>
 
     <!-- Startup / Onboarding -->
-    <string name="startup_welcome_title">Garage میں خوش آمدید</string>
+    <string name="startup_welcome_title">Vectura Garage میں خوش آمدید</string>
     <string name="startup_measurement_system_title">پیمائش کا نظام</string>
     <string name="startup_measurement_system_subtitle">منتخب کریں کہ پوری ایپ میں فاصلہ، ایندھن کا حجم اور ایندھن کی کارکردگی کیسے دکھائی جائے۔</string>
     <string name="startup_metric_title">میٹرک نظام</string>
@@ -104,7 +104,7 @@
     <string name="startup_permission_granted">اجازت دے دی گئی</string>
     <string name="startup_grant_permission">اجازت دیں</string>
     <string name="startup_support_title">ترقی میں مدد کریں</string>
-    <string name="startup_support_subtitle">Garage مکمل طور پر مفت اور اوپن سورس سافٹ ویئر ہے۔ اگر یہ آپ کے لیے مفید ہے تو ترقی میں مدد کرنے پر غور کریں!</string>
+    <string name="startup_support_subtitle">Vectura Garage مکمل طور پر مفت اور اوپن سورس سافٹ ویئر ہے۔ اگر یہ آپ کے لیے مفید ہے تو ترقی میں مدد کرنے پر غور کریں!</string>
     <string name="startup_buy_coffee_title">Buy Me a Coffee</string>
     <string name="startup_buy_coffee_button">Buy Me a Coffee پر مدد کریں</string>
     <string name="startup_affiliate_title">ایفیلیئٹ لنکس فعال کریں</string>
@@ -219,10 +219,10 @@
     <string name="obd_clear_codes_confirm_title">خرابی کے کوڈز صاف کریں؟</string>
     <string name="obd_clear_codes_confirm_message">بہترین نتائج کے لیے انجن بند کریں لیکن اگنیشن آن رکھیں۔\n\nاس سے چیک انجن لائٹ بند ہو جاتی ہے اور تمام اخراج ریڈینس مانیٹرز ری سیٹ ہو جاتے ہیں۔ اگر بنیادی مسئلہ حل نہیں ہوا تو کوڈز واپس آ جائیں گے، اور گاڑی اخراج کے ٹیسٹ میں ناکام ہو سکتی ہے جب تک مانیٹرز مکمل ہونے کے لیے کافی ڈرائیو نہ ہو جائے۔</string>
     <string name="obd_permission_title">بلوٹوتھ کی اجازت درکار ہے</string>
-    <string name="obd_permission_message">آپ کے OBD2 اڈاپٹر سے بات کرنے کے لیے Garage کو بلوٹوتھ کی اجازت درکار ہے۔ کچھ بھی آپ کے آلے سے باہر نہیں جاتا۔</string>
+    <string name="obd_permission_message">آپ کے OBD2 اڈاپٹر سے بات کرنے کے لیے Vectura Garage کو بلوٹوتھ کی اجازت درکار ہے۔ کچھ بھی آپ کے آلے سے باہر نہیں جاتا۔</string>
     <string name="obd_permission_action">اجازت دیں</string>
     <string name="obd_no_adapter_title">کوئی OBD2 اڈاپٹر منتخب نہیں</string>
-    <string name="obd_no_adapter_message">بلوٹوتھ OBD2 اڈاپٹر کو اپنی گاڑی کے تشخیصی پورٹ میں لگائیں اور اسے اپنے فون سے جوڑیں۔ Garage اسے یاد رکھے گا اور ہر بار اسکینر کھولنے پر خود بخود جڑ جائے گا۔\n\nخرابی کے کوڈز پڑھیں اور صاف کریں، اخراج کی تیاری چیک کریں، اپنا اوڈومیٹر درج کریں، اور انجن کا براہ راست ڈیٹا دیکھیں۔</string>
+    <string name="obd_no_adapter_message">بلوٹوتھ OBD2 اڈاپٹر کو اپنی گاڑی کے تشخیصی پورٹ میں لگائیں اور اسے اپنے فون سے جوڑیں۔ Vectura Garage اسے یاد رکھے گا اور ہر بار اسکینر کھولنے پر خود بخود جڑ جائے گا۔\n\nخرابی کے کوڈز پڑھیں اور صاف کریں، اخراج کی تیاری چیک کریں، اپنا اوڈومیٹر درج کریں، اور انجن کا براہ راست ڈیٹا دیکھیں۔</string>
     <string name="obd_no_adapter_action">OBD2 اڈاپٹر جوڑیں</string>
     <string name="obd_status_connected">منسلک</string>
     <string name="obd_status_connecting">جڑ رہا ہے…</string>
@@ -292,14 +292,14 @@
     <string name="obd_picker_tab_ble">BLE</string>
     <string name="obd_picker_tab_wifi">Wi-Fi</string>
     <string name="obd_picker_forget_adapter">اڈاپٹر بھول جائیں</string>
-    <string name="obd_picker_classic_permission_hint">آپ کے جوڑے گئے اڈاپٹرز کی فہرست دکھانے کے لیے Garage کو بلوٹوتھ کی اجازت درکار ہے۔</string>
+    <string name="obd_picker_classic_permission_hint">آپ کے جوڑے گئے اڈاپٹرز کی فہرست دکھانے کے لیے Vectura Garage کو بلوٹوتھ کی اجازت درکار ہے۔</string>
     <string name="obd_picker_allow_bluetooth">بلوٹوتھ تک رسائی دیں</string>
     <string name="obd_picker_classic_empty">کوئی جوڑا گیا بلوٹوتھ آلہ نہیں ملا۔ اپنا OBD2 اڈاپٹر لگائیں، اگنیشن آن کریں، پھر اسے فون کی بلوٹوتھ ترتیبات میں جوڑیں (PIN عموماً 1234 یا 0000 ہوتا ہے)۔</string>
     <string name="obd_picker_classic_hint">اپنی گاڑی میں لگا اڈاپٹر منتخب کریں۔ ممکنہ OBD2 اڈاپٹرز پہلے دکھائے گئے ہیں۔</string>
     <string name="obd_picker_pair_new">نیا آلہ جوڑیں</string>
     <string name="obd_picker_refresh_list">فہرست تازہ کریں</string>
     <string name="obd_picker_ble_hint">بلوٹوتھ LE اڈاپٹرز (مثلاً Vgate iCar Pro BLE، OBDLink CX، Veepeak BLE+) کو جوڑنے کی ضرورت نہیں۔ اڈاپٹر لگائیں، اگنیشن آن کریں اور اسکین کریں۔</string>
-    <string name="obd_picker_ble_location_hint">Android 11 اور اس سے پرانے ورژن پر اسکین کے لیے مقام کی اجازت اور مقام کا آن ہونا ضروری ہے۔ Garage اسے صرف اڈاپٹر تلاش کرنے کے لیے استعمال کرتا ہے۔</string>
+    <string name="obd_picker_ble_location_hint">Android 11 اور اس سے پرانے ورژن پر اسکین کے لیے مقام کی اجازت اور مقام کا آن ہونا ضروری ہے۔ Vectura Garage اسے صرف اڈاپٹر تلاش کرنے کے لیے استعمال کرتا ہے۔</string>
     <string name="obd_picker_ble_empty">ابھی تک کوئی بلوٹوتھ LE آلہ نہیں ملا۔</string>
     <string name="obd_picker_scanning">اسکین ہو رہا ہے…</string>
     <string name="obd_picker_scan_for_adapters">اڈاپٹرز تلاش کریں</string>
